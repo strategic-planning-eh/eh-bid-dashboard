@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "C16",
+  "h_en": "Acwa profit up 71%; Veolia enters its desalination plants",
+  "h_ar": "أرباح أكوا ترتفع 71% وفيوليا تدخل محطات التحلية التابعة لها",
+  "do_en": "Decide if EH targets monitoring and operations-support subcontracts at Acwa sites.",
+  "do_ar": "قرّر هل تستهدف آفاق البيئة عقود الباطن للرصد ودعم التشغيل في مواقع أكوا.",
+  "facts": [
+   {
+    "en": "Quarterly profit: SAR 635 million (+71%)",
+    "ar": "الربح الفصلي: 635 مليون ريال (+71%)"
+   },
+   {
+    "en": "Revenue: SAR 2.2 billion (+33%)",
+    "ar": "الإيرادات: 2.2 مليار ريال (+33%)"
+   },
+   {
+    "en": "Portfolio: about 98 gigawatts",
+    "ar": "المحفظة: نحو 98 غيغاواط"
+   }
+  ],
+  "why_en": "Veolia's role inside Acwa plants narrows EH's route to subcontracts.",
+  "why_ar": "دور فيوليا داخل محطات أكوا يضيّق طريق آفاق البيئة إلى عقود الباطن.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C17",
+  "h_en": "Marafiq back in profit but 41% below last year",
+  "h_ar": "مرافق تعود إلى الربح لكن بأقل 41% من العام الماضي",
+  "do_en": "No action. A gauge of Jubail activity.",
+  "do_ar": "لا إجراء. مؤشر على نشاط الجبيل.",
+  "facts": [
+   {
+    "en": "Quarterly profit: SAR 154 million (−10%)",
+    "ar": "الربح الفصلي: 154 مليون ريال (−10%)"
+   },
+   {
+    "en": "Nine-month profit: SAR 235 million (−41%)",
+    "ar": "ربح تسعة أشهر: 235 مليون ريال (−41%)"
+   },
+   {
+    "en": "Nine-month revenue: SAR 5.49 billion",
+    "ar": "إيرادات تسعة أشهر: 5.49 مليار ريال"
+   }
+  ],
+  "why_en": "Marafiq runs the industrial wastewater systems EH's services connect to.",
+  "why_ar": "مرافق تدير أنظمة الصرف الصناعي التي ترتبط بها خدمات آفاق البيئة.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C10",
+  "h_en": "Aramco third-quarter profit up 9%; cash now covers the dividend",
+  "h_ar": "أرباح أرامكو في الربع الثالث ترتفع 9% والنقد يغطي التوزيعات",
+  "do_en": "Ask Aramco contacts which damaged or idled sites are being recommissioned.",
+  "do_ar": "اسأل جهات الاتصال في أرامكو عن المواقع المتضررة أو المتوقفة التي يُعاد تشغيلها.",
+  "facts": [
+   {
+    "en": "Adjusted profit: $31.2 billion (+9%)",
+    "ar": "الأرباح المعدّلة: 31.2 مليار دولار (+9%)"
+   },
+   {
+    "en": "Spare cash: $28.2 billion",
+    "ar": "النقد المتاح: 28.2 مليار دولار"
+   },
+   {
+    "en": "Dividend: $21.9 billion",
+    "ar": "التوزيعات: 21.9 مليار دولار"
+   }
+  ],
+  "why_en": "Repairs keep demand for emergency response, sludge recovery, tank cleaning and wastewater treatment.",
+  "why_ar": "الإصلاحات تُبقي الطلب على الاستجابة الطارئة واستخلاص الحمأة وتنظيف الخزانات ومعالجة الصرف.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G17",
+  "h_en": "Third-quarter budget gap widened to SAR 84 billion",
+  "h_ar": "عجز الميزانية في الربع الثالث يتسع إلى 84 مليار ريال",
+  "do_en": "Expect longer approvals on government work. Allow for it in bid schedules.",
+  "do_ar": "توقّع موافقات أطول في الأعمال الحكومية. احسب ذلك في جداول العروض.",
+  "facts": [
+   {
+    "en": "Quarterly gap: SAR 84.3 billion",
+    "ar": "العجز الفصلي: 84.3 مليار ريال"
+   },
+   {
+    "en": "Oil income: SAR 116.5 billion (−23%)",
+    "ar": "إيرادات النفط: 116.5 مليار ريال (−23%)"
+   },
+   {
+    "en": "Nine-month gap: SAR 244.3 billion",
+    "ar": "عجز تسعة أشهر: 244.3 مليار ريال"
+   },
+   {
+    "en": "Capital spending: +17%",
+    "ar": "الإنفاق الرأسمالي: +17%"
+   }
+  ],
+  "why_en": "Capital spending still grows, so infrastructure-linked compliance work is the safer bet.",
+  "why_ar": "الإنفاق الرأسمالي ما زال ينمو، فأعمال الامتثال المرتبطة بالبنية التحتية هي الرهان الأسلم.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C11",
+  "h_en": "Aramco bought 49% of HUMAIN for about SAR 9.9 billion",
+  "h_ar": "أرامكو تشتري 49% من هيوماين بنحو 9.9 مليار ريال",
+  "do_en": "Add HUMAIN data-centre sites to the prospect list for permits and water studies.",
+  "do_ar": "أضف مواقع مراكز بيانات هيوماين إلى قائمة الفرص للتصاريح ودراسات المياه.",
+  "facts": [
+   {
+    "en": "Stake: 49%",
+    "ar": "الحصة: 49%"
+   },
+   {
+    "en": "Cash: about SAR 9.9 billion, plus assets",
+    "ar": "النقد: نحو 9.9 مليار ريال، إضافة إلى أصول"
+   },
+   {
+    "en": "Target: 3 gigawatts by 2030",
+    "ar": "الهدف: 3 غيغاواط بحلول 2030"
+   }
+  ],
+  "why_en": "Large data centres need permits and water assessments, and produce batteries, transformer oil and e-waste.",
+  "why_ar": "مراكز البيانات الكبيرة تحتاج تصاريح وتقييم مياه، وتُنتج بطاريات وزيوت محولات ونفايات إلكترونية.",
+  "unk_en": "The $5.3 billion loan reported in May. Still unconfirmed.",
+  "unk_ar": "قرض 5.3 مليار دولار المتداول في مايو. ما زال غير مؤكد."
+ },
+ {
+  "id": "C15",
+  "h_en": "Petro Rabigh earned SAR 2.58 billion in the third quarter",
+  "h_ar": "بترورابغ تربح 2.58 مليار ريال في الربع الثالث",
+  "do_en": "Review the Petro Rabigh account: used oil, sludge, tank cleaning, emergency planning.",
+  "do_ar": "راجع حساب بترورابغ: الزيوت المستعملة، الحمأة، تنظيف الخزانات، خطط الطوارئ.",
+  "facts": [
+   {
+    "en": "Quarterly profit: SAR 2.58 billion",
+    "ar": "الربح الفصلي: 2.58 مليار ريال"
+   },
+   {
+    "en": "Nine-month profit: SAR 6.7 billion",
+    "ar": "ربح تسعة أشهر: 6.7 مليار ريال"
+   },
+   {
+    "en": "Nine-month revenue: SAR 52 billion",
+    "ar": "إيرادات تسعة أشهر: 52 مليار ريال"
+   }
+  ],
+  "why_en": "EH's largest industrial neighbour is busy and solvent, with growing waste budgets.",
+  "why_ar": "أكبر جار صناعي لآفاق البيئة نشط وملاءته جيدة، وميزانيات النفايات لديه تكبر.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C14",
+  "h_en": "SABIC back in profit: SAR 500 million in the third quarter",
+  "h_ar": "سابك تعود إلى الربح: 500 مليون ريال في الربع الثالث",
+  "do_en": "Watch for SABIC's restart announcement for the five Jubail lines.",
+  "do_ar": "راقب إعلان سابك عن إعادة تشغيل خطوط الجبيل الخمسة.",
+  "facts": [
+   {
+    "en": "Revenue: SAR 28.2 billion (+14%)",
+    "ar": "الإيرادات: 28.2 مليار ريال (+14%)"
+   },
+   {
+    "en": "Profit: SAR 500 million",
+    "ar": "الربح: 500 مليون ريال"
+   },
+   {
+    "en": "Nine-month loss: SAR 320 million",
+    "ar": "خسارة تسعة أشهر: 320 مليون ريال"
+   }
+  ],
+  "why_en": "A formal restart triggers permit renewals, wastewater recommissioning and emissions checks.",
+  "why_ar": "إعادة التشغيل الرسمية تستدعي تجديد التصاريح وإعادة تشغيل الصرف وفحوص الانبعاثات.",
+  "unk_en": "Whether the five Jubail lines have restarted. The release did not say.",
+  "unk_ar": "هل أُعيد تشغيل خطوط الجبيل الخمسة. البيان لم يذكر."
+ },
+ {
+  "id": "G28",
+  "h_en": "Three-way defence pact moves into practice",
+  "h_ar": "الميثاق الدفاعي الثلاثي يدخل حيّز التطبيق",
+  "do_en": "No action. Context only.",
+  "do_ar": "لا إجراء. للسياق فقط.",
+  "facts": [
+   {
+    "en": "First joint committee: met in Istanbul",
+    "ar": "أول لجنة مشتركة: اجتمعت في إسطنبول"
+   },
+   {
+    "en": "Agreed in October: rapid deployment to Saudi Arabia",
+    "ar": "اتُّفق في أكتوبر: نشر سريع للقوات في السعودية"
+   }
+  ],
+  "why_en": "The attack tempo on the Red Sea coast sets demand for emergency response.",
+  "why_ar": "وتيرة الهجمات على ساحل البحر الأحمر تحدد الطلب على الاستجابة الطارئة.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G22",
+  "h_en": "New procurement law: direct purchases up to SAR 1 million",
+  "h_ar": "نظام مشتريات جديد: الشراء المباشر حتى مليون ريال",
+  "do_en": "Pick EH services under SAR 1 million to offer government clients by direct purchase.",
+  "do_ar": "اختر خدمات آفاق البيئة دون مليون ريال لعرضها على الجهات الحكومية بالشراء المباشر.",
+  "facts": [
+   {
+    "en": "Direct-purchase ceiling: SAR 1 million (was SAR 100,000)",
+    "ar": "سقف الشراء المباشر: مليون ريال (كان 100 ألف)"
+   },
+   {
+    "en": "Entity-head approval: SAR 50 million (was SAR 10 million)",
+    "ar": "صلاحية رئيس الجهة: 50 مليون ريال (كانت 10 ملايين)"
+   },
+   {
+    "en": "Ministry of Finance review: four days",
+    "ar": "مراجعة وزارة المالية: أربعة أيام"
+   }
+  ],
+  "why_en": "It changes how every Etimad bid is procured and paid.",
+  "why_ar": "يغيّر طريقة طرح وسداد كل منافسة على منصة اعتماد.",
+  "unk_en": "The local-content rules. Not issued yet. The law text and Gazette date were not seen.",
+  "unk_ar": "قواعد المحتوى المحلي. لم تصدر بعد. نص النظام وتاريخ الجريدة الرسمية لم يُطّلع عليهما."
+ },
+ {
+  "id": "C13",
+  "h_en": "Houthi attacks claimed on Yanbu and the Rabigh refinery",
+  "h_ar": "الحوثيون يعلنون هجمات على ينبع ومصفاة رابغ",
+  "do_en": "Confirm EH's spill-response plan for Rabigh and Yanbu is current.",
+  "do_ar": "تأكّد من أن خطة آفاق البيئة للاستجابة للتسربات في رابغ وينبع محدّثة.",
+  "facts": [
+   {
+    "en": "Jazan refinery: offline since July",
+    "ar": "مصفاة جازان: متوقفة منذ يوليو"
+   },
+   {
+    "en": "Alerts for Jeddah, Rabigh and Yanbu: 24 October",
+    "ar": "إنذارات لجدة ورابغ وينبع: 24 أكتوبر"
+   }
+  ],
+  "why_en": "This is the closest the war has come to EH's coast.",
+  "why_ar": "هذا أقرب ما وصلت إليه الحرب من ساحل آفاق البيئة.",
+  "unk_en": "Damage at Dhahran. Undisclosed; Aramco and the Energy Ministry did not comment.",
+  "unk_ar": "الأضرار في الظهران. غير مُفصح عنها؛ أرامكو ووزارة الطاقة لم تعلّقا."
+ },
+ {
+  "id": "G24",
+  "h_en": "Red Sea Global: two marinas licensed, twelfth resort open",
+  "h_ar": "البحر الأحمر الدولية: ترخيص مرسيَين وافتتاح المنتجع الثاني عشر",
+  "do_en": "Offer Red Sea Global marine waste reception and spill readiness for the two marinas.",
+  "do_ar": "اعرض على البحر الأحمر الدولية استقبال النفايات البحرية والجاهزية للتسربات للمرسيَين.",
+  "facts": [
+   {
+    "en": "Berths: 278 across two marinas",
+    "ar": "المراسي: 278 في مرسيَين"
+   },
+   {
+    "en": "Resorts operating: 12",
+    "ar": "المنتجعات العاملة: 12"
+   },
+   {
+    "en": "Phase-one hotels by end-2026: 25–27",
+    "ar": "فنادق المرحلة الأولى بنهاية 2026: 25–27"
+   }
+  ],
+  "why_en": "Operating marinas and resorts need marine services, sorting, medical waste and water-quality monitoring.",
+  "why_ar": "المراسي والمنتجعات العاملة تحتاج خدمات بحرية وفرزاً ونفايات طبية ورصد جودة المياه.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G26",
+  "h_en": "NWC opened a 14-plant sewage package; bids due May 2027",
+  "h_ar": "شركة المياه الوطنية تطرح حزمة 14 محطة صرف والعروض في مايو 2027",
+  "do_en": "Put two dates in the calendar: letters of intent 22 February 2027, bids 3 May 2027.",
+  "do_ar": "ضع موعدين في التقويم: خطابات النوايا 22 فبراير 2027، العروض 3 مايو 2027.",
+  "facts": [
+   {
+    "en": "Plants: 14",
+    "ar": "المحطات: 14"
+   },
+   {
+    "en": "Capacity: 153,000 cubic metres a day",
+    "ar": "الطاقة: 153 ألف متر مكعب يومياً"
+   },
+   {
+    "en": "Bids due: 3 May 2027",
+    "ar": "موعد العروض: 3 مايو 2027"
+   }
+  ],
+  "why_en": "EH can partner or subcontract for sludge handling, lab monitoring and process support.",
+  "why_ar": "يمكن لآفاق البيئة الشراكة أو التعاقد من الباطن في معالجة الحمأة والرصد المخبري ودعم العمليات.",
+  "unk_en": "The package value. Undisclosed.",
+  "unk_ar": "قيمة الحزمة. غير مُفصح عنها."
+ },
+ {
+  "id": "C12",
+  "h_en": "Aramco cut its November price for Asia by $5",
+  "h_ar": "أرامكو تخفض سعر نوفمبر لآسيا 5 دولارات",
+  "do_en": "No action. Context for marine-services demand.",
+  "do_ar": "لا إجراء. سياق للطلب على الخدمات البحرية.",
+  "facts": [
+   {
+    "en": "November price: $5 below the regional average",
+    "ar": "سعر نوفمبر: 5 دولارات دون المتوسط الإقليمي"
+   },
+   {
+    "en": "October price: $2 below",
+    "ar": "سعر أكتوبر: دولاران دون المتوسط"
+   },
+   {
+    "en": "Middle East shipments: about 98% of pre-war",
+    "ar": "شحنات الشرق الأوسط: نحو 98% من مستوى ما قبل الحرب"
+   }
+  ],
+  "why_en": "High tanker traffic at Yanbu, Rabigh and Jeddah supports marine services and spill readiness.",
+  "why_ar": "حركة الناقلات المرتفعة في ينبع ورابغ وجدة تدعم الخدمات البحرية والجاهزية للتسربات.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G19",
+  "h_en": "Oil is flowing again, but Hormuz stays formally closed",
+  "h_ar": "النفط يتدفق مجدداً لكن هرمز مغلق رسمياً",
+  "do_en": "Watch for Jubail restart announcements. Restarts are now possible.",
+  "do_ar": "راقب إعلانات إعادة التشغيل في الجبيل. أصبحت ممكنة الآن.",
+  "facts": [
+   {
+    "en": "Middle East shipments: about 98% of pre-war",
+    "ar": "شحنات الشرق الأوسط: نحو 98% من مستوى ما قبل الحرب"
+   },
+   {
+    "en": "Oil price: about $102 on 6 November",
+    "ar": "سعر النفط: نحو 102 دولار في 6 نوفمبر"
+   },
+   {
+    "en": "Next OPEC+ meeting: 29 November",
+    "ar": "اجتماع أوبك+ القادم: 29 نوفمبر"
+   }
+  ],
+  "why_en": "Returning Gulf-coast production brings recommissioning work at Jubail.",
+  "why_ar": "عودة إنتاج ساحل الخليج تجلب أعمال إعادة تشغيل في الجبيل.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G20",
+  "h_en": "Regulator logged 6,449 environmental violations in one quarter",
+  "h_ar": "الجهة الرقابية تسجّل 6,449 مخالفة بيئية في ربع واحد",
+  "do_en": "Offer permit and compliance-audit services to unpermitted facilities before 1 January 2027.",
+  "do_ar": "اعرض خدمات التصاريح وتدقيق الامتثال على المنشآت غير المصرّحة قبل 1 يناير 2027.",
+  "facts": [
+   {
+    "en": "Violations in the quarter: 6,449",
+    "ar": "مخالفات الربع: 6,449"
+   },
+   {
+    "en": "Fines: about SAR 33 million",
+    "ar": "الغرامات: نحو 33 مليون ريال"
+   },
+   {
+    "en": "Marine-pollution fines: up to SAR 5 million",
+    "ar": "غرامات التلوث البحري: حتى 5 ملايين ريال"
+   },
+   {
+    "en": "Instalment deadline: 1 January 2027",
+    "ar": "مهلة التقسيط: 1 يناير 2027"
+   }
+  ],
+  "why_en": "Most violations are for operating without a permit. That is direct demand for consultancy and lab monitoring.",
+  "why_ar": "أغلب المخالفات للعمل دون تصريح. هذا طلب مباشر على الاستشارات والرصد المخبري.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G16",
+  "h_en": "2027 budget plan: spend SAR 1,392 billion, borrow SAR 191 billion",
+  "h_ar": "خطة ميزانية 2027: إنفاق 1,392 مليار ريال واقتراض 191 مليار ريال",
+  "do_en": "Word government proposals as compliance, safety and asset protection.",
+  "do_ar": "صُغ العروض الحكومية بوصفها امتثالاً وسلامة وحماية للأصول.",
+  "facts": [
+   {
+    "en": "2027 spending: SAR 1,392 billion",
+    "ar": "إنفاق 2027: 1,392 مليار ريال"
+   },
+   {
+    "en": "2027 income: SAR 1,202 billion",
+    "ar": "إيرادات 2027: 1,202 مليار ريال"
+   },
+   {
+    "en": "2026 gap estimate: SAR 245 billion",
+    "ar": "تقدير عجز 2026: 245 مليار ريال"
+   }
+  ],
+  "why_en": "Ministries will protect salaries and flagship projects and squeeze studies and services.",
+  "why_ar": "الوزارات ستحمي الرواتب والمشاريع الرئيسية وتضغط على الدراسات والخدمات.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G27",
+  "h_en": "SPPC signed $1.16 billion of battery-storage contracts",
+  "h_ar": "الشركة السعودية لشراء الطاقة توقّع عقود بطاريات بقيمة 1.16 مليار دولار",
+  "do_en": "Find the two Makkah-region battery sites and who builds them.",
+  "do_ar": "حدّد موقعَي البطاريات في منطقة مكة المكرمة ومن ينفّذهما.",
+  "facts": [
+   {
+    "en": "Battery contracts: over $1.16 billion, 15 years",
+    "ar": "عقود البطاريات: أكثر من 1.16 مليار دولار، 15 سنة"
+   },
+   {
+    "en": "Round 7 solar and wind: 5.3 gigawatts",
+    "ar": "الجولة السابعة شمسية ورياح: 5.3 غيغاواط"
+   },
+   {
+    "en": "Sites: six Round 7, four battery",
+    "ar": "المواقع: ستة للجولة السابعة، أربعة للبطاريات"
+   }
+  ],
+  "why_en": "Battery plants create long-term hazardous waste: electrolyte, damaged cells, transformer oil.",
+  "why_ar": "محطات البطاريات تولّد نفايات خطرة طويلة الأمد: إلكتروليت، خلايا تالفة، زيوت محولات.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G18",
+  "h_en": "Drones shut the East–West pipeline for about two weeks",
+  "h_ar": "مسيّرات تغلق خط أنابيب شرق–غرب نحو أسبوعين",
+  "do_en": "Ask Aramco contacts about soil and sludge clean-up on the Madinah–Yanbu corridor.",
+  "do_ar": "اسأل جهات الاتصال في أرامكو عن تنظيف التربة والحمأة على مسار المدينة–ينبع.",
+  "facts": [
+   {
+    "en": "Pipeline capacity: 7 million barrels a day",
+    "ar": "طاقة الخط: 7 ملايين برميل يومياً"
+   },
+   {
+    "en": "Flow restored by 29 September: about 3.5 million",
+    "ar": "التدفق المستعاد حتى 29 سبتمبر: نحو 3.5 مليون"
+   },
+   {
+    "en": "Oil price after the attack: above $104",
+    "ar": "سعر النفط بعد الهجوم: فوق 104 دولارات"
+   }
+  ],
+  "why_en": "Repairs generate contaminated soil, hydrocarbon sludge and tank-cleaning work.",
+  "why_ar": "الإصلاحات تولّد تربة ملوثة وحمأة هيدروكربونية وأعمال تنظيف خزانات.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C19",
+  "h_en": "Qiddiya and Expo 2030 projects keep awarding contracts",
+  "h_ar": "مشاريع القدية وإكسبو 2030 تواصل الترسية",
+  "do_en": "Ask the Qiddiya stadium contractor who handles dust and waste-management plans.",
+  "do_ar": "اسأل مقاول ملعب القدية عمّن يتولى خطط الغبار وإدارة النفايات.",
+  "facts": [
+   {
+    "en": "Stadium services package: SAR 829 million",
+    "ar": "حزمة خدمات الملعب: 829 مليون ريال"
+   },
+   {
+    "en": "E-sports arena: estimated $500–600 million",
+    "ar": "صالة الرياضات الإلكترونية: تقدير 500–600 مليون دولار"
+   }
+  ],
+  "why_en": "Sites need environmental monitoring, dust and waste plans and permits.",
+  "why_ar": "المواقع تحتاج رصداً بيئياً وخططاً للغبار والنفايات وتصاريح.",
+  "unk_en": "The Expo station and District 0 package values. Undisclosed.",
+  "unk_ar": "قيمة محطة إكسبو وحزمة المنطقة 0. غير مُفصح عنهما."
+ },
+ {
+  "id": "G25",
+  "h_en": "Saudi water contract awards fell to $3.94 billion in 2026",
+  "h_ar": "ترسيات عقود المياه السعودية تتراجع إلى 3.94 مليار دولار في 2026",
+  "do_en": "Move desalination consultancy targets to 2027. Aim 2026 effort at industrial water.",
+  "do_ar": "انقل أهداف استشارات التحلية إلى 2027. وجّه جهد 2026 إلى المياه الصناعية.",
+  "facts": [
+   {
+    "en": "2026 awards so far: $3.94 billion",
+    "ar": "ترسيات 2026 حتى الآن: 3.94 مليار دولار"
+   },
+   {
+    "en": "2025 awards: $10.7 billion",
+    "ar": "ترسيات 2025: 10.7 مليار دولار"
+   },
+   {
+    "en": "Desalination awards in 2026: none",
+    "ar": "ترسيات التحلية في 2026: لا شيء"
+   }
+  ],
+  "why_en": "Red Sea desalination work EH was watching has slipped into 2027.",
+  "why_ar": "أعمال تحلية البحر الأحمر التي كانت آفاق البيئة تتابعها انزلقت إلى 2027.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C18",
+  "h_en": "Veolia signed three Saudi partnerships in one day",
+  "h_ar": "فيوليا توقّع ثلاث شراكات سعودية في يوم واحد",
+  "do_en": "Decide: compete with Veolia at Ma'aden sites, or offer collection, transport and lab testing under it.",
+  "do_ar": "قرّر: منافسة فيوليا في مواقع معادن، أو عرض الجمع والنقل والفحص المخبري تحت مظلتها.",
+  "facts": [
+   {
+    "en": "Partners: Acwa, Ma'aden, Khazeen",
+    "ar": "الشركاء: أكوا، معادن، خازن"
+   },
+   {
+    "en": "Acwa fleet: about 9.7 million cubic metres a day",
+    "ar": "أسطول أكوا: نحو 9.7 مليون متر مكعب يومياً"
+   }
+  ],
+  "why_en": "Veolia is moving into EH's target segments: mining waste and storage hazardous waste.",
+  "why_ar": "فيوليا تدخل القطاعات التي تستهدفها آفاق البيئة: نفايات التعدين والنفايات الخطرة للتخزين.",
+  "unk_en": "The contract values. Undisclosed.",
+  "unk_ar": "قيم العقود. غير مُفصح عنها."
+ },
+ {
+  "id": "G23",
+  "h_en": "Construction started on Oxagon's AI data-centre campus",
+  "h_ar": "بدء إنشاء مجمّع مراكز بيانات الذكاء الاصطناعي في أوكساغون",
+  "do_en": "Ask the Oxagon campus developer who does construction-phase environmental monitoring.",
+  "do_ar": "اسأل مطوّر مجمّع أوكساغون عمّن يتولى الرصد البيئي أثناء الإنشاء.",
+  "facts": [
+   {
+    "en": "Under construction: 100 megawatts",
+    "ar": "قيد الإنشاء: 100 ميغاواط"
+   },
+   {
+    "en": "First phase: 360 megawatts, due 2028",
+    "ar": "المرحلة الأولى: 360 ميغاواط، في 2028"
+   },
+   {
+    "en": "Campus target: 1.5 gigawatts",
+    "ar": "هدف المجمّع: 1.5 غيغاواط"
+   }
+  ],
+  "why_en": "A coastal construction site needs marine studies, cooling-water and wastewater permits.",
+  "why_ar": "موقع إنشاء ساحلي يحتاج دراسات بحرية وتصاريح لمياه التبريد والصرف.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C02",
+  "h_en": "Aramco cut its September oil price for Asia to a six-year low",
+  "h_ar": "أرامكو تخفض سعر سبتمبر لآسيا إلى أدنى مستوى في ست سنوات",
+  "do_en": "No action. Replaced by the 5 October price card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة أسعار 5 أكتوبر.",
+  "facts": [
+   {
+    "en": "September price: $2 below the regional average",
+    "ar": "سعر سبتمبر: دولاران دون المتوسط الإقليمي"
+   },
+   {
+    "en": "World oil price: about $87 on 25 August",
+    "ar": "سعر النفط العالمي: نحو 87 دولاراً في 25 أغسطس"
+   }
+  ],
+  "why_en": "Maximum exports through the Red Sea raise tanker traffic and spill risk near EH's region.",
+  "why_ar": "تعظيم الصادرات عبر البحر الأحمر يزيد حركة الناقلات وخطر التسرب قرب منطقة آفاق البيئة.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G09",
+  "h_en": "Peace talks collapsed; Hormuz at a tenth of normal traffic",
+  "h_ar": "انهيار محادثات السلام وهرمز بعُشر حركته المعتادة",
+  "do_en": "No action. Replaced by the 4 October Hormuz card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة هرمز بتاريخ 4 أكتوبر.",
+  "facts": [
+   {
+    "en": "Ships through Hormuz, 10–16 August: 73",
+    "ar": "السفن العابرة لهرمز، 10–16 أغسطس: 73"
+   },
+   {
+    "en": "Oil price: about $87 on 25 August",
+    "ar": "سعر النفط: نحو 87 دولاراً في 25 أغسطس"
+   }
+  ],
+  "why_en": "A long closure keeps Jubail shut and moves spill risk to the Red Sea.",
+  "why_ar": "الإغلاق الطويل يُبقي الجبيل متوقفة وينقل خطر التسرب إلى البحر الأحمر.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G21",
+  "h_en": "MWAN opened 27 waste-facility opportunities worth over SAR 2 billion",
+  "h_ar": "«موان» يطرح 27 فرصة لمنشآت نفايات بأكثر من ملياري ريال",
+  "do_en": "Decide whether EH bids for the Madinah and Makkah packages.",
+  "do_ar": "قرّر هل تتقدم آفاق البيئة لحزمتَي المدينة المنورة ومكة المكرمة.",
+  "facts": [
+   {
+    "en": "Dammam: 13 opportunities, SAR 973 million",
+    "ar": "الدمام: 13 فرصة، 973 مليون ريال"
+   },
+   {
+    "en": "Madinah: 7 opportunities, SAR 780 million",
+    "ar": "المدينة المنورة: 7 فرص، 780 مليون ريال"
+   },
+   {
+    "en": "Qassim: 4 opportunities, SAR 235 million",
+    "ar": "القصيم: 4 فرص، 235 مليون ريال"
+   },
+   {
+    "en": "Makkah: 2 opportunities, SAR 97 million",
+    "ar": "مكة المكرمة: فرصتان، 97 مليون ريال"
+   },
+   {
+    "en": "Tabuk: 1 opportunity, SAR 34 million",
+    "ar": "تبوك: فرصة واحدة، 34 مليون ريال"
+   }
+  ],
+  "why_en": "First priced list of waste facilities in EH's home region. Madinah and Makkah are within range of Al-Juhfah.",
+  "why_ar": "أول قائمة مسعّرة لمنشآت نفايات في منطقة آفاق البيئة. المدينة ومكة ضمن نطاق الجحفة.",
+  "unk_en": "The tender platform and the deadlines. MWAN did not announce them.",
+  "unk_ar": "منصة الطرح والمواعيد النهائية. «موان» لم يعلنها."
+ },
+ {
+  "id": "G10",
+  "h_en": "The war reached Saudi soil: Jazan refinery hit twice",
+  "h_ar": "الحرب تبلغ الأراضي السعودية: مصفاة جازان تُصاب مرتين",
+  "do_en": "Check EH's spill-response readiness for Yanbu and Jazan.",
+  "do_ar": "تحقّق من جاهزية آفاق البيئة للاستجابة للتسربات في ينبع وجازان.",
+  "facts": [
+   {
+    "en": "Jazan refinery: 400,000 barrels a day, suspended",
+    "ar": "مصفاة جازان: 400 ألف برميل يومياً، متوقفة"
+   },
+   {
+    "en": "Tanker hit 63 nautical miles from Yanbu, 24 August",
+    "ar": "ناقلة أُصيبت على بعد 63 ميلاً بحرياً من ينبع، 24 أغسطس"
+   },
+   {
+    "en": "Sailors killed in one ship strike: at least 6",
+    "ar": "بحارة قُتلوا في ضربة واحدة: 6 على الأقل"
+   }
+  ],
+  "why_en": "This is EH's coastline. Spill response and water monitoring are live needs.",
+  "why_ar": "هذا ساحل آفاق البيئة. الاستجابة للتسربات ورصد المياه حاجتان قائمتان.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C04",
+  "h_en": "Sadara: all 26 units shut, $3.7 billion loan unresolved",
+  "h_ar": "صدارة: 26 وحدة متوقفة وقرض 3.7 مليار دولار بلا حل",
+  "do_en": "Watch for a Sadara rescue or restart announcement. That is the cue to contact them.",
+  "do_ar": "راقب إعلان إنقاذ أو إعادة تشغيل لصدارة. ذلك هو موعد التواصل معهم.",
+  "facts": [
+   {
+    "en": "Loans past the repayment pause: about $3.7 billion",
+    "ar": "قروض تجاوزت مهلة السداد: نحو 3.7 مليار دولار"
+   },
+   {
+    "en": "Units offline since late March: 26",
+    "ar": "الوحدات المتوقفة منذ أواخر مارس: 26"
+   },
+   {
+    "en": "Owners: Aramco 65%, Dow 35%",
+    "ar": "الملّاك: أرامكو 65%، داو 35%"
+   }
+  ],
+  "why_en": "A plant this size needs hazardous-waste clearance and environmental recommissioning before restart.",
+  "why_ar": "مصنع بهذا الحجم يحتاج إزالة نفايات خطرة وإعادة تأهيل بيئي قبل التشغيل.",
+  "unk_en": "Whether the banks agreed to wait. No default, rescue or restart has been announced.",
+  "unk_ar": "هل وافقت البنوك على الانتظار. لم يُعلن تعثر ولا إنقاذ ولا إعادة تشغيل."
+ },
+ {
+  "id": "C03",
+  "h_en": "SABIC lost SAR 833 million; five Jubail lines still shut",
+  "h_ar": "سابك تخسر 833 مليون ريال وخمسة خطوط في الجبيل ما زالت متوقفة",
+  "do_en": "No action. Replaced by the 25 October results card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة نتائج 25 أكتوبر.",
+  "facts": [
+   {
+    "en": "April–June sales: SAR 24.8 billion (−5%)",
+    "ar": "مبيعات أبريل–يونيو: 24.8 مليار ريال (−5%)"
+   },
+   {
+    "en": "Net loss: SAR 833 million",
+    "ar": "صافي الخسارة: 833 مليون ريال"
+   },
+   {
+    "en": "Volumes: −34%; prices: +42%",
+    "ar": "الأحجام: −34%؛ الأسعار: +42%"
+   }
+  ],
+  "why_en": "A restart of the five lines means permit renewals, wastewater recommissioning and emissions checks.",
+  "why_ar": "إعادة تشغيل الخطوط الخمسة تعني تجديد التصاريح وإعادة تشغيل أنظمة الصرف وفحوص الانبعاثات.",
+  "unk_en": "When production returns. SABIC told the stock exchange it cannot estimate it.",
+  "unk_ar": "موعد عودة الإنتاج. سابك أبلغت السوق المالية بأنها لا تستطيع تقديره."
+ },
+ {
+  "id": "G29",
+  "h_en": "PIF's 2026–2030 strategy: six domestic groups, private capital first",
+  "h_ar": "استراتيجية الصندوق 2026–2030: ست منظومات محلية ورأس المال الخاص أولاً",
+  "do_en": "Decide if EH approaches SIRC-group companies about treatment, landfill or sorting partnerships.",
+  "do_ar": "قرّر هل تتواصل آفاق البيئة مع شركات مجموعة سرك بشأن شراكات المعالجة أو المرادم أو الفرز.",
+  "facts": [
+   {
+    "en": "PIF assets, end-2025: more than $900 billion",
+    "ar": "أصول الصندوق، نهاية 2025: أكثر من 900 مليار دولار"
+   },
+   {
+    "en": "Domestic groups: 6",
+    "ar": "المنظومات المحلية: 6"
+   }
+  ],
+  "why_en": "Waste and recycling sit inside a named PIF group. PIF wants private partners to build it.",
+  "why_ar": "النفايات وإعادة التدوير ضمن منظومة مسمّاة في الصندوق. الصندوق يريد شركاء من القطاع الخاص.",
+  "unk_en": "A 2030 asset target. None was published.",
+  "unk_ar": "هدف للأصول في 2030. لم يُنشر."
+ },
+ {
+  "id": "G15",
+  "h_en": "Saudi Arabia signed a defence pact with Turkey and Pakistan",
+  "h_ar": "السعودية توقّع ميثاق دفاع مع تركيا وباكستان",
+  "do_en": "No action. Context only.",
+  "do_ar": "لا إجراء. للسياق فقط.",
+  "facts": [
+   {
+    "en": "Signed: 7 August 2026",
+    "ar": "التوقيع: 7 أغسطس 2026"
+   }
+  ],
+  "why_en": "Stronger deterrence changes the chance of attacks on energy and water sites.",
+  "why_ar": "ردع أقوى يغيّر احتمال الهجمات على مواقع الطاقة والمياه.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C06",
+  "h_en": "Acwa profit fell 36%; it won exclusive green-fuel export rights",
+  "h_ar": "أرباح أكوا تتراجع 36% وتفوز بالحق الحصري لتصدير الوقود الأخضر",
+  "do_en": "No action. Replaced by the 5 November results card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة نتائج 5 نوفمبر.",
+  "facts": [
+   {
+    "en": "April–June profit: SAR 308 million (−36%)",
+    "ar": "أرباح أبريل–يونيو: 308 ملايين ريال (−36%)"
+   },
+   {
+    "en": "Cash from operations: +7%",
+    "ar": "النقد من التشغيل: +7%"
+   },
+   {
+    "en": "Portfolio: above 98 gigawatts",
+    "ar": "المحفظة: أكثر من 98 غيغاواط"
+   }
+  ],
+  "why_en": "Every Acwa desalination project needs seawater studies, brine modelling and permits.",
+  "why_ar": "كل مشروع تحلية لأكوا يحتاج دراسات مياه بحر ونمذجة المحلول الملحي وتصاريح.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G02",
+  "h_en": "NEOM paused The Line; money moves to Oxagon",
+  "h_ar": "نيوم توقف ذا لاين والأموال تتجه إلى أوكساغون",
+  "do_en": "Put Oxagon on the prospect list for marine studies and permits.",
+  "do_ar": "أضف أوكساغون إلى قائمة الفرص لدراسات بحرية وتصاريح.",
+  "facts": [
+   {
+    "en": "Oxagon fresh funding: about $3 billion",
+    "ar": "تمويل جديد لأوكساغون: نحو 3 مليارات دولار"
+   },
+   {
+    "en": "Green-hydrogen plant under way: $8.4 billion",
+    "ar": "محطة الهيدروجين الأخضر قيد الإنشاء: 8.4 مليار دولار"
+   },
+   {
+    "en": "Data-centre campus planned: 1.5 gigawatts",
+    "ar": "مجمّع مراكز البيانات المخطط: 1.5 غيغاواط"
+   }
+  ],
+  "why_en": "Oxagon's port, factories and data centres need marine studies, cooling-water assessments and permits.",
+  "why_ar": "ميناء أوكساغون ومصانعها ومراكز بياناتها تحتاج دراسات بحرية وتقييم مياه التبريد وتصاريح.",
+  "unk_en": "The SAR 60 billion set aside for cancelled contractors. One report, unconfirmed.",
+  "unk_ar": "مبلغ 60 مليار ريال المخصص للمقاولين الملغاة عقودهم. تقرير واحد غير مؤكد."
+ },
+ {
+  "id": "C01",
+  "h_en": "Aramco: record half-year profit, dividend only half covered by cash",
+  "h_ar": "أرامكو: أرباح قياسية في النصف الأول والنقد يغطي نصف التوزيعات فقط",
+  "do_en": "No action. Replaced by the 3 November results card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة نتائج 3 نوفمبر.",
+  "facts": [
+   {
+    "en": "Half-year profit: $67.2 billion (+29%)",
+    "ar": "أرباح النصف الأول: 67.2 مليار دولار (+29%)"
+   },
+   {
+    "en": "April–June spare cash: $12.3 billion",
+    "ar": "النقد المتاح أبريل–يونيو: 12.3 مليار دولار"
+   },
+   {
+    "en": "Quarterly dividend: $21.9 billion",
+    "ar": "التوزيعات الفصلية: 21.9 مليار دولار"
+   }
+  ],
+  "why_en": "Attacked Aramco sites need emergency response, oil-waste clean-up and compliance work.",
+  "why_ar": "مواقع أرامكو المتضررة تحتاج استجابة طارئة وتنظيف مخلفات نفطية وأعمال امتثال.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G13",
+  "h_en": "Second-quarter budget deficit shrank to SAR 34.3 billion",
+  "h_ar": "عجز الميزانية في الربع الثاني يتقلص إلى 34.3 مليار ريال",
+  "do_en": "No action. Replaced by the 3 November budget card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة الميزانية بتاريخ 3 نوفمبر.",
+  "facts": [
+   {
+    "en": "April–June deficit: SAR 34.3 billion",
+    "ar": "عجز أبريل–يونيو: 34.3 مليار ريال"
+   },
+   {
+    "en": "Half-year deficit: SAR 160 billion",
+    "ar": "عجز النصف الأول: 160 مليار ريال"
+   },
+   {
+    "en": "Debt: SAR 1.685 trillion",
+    "ar": "الدين: 1.685 تريليون ريال"
+   }
+  ],
+  "why_en": "Government environmental spending will favour compliance, water security and emergency response.",
+  "why_ar": "الإنفاق البيئي الحكومي سيفضّل الامتثال وأمن المياه والاستجابة الطارئة.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G11",
+  "h_en": "Missiles damaged a desalination plant in Kuwait",
+  "h_ar": "صواريخ تلحق أضراراً بمحطة تحلية في الكويت",
+  "do_en": "Draft a one-page offer: intake security, contamination monitoring, emergency plans.",
+  "do_ar": "أعدّ عرضاً من صفحة واحدة: أمن المآخذ، رصد التلوث، خطط الطوارئ.",
+  "facts": [
+   {
+    "en": "Saudi drinking water from desalination: about 70%",
+    "ar": "مياه الشرب السعودية من التحلية: نحو 70%"
+   },
+   {
+    "en": "Date of the strike: 17 July",
+    "ar": "تاريخ الضربة: 17 يوليو"
+   }
+  ],
+  "why_en": "Water plants are now wartime targets. Red Sea plants gain value.",
+  "why_ar": "محطات المياه أصبحت أهدافاً في الحرب. محطات البحر الأحمر تزداد قيمة.",
+  "unk_en": "Damage costs. They were not disclosed.",
+  "unk_ar": "تكلفة الأضرار. لم يُفصح عنها."
+ },
+ {
+  "id": "G04",
+  "h_en": "Ras Mohaisen desalination plant on the Red Sea is funded",
+  "h_ar": "تمويل محطة تحلية رأس محيسن على البحر الأحمر",
+  "do_en": "Ask the Acwa-led team who does marine monitoring at Ras Mohaisen.",
+  "do_ar": "اسأل الفريق بقيادة أكوا عمّن يتولى الرصد البحري في رأس محيسن.",
+  "facts": [
+   {
+    "en": "Funding signed: about $686 million",
+    "ar": "التمويل الموقّع: نحو 686 مليون دولار"
+   },
+   {
+    "en": "Capacity: 300,000 cubic metres a day",
+    "ar": "الطاقة: 300 ألف متر مكعب يومياً"
+   },
+   {
+    "en": "Solar farm: 30 megawatts",
+    "ar": "المحطة الشمسية: 30 ميغاواط"
+   }
+  ],
+  "why_en": "Every new desalination plant needs marine studies, brine modelling and construction monitoring.",
+  "why_ar": "كل محطة تحلية جديدة تحتاج دراسات بحرية ونمذجة المحلول الملحي ورصداً أثناء الإنشاء.",
+  "unk_en": "When Jubail 4 & 6 funding will be signed. It has waited since December 2024.",
+  "unk_ar": "موعد توقيع تمويل الجبيل 4 و6. ينتظر منذ ديسمبر 2024."
+ },
+ {
+  "id": "G12",
+  "h_en": "Oil slicks in the Gulf are four times larger",
+  "h_ar": "بقع النفط في الخليج تتضاعف أربع مرات",
+  "do_en": "No action now. Clean-up starts only after the fighting stops.",
+  "do_ar": "لا إجراء الآن. التنظيف يبدأ بعد توقف القتال فقط.",
+  "facts": [
+   {
+    "en": "Slick area, March 2026: about four times a year earlier",
+    "ar": "مساحة البقع، مارس 2026: نحو أربعة أضعاف العام السابق"
+   },
+   {
+    "en": "Tankers stuck in the Gulf: more than 85",
+    "ar": "ناقلات عالقة في الخليج: أكثر من 85"
+   },
+   {
+    "en": "Oil on board: over 21 billion litres",
+    "ar": "النفط على متنها: أكثر من 21 مليار لتر"
+   }
+  ],
+  "why_en": "Marine monitoring, spill response and coastal restoration are core EH services.",
+  "why_ar": "الرصد البحري والاستجابة للتسربات وإعادة تأهيل السواحل خدمات أساسية لآفاق البيئة.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G14",
+  "h_en": "Canada signed mining deals worth over C$1 billion in Jeddah",
+  "h_ar": "كندا توقّع اتفاقيات تعدين بأكثر من مليار دولار كندي في جدة",
+  "do_en": "No action. Context for the Ma'aden expansion.",
+  "do_ar": "لا إجراء. سياق لتوسعة معادن.",
+  "facts": [
+   {
+    "en": "Agreements: 13",
+    "ar": "الاتفاقيات: 13"
+   },
+   {
+    "en": "Value: over C$1 billion",
+    "ar": "القيمة: أكثر من مليار دولار كندي"
+   }
+  ],
+  "why_en": "More mining investment means more mine-site environmental work.",
+  "why_ar": "استثمار تعديني أكبر يعني أعمالاً بيئية أكثر في مواقع المناجم.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G05",
+  "h_en": "Clean-energy tenders stayed on schedule",
+  "h_ar": "منافسات الطاقة النظيفة تبقى في موعدها",
+  "do_en": "No action. Replaced by the 14 September SPPC card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة الشركة السعودية لشراء الطاقة بتاريخ 14 سبتمبر.",
+  "facts": [
+   {
+    "en": "Round 7: 5.3 gigawatts of solar and wind",
+    "ar": "الجولة السابعة: 5.3 غيغاواط شمسية ورياح"
+   },
+   {
+    "en": "Battery programme: 3 gigawatts",
+    "ar": "برنامج البطاريات: 3 غيغاواط"
+   }
+  ],
+  "why_en": "Solar, wind and battery sites need environmental studies and construction monitoring.",
+  "why_ar": "مواقع الطاقة الشمسية والرياح والبطاريات تحتاج دراسات بيئية ورصداً أثناء الإنشاء.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G03",
+  "h_en": "NEOM cancelled both Webuild contracts",
+  "h_ar": "نيوم تلغي عقدَي ويبيلد",
+  "do_en": "No action. Little new work here.",
+  "do_ar": "لا إجراء. لا أعمال جديدة تُذكر هنا.",
+  "facts": [
+   {
+    "en": "Trojena dams: about €2.8 billion, cancelled",
+    "ar": "سدود تروجينا: نحو 2.8 مليار يورو، ملغاة"
+   },
+   {
+    "en": "Rail line: about €1 billion, cancelled",
+    "ar": "خط السكة: نحو مليار يورو، ملغى"
+   },
+   {
+    "en": "Total NEOM construction stopped: over $8.4 billion",
+    "ar": "إجمالي إنشاءات نيوم المتوقفة: أكثر من 8.4 مليار دولار"
+   }
+  ],
+  "why_en": "Only site clean-up and land restoration where construction stopped.",
+  "why_ar": "فقط تنظيف مواقع وإعادة تأهيل أراضٍ حيث توقف البناء.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "C07",
+  "h_en": "Ma'aden continues its $110 billion mining expansion",
+  "h_ar": "معادن تواصل توسعتها التعدينية البالغة 110 مليارات دولار",
+  "do_en": "List the eight Ma'aden mega-projects and mark which ones EH can reach.",
+  "do_ar": "أعدّ قائمة بمشاريع معادن الثمانية الكبرى وحدّد ما تستطيع آفاق البيئة الوصول إليه.",
+  "facts": [
+   {
+    "en": "Plan: about $110 billion over ten years",
+    "ar": "الخطة: نحو 110 مليارات دولار على عشر سنوات"
+   },
+   {
+    "en": "Mega-projects: 8",
+    "ar": "المشاريع الكبرى: 8"
+   },
+   {
+    "en": "New gold found: about 8 million ounces",
+    "ar": "ذهب مكتشف جديد: نحو 8 ملايين أونصة"
+   }
+  ],
+  "why_en": "Eight mega-mines mean years of studies, water management, waste handling and land restoration.",
+  "why_ar": "ثمانية مناجم كبرى تعني سنوات من الدراسات وإدارة المياه والنفايات وإعادة تأهيل الأراضي.",
+  "unk_en": "Ma'aden's April–June results. They were not found.",
+  "unk_ar": "نتائج معادن لأبريل–يونيو. لم يُعثر عليها."
+ },
+ {
+  "id": "C08",
+  "h_en": "HUMAIN's reported $5.3 billion data-centre loan is unconfirmed",
+  "h_ar": "قرض هيوماين المتداول بقيمة 5.3 مليار دولار غير مؤكد",
+  "do_en": "No action. Replaced by the 1 November Aramco–HUMAIN card.",
+  "do_ar": "لا إجراء. حلّت محلّه بطاقة أرامكو–هيوماين بتاريخ 1 نوفمبر.",
+  "facts": [
+   {
+    "en": "Reported loan: about $5.3 billion (one source)",
+    "ar": "القرض المتداول: نحو 5.3 مليار دولار (مصدر واحد)"
+   },
+   {
+    "en": "Planned capacity: 2 gigawatts near Riyadh",
+    "ar": "القدرة المخططة: 2 غيغاواط قرب الرياض"
+   }
+  ],
+  "why_en": "Data centres this size need permits, water studies and energy management.",
+  "why_ar": "مراكز بيانات بهذا الحجم تحتاج تصاريح ودراسات مياه وإدارة طاقة.",
+  "unk_en": "Whether the loan exists. HUMAIN, Goldman Sachs and the government have not confirmed it.",
+  "unk_ar": "هل القرض موجود. لم تؤكده هيوماين ولا غولدمان ساكس ولا الحكومة."
+ },
+ {
+  "id": "C05",
+  "h_en": "Alujain (Yanbu plastics) is back in profit",
+  "h_ar": "اللجين (بلاستيك ينبع) تعود إلى الربحية",
+  "do_en": "Ask Alujain who handles environmental approvals for the new Yanbu plant.",
+  "do_ar": "اسأل اللجين عمّن يتولى الموافقات البيئية لمصنع ينبع الجديد.",
+  "facts": [
+   {
+    "en": "January–March profit: SAR 12.2 million",
+    "ar": "أرباح يناير–مارس: 12.2 مليون ريال"
+   },
+   {
+    "en": "Six-month profit: SAR 104 million",
+    "ar": "أرباح ستة أشهر: 104 ملايين ريال"
+   },
+   {
+    "en": "Invested in the new plant: over SAR 1.1 billion",
+    "ar": "المستثمَر في المصنع الجديد: أكثر من 1.1 مليار ريال"
+   }
+  ],
+  "why_en": "The new plant at Yanbu needs approvals, wastewater and air-quality work, close to EH.",
+  "why_ar": "المصنع الجديد في ينبع يحتاج موافقات وأعمال صرف وجودة هواء، قريباً من آفاق البيئة.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G08",
+  "h_en": "New eco-resort under construction at AlUla",
+  "h_ar": "منتجع بيئي جديد قيد الإنشاء في العلا",
+  "do_en": "Ask the Royal Commission for AlUla who handles ecological monitoring for the resort.",
+  "do_ar": "اسأل الهيئة الملكية لمحافظة العلا عمّن يتولى الرصد البيئي للمنتجع.",
+  "facts": [
+   {
+    "en": "Resort: NUMAJ, 250 rooms",
+    "ar": "المنتجع: NUMAJ، 250 غرفة"
+   },
+   {
+    "en": "Target: LEED Gold certification",
+    "ar": "الهدف: شهادة ليد الذهبية"
+   }
+  ],
+  "why_en": "Nature-sensitive sites need approvals, water management and ecological monitoring.",
+  "why_ar": "المواقع الحساسة بيئياً تحتاج موافقات وإدارة مياه ورصداً بيئياً.",
+  "unk_en": "The construction value. It was not disclosed.",
+  "unk_ar": "قيمة الإنشاء. لم يُفصح عنها."
+ },
+ {
+  "id": "G06",
+  "h_en": "IFAT waste fair returns 4–6 September 2027",
+  "h_ar": "معرض إيفات للنفايات يعود 4–6 سبتمبر 2027",
+  "do_en": "Put IFAT, 4–6 September 2027, Riyadh Front, in the calendar.",
+  "do_ar": "ضع معرض إيفات، 4–6 سبتمبر 2027، واجهة الرياض، في التقويم.",
+  "facts": [
+   {
+    "en": "Waste investment opportunity: over $112 billion",
+    "ar": "فرص الاستثمار في النفايات: أكثر من 112 مليار دولار"
+   },
+   {
+    "en": "New facilities targeted by 2040: 848",
+    "ar": "منشآت جديدة مستهدفة حتى 2040: 848"
+   },
+   {
+    "en": "Landfill diversion goal: 90%",
+    "ar": "هدف التحويل عن المرادم: 90%"
+   }
+  ],
+  "why_en": "This is EH's core market. Every target is possible EH work or partnership.",
+  "why_ar": "هذا سوق آفاق البيئة الأساسي. كل هدف فيه عمل أو شراكة محتملة.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G07",
+  "h_en": "Diriyah awarded a $490 million museum contract",
+  "h_ar": "الدرعية ترسّي عقد متحف بقيمة 490 مليون دولار",
+  "do_en": "Ask the museum contractor who does construction environmental monitoring.",
+  "do_ar": "اسأل مقاول المتحف عمّن يتولى الرصد البيئي أثناء الإنشاء.",
+  "facts": [
+   {
+    "en": "Museum contract: $490 million",
+    "ar": "عقد المتحف: 490 مليون دولار"
+   },
+   {
+    "en": "Awarded so far: over $29 billion of $63 billion",
+    "ar": "المُرسّى حتى الآن: أكثر من 29 من 63 مليار دولار"
+   },
+   {
+    "en": "Next: opera house, about $1.4 billion",
+    "ar": "التالي: دار الأوبرا، نحو 1.4 مليار دولار"
+   }
+  ],
+  "why_en": "Green-building certification creates demand for sustainability consulting and monitoring.",
+  "why_ar": "شهادات المباني الخضراء تولّد طلباً على استشارات الاستدامة والرصد.",
+  "unk_en": "",
+  "unk_ar": ""
+ },
+ {
+  "id": "G01",
+  "h_en": "PIF switched to saving mode",
+  "h_ar": "صندوق الاستثمارات العامة يتحول إلى وضع الترشيد",
+  "do_en": "Sort EH's target list: keep water, waste, industry and compliance work first.",
+  "do_ar": "رتّب قائمة أهداف آفاق البيئة: المياه والنفايات والصناعة والامتثال أولاً.",
+  "facts": [
+   {
+    "en": "Construction commitments: reported cut from $71 billion to $30 billion",
+    "ar": "الالتزامات الإنشائية: تخفيض متداول من 71 إلى 30 مليار دولار"
+   },
+   {
+    "en": "PIF share in new projects: 30–40%",
+    "ar": "حصة الصندوق في المشاريع الجديدة: 30–40%"
+   },
+   {
+    "en": "Protected: Expo 2030 and the 2034 World Cup",
+    "ar": "محمية: إكسبو 2030 وكأس العالم 2034"
+   }
+  ],
+  "why_en": "Money now goes to projects with fixed deadlines or commercial sense.",
+  "why_ar": "الأموال تتجه الآن إلى المشاريع ذات المواعيد الثابتة أو الجدوى التجارية.",
+  "unk_en": "The $71 billion and $30 billion figures are press reports. PIF's published strategy gives no such number.",
+  "unk_ar": "رقما 71 و30 مليار دولار من الصحافة. استراتيجية الصندوق المنشورة لا تذكرهما."
+ },
+ {
+  "id": "C09",
+  "h_en": "Veolia's two Jubail projects keep moving",
+  "h_ar": "مشروعا فيوليا في الجبيل يواصلان التقدم",
+  "do_en": "Decide if EH approaches Veolia for testing, monitoring or operations-support roles.",
+  "do_ar": "قرّر هل تتواصل آفاق البيئة مع فيوليا لأدوار الفحص أو الرصد أو دعم التشغيل.",
+  "facts": [
+   {
+    "en": "Water-recycling contract: $500 million, 30 years",
+    "ar": "عقد إعادة تدوير المياه: 500 مليون دولار، 30 سنة"
+   },
+   {
+    "en": "Hazardous-waste-to-energy plant: 121,000 tonnes a year",
+    "ar": "محطة تحويل النفايات الخطرة إلى طاقة: 121 ألف طن سنوياً"
+   },
+   {
+    "en": "Water plant starts: 2028",
+    "ar": "بدء محطة المياه: 2028"
+   }
+  ],
+  "why_en": "Veolia is both a competitor and a possible partner.",
+  "why_ar": "فيوليا منافس وشريك محتمل في آن واحد.",
+  "unk_en": "",
+  "unk_ar": ""
+ }
+]

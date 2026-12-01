@@ -1,0 +1,107 @@
+{
+ "generated": "2026-12-01 14:53",
+ "title": "Change table — News briefing: fast-read cards (1 Dec 2026)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Embed the fast-read text and helpers",
+   "occurrences": 1,
+   "ok": true,
+   "old": "\n];\n\nconst AUDIT = [",
+   "new": "\n];\n/* Fast-read text for each item (pipeline/news_fast_read.json, 1 Dec 2026). An id that is missing keeps the full layout. */\nconst FAST = {\"C16\":{\"h\":\"Acwa profit up 71%; Veolia enters its desalination plants\",\"do\":\"Decide if EH targets monitoring and operations-support subcontracts at Acwa sites.\",\"facts\":[\"Quarterly profit: SAR 635 million (+71%)\",\"Revenue: SAR 2.2 billion (+33%)\",\"Portfolio:"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Styles for the next-step line, key facts and the More detail toggle",
+   "occurrences": 1,
+   "ok": true,
+   "old": ".c-head{font-size:13.5px; color:var(--ink-soft); line-height:1.4; font-weight:500}",
+   "new": ".c-head{font-size:13.5px; color:var(--ink-soft); line-height:1.4; font-weight:500}\n.c-head.fast{font-size:14.5px; color:var(--ink); font-weight:700}\n.c-do{margin-top:9px; padding:8px 10px; border-radius:8px; background:var(--eh-green-l); color:var(--ink); font-size:12.5px; line-height:1.45}\n.c-do b{color:var(--eh-green-d); font-weight:800; margin-right:5px}\n.c-do.none{background:transparent; paddi"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Card: short headline and the next-step line",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <div class=\"c-head\" style=\"margin-top:8px\">${esc(d.headline)}</div>",
+   "new": "    <div class=\"c-head${fr(d)?' fast':''}\" style=\"margin-top:8px\">${esc(shortHead(d))}</div>\n    ${fr(d)&&fr(d).do?`<div class=\"c-do${isNoAct(fr(d))?' none':''}\"><b>Next step</b>${esc(fr(d).do)}</div>`:''}"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Card link wording",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<span class=\"c-more\">View full intelligence →</span>",
+   "new": "<span class=\"c-more\">Key facts and detail →</span>"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Table: short headline",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<td class=\"t-head\">${esc(d.headline)}</td>",
+   "new": "<td class=\"t-head\">${esc(shortHead(d))}</td>"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Flagged list: short headline",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"fr-desc\">${esc(d.headline)}</div>",
+   "new": "<div class=\"fr-desc\">${esc(shortHead(d))}</div>"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Panel: short headline",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <h3>${esc(d.headline)}</h3>",
+   "new": "    <h3>${esc(shortHead(d))}</h3>"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Panel: next step, key facts, why it matters and not-known first; the original fields open under More detail",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <div class=\"pf ${accent}\"><div class=\"pf-lab\">What happened</div><div class=\"pf-val\">${esc(d.detail)}</div></div>",
+   "new": "    ${f?`<div class=\"fx-do${isNoAct(f)?' none':''}\"><span class=\"lab\">Next step</span>${esc(f.do)}</div>\n    ${f.facts.length?`<div class=\"pf ${accent}\"><div class=\"pf-lab\">Key facts</div><ul class=\"fx-facts\">${f.facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}\n    <div class=\"pf ${accent}\"><div class=\"pf-lab\">Why it matters to EH</div><div class=\"pf-val\">${esc(f.why)}</div></div>\n    "
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Panel: close the More detail block after the original fields",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <div class=\"pf ${accent}\"><div class=\"pf-lab\">What it means for EH</div><div class=\"pf-val\">${esc(d.relevance)}</div></div>",
+   "new": "    <div class=\"pf ${accent}\"><div class=\"pf-lab\">What it means for EH</div><div class=\"pf-val\">${esc(d.relevance)}</div></div>\n    ${f?'</details>':''}"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Panel: look up the fast-read text",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  const accent = gov?'':'blue';",
+   "new": "  const accent = gov?'':'blue';\n  const f = fr(d);"
+  }
+ ]
+}

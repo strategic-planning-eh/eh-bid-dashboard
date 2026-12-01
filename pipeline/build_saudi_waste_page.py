@@ -16,6 +16,7 @@ GEO = os.path.join(HERE, 'sources', 'ne_sau_adm1_simplified.geojson')
 D = json.load(open(SRC, encoding='utf-8'))
 G = json.load(open(GEO, encoding='utf-8'))
 NCP = json.load(open(os.path.join(HERE, 'ncec_permits_2026.json'), encoding='utf-8'))   # NCEC permit figures (one source, shared with other pages)
+UNH = json.load(open(os.path.join(HERE, 'un_hazardous_reported.json'), encoding='utf-8'))   # hazardous waste Saudi Arabia reported to the UN 2016-2020 + the 2017 industrial survey
 YRS = [str(y) for y in range(2017, 2025)]
 
 # ---------------------------------------------------------------- analysis (all from D)
@@ -93,6 +94,13 @@ rv = D['revisions']; jy = D['jy_total']['v']
 jy24_split = sum(g(jm, 'hazardous', k, '2024') for k in ('incineration', 'burial', 'recycling')) + g(jm, 'nonhazardous', 'burial', '2024')
 jy24_rate_calc = D['recycled']['v']['jy']['2024'] / jy['2024']
 RN = {r['code']: (r['en'], r['ar']) for r in D['meta']['regions']}
+hzr = {y: float(v) for y, v in UNH['un']['hazardous_generated_t'].items()}
+hz_jump = S23['hazardous']['total'] / hzr['2020']; hz_cagr = hz_jump ** (1 / 3) - 1
+_ind = lambda S: sum(S['total'][k] for k in ('mining', 'manufacturing', 'electricity'))
+ind17, ind23, ind24 = float(UNH['industrial_survey_2017']['industrial_waste_t_approx']), _ind(S23), _ind(S24)
+ind_cagr = (ind23 / ind17) ** (1 / 6) - 1
+A['hazgap'] = {'recorded': hzr, 'seea': {'2023': S23['hazardous']['total'], '2024': S24['hazardous']['total']}, 'jump': hz_jump, 'cagr': hz_cagr,
+               'exp20': UNH['un']['hazardous_exported_t']['2020'], 'ind17': ind17, 'ind23': ind23, 'ind24': ind24, 'ind_cagr': ind_cagr}
 seea_msw = D['seea']['summary']['Percentage of Municipal Waste of the Total Waste Quantity']['2024'] * S24['total']['total']
 REG = [
  # sev, title EN, title AR, evidence EN, evidence AR, handling EN, handling AR
@@ -121,6 +129,11 @@ REG = [
   f"المملكة 2021: المعالَج {mt(treat['2021'])} مقابل المجموع {mt(g(mat,'KSA','total','2021'))}؛ 2024: المعالَج {mt(treat['2024'])} مقابل المجموع {mt(g(mat,'KSA','total','2024'))}. تختلف {len(mism)} حالة (منطقة-سنة) بأكثر من 10%، أسوؤها " + '؛ '.join(f"{RN[c][1]} {y} ({(tr/col-1):+.0%})" for c, y, col, tr in worst) + '.',
   'Flagged ⚠ per region and year on the map and table; landfill and recycling measures use table 3-10 as published.',
   'معلَّمة بـ⚠ لكل منطقة وسنة في الخريطة والجدول؛ ومقاييس الدفن والتدوير من جدول 3-10 كما نُشر.'),
+ ('critical', 'No measured trend for hazardous waste: earlier official figures do not join up with the accounts', 'لا اتجاه مقيس للنفايات الخطرة: الأرقام الرسمية السابقة لا تتصل بالحسابات',
+  f"Before the waste accounts, the Ministry of Environment, Water and Agriculture reported national hazardous waste to the United Nations: {f0(hzr['2016'])} t (2016), {f0(hzr['2018'])} t (2018), {f0(hzr['2019'])} t (2019) and {f0(hzr['2020'])} t (2020). GASTAT's accounts then give {mt(S23['hazardous']['total'])} for 2023 — {hz_jump:.1f} times the 2020 figure, which would need {hz_cagr:.0%} growth a year. The two are counting different things, and no figure was found for 2017, 2021 or 2022. Exports disagree too: {f0(UNH['un']['hazardous_exported_t']['2020'])} t reported for 2020 against {f0(U23['hazardous']['exports'])} t in the accounts. For industry as a whole, GASTAT's own 2017 survey gave about {ind17/1e6:.1f} Mt against {mt(ind23)} in the 2023 accounts, about {ind_cagr:+.1%} a year, next to the +{(ind24/ind23-1):.0%} applied for 2024.",
+  f"قبل حسابات النفايات أبلغت وزارة البيئة والمياه والزراعة الأمم المتحدة بالنفايات الخطرة وطنياً: {f0(hzr['2016'])} طن (2016)، و{f0(hzr['2018'])} طن (2018)، و{f0(hzr['2019'])} طن (2019)، و{f0(hzr['2020'])} طن (2020). ثم تعطي حسابات الهيئة {mt(S23['hazardous']['total'])} لعام 2023 — أي {hz_jump:.1f} أضعاف رقم 2020، وهو ما يستلزم نمواً {hz_cagr:.0%} سنوياً. فالمصدران يقيسان شيئين مختلفين، ولم يُعثر على رقم للأعوام 2017 و2021 و2022. والصادرات مختلفة كذلك: {f0(UNH['un']['hazardous_exported_t']['2020'])} طن مبلَّغ عنها لعام 2020 مقابل {f0(U23['hazardous']['exports'])} طن في الحسابات. وللصناعة إجمالاً أعطى مسح الهيئة لعام 2017 نحو {ind17/1e6:.1f} Mt مقابل {mt(ind23)} في حسابات 2023، أي نحو {ind_cagr:+.1%} سنوياً، إلى جانب +{(ind24/ind23-1):.0%} المطبَّقة لعام 2024.",
+  "Shown as 'recorded' against 'estimated' in the chart at the end of this page. No growth rate for hazardous waste is quoted; the market is given as a range, not a trend. Ask MWAN for manifest tonnage by year.",
+  'تُعرض في الرسم آخر الصفحة على أنها «مسجَّلة» مقابل «مقدَّرة». لا يُذكر معدل نمو للنفايات الخطرة، ويُعرض السوق نطاقاً لا اتجاهاً. يُطلب من «موان» أطنان بيانات النقل حسب السنة.'),
  ('major', 'Early treatment data looks filled in as "all landfilled"', 'بيانات المعالجة المبكرة تبدو معبّأة على أنها «كلها دُفنت»',
   f"Landfill equals collected exactly, with zero recycling, in {len(derived['2017'])} regions in 2017, {len(derived['2018'])} in 2018 and {len(derived['2019'])} in 2019. Recycling is recorded as 0 in {len(zero_rec)} region-years, e.g. Tabuk 2017–2020, Hail and Al-Jouf 2017–2019, Madinah 2023–2024 — more likely missing than zero.",
   f"يساوي الدفنُ المجموعَ تماماً مع تدوير صفر في {len(derived['2017'])} مناطق في 2017، و{len(derived['2018'])} في 2018، و{len(derived['2019'])} في 2019. والتدوير مسجّل صفراً في {len(zero_rec)} حالة (منطقة-سنة)، مثل تبوك 2017–2020 وحائل والجوف 2017–2019 والمدينة 2023–2024 — والأرجح أنها بيانات ناقصة لا أصفار.",
@@ -187,7 +200,7 @@ A['proj'] = {'hz_f': hz_f, 'spec_f': spec_f, 'sector_f': {k: v[0] for k, v in se
   'mun_f': fac(D['municipal_total']['v']['2023'], D['municipal_total']['v']['2024']),
   'jy_f': fac(D['jy_total']['v']['2023'], D['jy_total']['v']['2024'])}
 
-payload = json.dumps({'D': D, 'A': A, 'G': G, 'NC': NCP, 'built': dt.date.today().isoformat()}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+payload = json.dumps({'D': D, 'A': A, 'G': G, 'NC': NCP, 'UN': UNH, 'built': dt.date.today().isoformat()}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 CSS = r"""
 *{box-sizing:border-box}html,body{margin:0;padding:0}
@@ -316,7 +329,7 @@ ul.dn{margin:6px 0 0;padding-inline-start:20px;font-size:13.5px}ul.dn li{margin:
 """
 
 JS = r"""
-const P=JSON.parse(document.getElementById('DATA').textContent), D=P.D, A=P.A, G=P.G, NC=P.NC;
+const P=JSON.parse(document.getElementById('DATA').textContent), D=P.D, A=P.A, G=P.G, NC=P.NC, UN=P.UN;
 let LANG='en'; try{LANG=localStorage.getItem('ehhub.lang')||localStorage.getItem('sw.lang')||'en'}catch(e){}
 let METRIC='cumlf', YEAR=2024, SEL=null, PTS=true, SORT=null;
 const $=id=>document.getElementById(id), L=(en,ar)=>LANG==='ar'?ar:en, RTL=()=>LANG==='ar';
@@ -590,6 +603,31 @@ function axisT(v){return v>=1e6?NF(v/1e6,v%1e6?1:0)+(LANG==='ar'?' مليون':'
 function lgd(cats){return `<div class="lg">${cats.map(([k,l,cls])=>`<span><i style="background:var(--c${cls.slice(1)})"></i>${l}</span>`).join('')}</div>`;}
 
 // ---------- sections
+function hazGapChart(id){ // recorded (Ministry -> UN) vs estimated (GASTAT accounts); years with no published figure are stated, never filled in
+  const HG=A.hazgap,yrs=['2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+  const nw=($(id).clientWidth||1100)<620;   // phone: a narrower drawing with short labels, so the text stays readable
+  const W=nw?560:1100,H=nw?340:330,pl=nw?74:92,pr=nw?8:14,pt=26,pb=44,max=niceMax(HG.seea['2024']),bw=(W-pl-pr)/yrs.length,Yp=v=>pt+(H-pt-pb)*(1-v/max);
+  const dir=RTL()?'rtl':'ltr',VL=v=>nw?NF(v/1e6,2):NF(v/1e6,2)+' '+L('million','مليون');
+  const srcU=L(UN.un.source_en,UN.un.source_ar),srcG=L('GASTAT waste accounts (SEEA) 2024, table 2-1','الهيئة العامة للإحصاء — حسابات النفايات 2024، جدول 2-1');
+  let s=`<svg class="ch" id="svg-${id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L('Hazardous waste: recorded by the Ministry 2016 to 2020, estimated by GASTAT 2023 and 2024','النفايات الخطرة: المسجَّل لدى الوزارة 2016–2020 والمقدَّر لدى الهيئة 2023 و2024'))}" style="direction:ltr">`+pdefs(id);
+  ticks(max).forEach(t=>{s+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${Yp(t)}" y2="${Yp(t)}"></line><text x="${pl-6}" y="${Yp(t)}" text-anchor="end" dominant-baseline="middle">${axisT(t)}</text>`;});
+  const xb=i=>pl+i*bw+bw*.2,wb=bw*.6;
+  s+=`<line class="xh" x1="${pl+7*bw-bw*.02}" x2="${pl+7*bw-bw*.02}" y1="${pt-14}" y2="${H-pb}"></line>`;
+  yrs.forEach((yr,i)=>{const rec=HG.recorded[yr],est=HG.seea[yr],v=rec!=null?rec:est,x=xb(i);let tp=`<b>${yr}</b><br>`;
+    if(v==null){s+=`<text x="${x+wb/2}" y="${Yp(0)-8}" text-anchor="middle" direction="${dir}" style="font-size:11px;fill:var(--eh-ink-3)">${nw?'—':L('none found','لم يُعثر')}</text>`;tp+=L('Searched, none found: no national hazardous-waste figure for this year in the UN database or GASTAT\'s releases (checked '+UN.captured+').','بُحث ولم يُعثر على رقم وطني للنفايات الخطرة لهذه السنة في قاعدة بيانات الأمم المتحدة أو إصدارات الهيئة (فُحص في '+UN.captured+').');}
+    else{const y1=Yp(v),proj=yr==='2024';
+      s+=`<rect class="${rec!=null?'s2':proj?'pj':'s1'}" ${proj?PF(id,'s1'):''} x="${x}" y="${y1}" width="${wb}" height="${Math.max(1,Yp(0)-y1)}" rx="3"></rect>`;
+      s+=`<text class="val" x="${x+wb/2}" y="${y1-7}" text-anchor="middle" direction="${dir}">${VL(v)}</text>`;
+      tp+=rec!=null?`${L('Recorded','مسجَّل')}: <span class='tn'>${NF(v)} ${L('tonnes','طن')}</span><br>${esc(srcU)}`:`${proj?L('Projected: 2023 ×','إسقاط: 2023 ×')+' '+NF(A.proj.hz_f,4):L('Estimated','مقدَّر')}: <span class='tn'>${NF(v)} ${L('tonnes','طن')}</span><br>${esc(srcG)}`;}
+    s+=`<text x="${x+wb/2}" y="${H-pb+17}" text-anchor="middle">${nw?"'"+yr.slice(2):yr}</text>`;
+    s+=`<rect class="hit" x="${pl+i*bw}" y="${pt}" width="${bw}" height="${H-pt-pb}" data-tip="${at(tp)}"></rect>`;});
+  const mid=(a,b)=>pl+(a+b)/2*bw;
+  s+=`<text class="lab" x="${mid(0,5)}" y="${H-8}" text-anchor="middle" direction="${RTL()?'rtl':'ltr'}">${esc(nw?L('Ministry, reported to the UN','الوزارة، المبلَّغ للأمم المتحدة'):L('Ministry of Environment, as reported to the UN','وزارة البيئة، كما أُبلغت به الأمم المتحدة'))}</text>`;
+  s+=`<text class="lab" x="${mid(7,9)}" y="${H-8}" text-anchor="middle" direction="${RTL()?'rtl':'ltr'}">${esc(nw?L('GASTAT','الهيئة'):L('GASTAT waste accounts','حسابات النفايات لدى الهيئة'))}</text>`;
+  const ay=Yp(max*.5)-46;s+=`<text class="val" x="${mid(5,7)}" y="${ay}" text-anchor="middle">×${NF(HG.jump,1)}</text><text x="${mid(5,7)}" y="${ay+17}" text-anchor="middle" direction="${dir}">${esc(nw?L('new source','مصدر جديد'):L('2020 to 2023','من 2020 إلى 2023'))}</text>`+(nw?'':`<text x="${mid(5,7)}" y="${ay+34}" text-anchor="middle" direction="${dir}">${esc(L('a change of source, not growth','تغيّر في المصدر لا نمو'))}</text>`);
+  s+=`<line class="axis" x1="${pl}" x2="${W-pr}" y1="${Yp(0)}" y2="${Yp(0)}"></line>`;
+  $(id).innerHTML=s+'</svg>'+`<div class="lg"><span><i style="background:var(--c2)"></i>${L('Recorded — what the Ministry reported','مسجَّل — ما أبلغت به الوزارة')}</span><span><i style="background:var(--c1)"></i>${L('Estimated — GASTAT accounts, 2023','مقدَّر — حسابات الهيئة، 2023')}</span><span><i class="h" style="background:var(--c1)"></i>${L('Projected — 2023 multiplied by a factor, 2024','إسقاط — 2023 مضروبة في معامل، 2024')}</span></div>`;bindTips($(id));}
+
 function render(){
   document.documentElement.lang=LANG;document.documentElement.dir=RTL()?'rtl':'ltr';
   document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
@@ -721,8 +759,12 @@ function notes(){
   const RG=A.register, SEV={critical:[L('Changes conclusions','يغيّر الاستنتاجات'),'var(--eh-bad)','var(--eh-bad-bg)'],major:[L('Use with care','يُستخدم بحذر'),'var(--eh-warn)','var(--eh-warn-bg)'],minor:[L('Minor','بسيط'),'var(--eh-ink-3)','var(--eh-muted-bg)']};
   $('h-notes').textContent=L('Data problems and gaps','مشكلات البيانات والفجوات');
   const cnt=k=>RG.filter(r=>r.sev===k).length;
-  $('dnotes').innerHTML=`<div class="note">${L(`${RG.length} problems found by checking every table against itself, against the other tables and against earlier GASTAT editions: ${cnt('critical')} change what the figures can be used for, ${cnt('major')} need care, ${cnt('minor')} are minor. Each says what this page does about it.`,`${RG.length} مشكلة وُجدت بمطابقة كل جدول مع نفسه ومع الجداول الأخرى ومع إصدارات الهيئة السابقة: ${cnt('critical')} تغيّر ما يصح استخدام الأرقام له، و${cnt('major')} تحتاج حذراً، و${cnt('minor')} بسيطة. ولكل منها ما تفعله الصفحة حيالها.`)}</div>`+
+  $('dnotes').innerHTML=`<div class="note">${L(`${RG.length} problems found by checking every table against itself, against the other tables, against earlier GASTAT editions and against what Saudi Arabia reported to the United Nations: ${cnt('critical')} change what the figures can be used for, ${cnt('major')} need care, ${cnt('minor')} are minor. Each says what this page does about it.`,`${RG.length} مشكلة وُجدت بمطابقة كل جدول مع نفسه ومع الجداول الأخرى ومع إصدارات الهيئة السابقة ومع ما أبلغت به المملكة الأمم المتحدة: ${cnt('critical')} تغيّر ما يصح استخدام الأرقام له، و${cnt('major')} تحتاج حذراً، و${cnt('minor')} بسيطة. ولكل منها ما تفعله الصفحة حيالها.`)}</div>`+
    RG.map((r,i)=>{const sv=SEV[r.sev];return `<div class="opp"><div class="n num" style="color:${sv[1]}">${i+1}</div><div><div class="st"><b>${esc(L(r.ten,r.tar))}</b> <span class="eha" style="background:${sv[2]};color:${sv[1]}">${sv[0]}</span></div><div class="st" style="font-size:13.5px;color:var(--eh-ink-2);margin-top:4px">${esc(L(r.en,r.ar))}</div><div class="ac" style="border-inline-start-color:${sv[1]}"><b style="color:${sv[1]}">${L('On this page','في هذه الصفحة')}:</b> ${esc(L(r.hen,r.har))}</div></div></div>`;}).join('');
+  const HG=A.hazgap;
+  $('hazgap-note').innerHTML=L('Million tonnes of hazardous waste a year, Kingdom. Two official sources, never published side by side. Tap a bar for its source.','مليون طن من النفايات الخطرة سنوياً، المملكة. مصدران رسميان لم يُنشرا جنباً إلى جنب. انقر عموداً لمعرفة مصدره.');
+  hazGapChart('c-hazgap');
+  $('hazgap-read').innerHTML=`<b>${L('Reading','القراءة')} <span class="eha">${L('EH analysis','تحليل آفاق البيئة')}</span>:</b> ${L('the Ministry recorded','سجّلت الوزارة')} ${T(HG.recorded['2020'],1)} ${L('of hazardous waste in 2020; GASTAT estimates','من النفايات الخطرة في 2020، وتقدّر الهيئة')} ${T(HG.seea['2023'],1)} ${L('for 2023. That is','لعام 2023. أي')} <span class="num" dir="ltr">×${NF(HG.jump,1)}</span> ${L('in three years, which is a change of source and coverage, not growth. The Ministry series itself doubles from 2016 to 2018, which looks like more generators being counted rather than more waste. So the honest statement is a range: about','في ثلاث سنوات، وهذا تغيّر في المصدر والتغطية لا نمو. وسلسلة الوزارة نفسها تتضاعف بين 2016 و2018، ما يوحي بزيادة عدد المولِّدين المحصَين لا بزيادة النفايات. فالقول الأمين هو نطاق: نحو')} ${T(HG.recorded['2020'],1)} ${L('recorded, about','مسجَّلة ونحو')} ${T(HG.seea['2023'],1)} ${L('estimated, true growth unknown. The gap is either waste nobody tracks or an artefact of the estimate; only MWAN\'s manifest data can say which.','مقدَّرة، والنمو الحقيقي غير معروف. والفرق إمّا نفايات لا يتتبعها أحد أو أثرٌ لطريقة التقدير، ولا يحسم ذلك إلا بيانات النقل لدى «موان».')}`;
   document.querySelectorAll('[data-sec]').forEach(el=>{const k=el.dataset.sec.split('|');el.textContent=L(k[0],k[1]);});
   document.querySelectorAll('.png:not(#mreset)').forEach(b=>b.textContent=L('Export PNG','تصدير PNG'));
   document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t.split('|');el.textContent=L(k[0],k[1]);});
@@ -835,7 +877,10 @@ HTML = f"""<!DOCTYPE html>
 
  <div class="sec" data-sec="6 · For EH and data problems|٦ · لآفاق البيئة ومشكلات البيانات"></div>
  <div class="card"><h2 id="h-eh"></h2><div id="opps"></div></div>
- <div class="card"><h2 id="h-notes"></h2><div id="dnotes"></div></div>
+ <div class="card"><h2 id="h-notes"></h2><div id="dnotes"></div>
+  <div class="hd" style="margin-top:18px"><h3 data-t="Hazardous waste: recorded against estimated, 2016–2024|النفايات الخطرة: المسجَّل مقابل المقدَّر، 2016–2024"></h3><button class="png" onclick="exPNG('c-hazgap','hazardous_recorded_vs_estimated')">Export PNG</button></div>
+  <div class="note" id="hazgap-note"></div><div id="c-hazgap"></div><div class="read" id="hazgap-read"></div>
+ </div>
  <div class="foot" id="foot"></div>
 </main>
 <div id="tip" role="tooltip"></div>

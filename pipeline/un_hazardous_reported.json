@@ -1,0 +1,20 @@
+{
+ "_howto": "Hazardous-waste figures Saudi Arabia reported to the United Nations before GASTAT's waste accounts existed, plus the one earlier GASTAT industrial survey. Used by build_saudi_waste_page.py for the 'recorded vs estimated' chart and its data-problem entry. Typed from the sources below on the capture date; nothing here is estimated. Edit here, re-run build_saudi_waste_page.py.",
+ "captured": "2026-12-01",
+ "un": {
+  "source_en": "UN Global SDG Database, indicator 12.4.2 — country data reported by the Ministry of Environment, Water and Agriculture",
+  "source_ar": "قاعدة بيانات الأمم المتحدة لمؤشرات التنمية المستدامة، المؤشر 12.4.2 — بيانات وطنية أبلغت بها وزارة البيئة والمياه والزراعة",
+  "url": "https://unstats.un.org/sdgapi/v1/sdg/Indicator/Data?indicator=12.4.2&areaCode=682",
+  "hazardous_generated_t": {"2016": 559334, "2018": 1092862, "2019": 1236983, "2020": 1734527},
+  "hazardous_exported_t": {"2020": 74107},
+  "manufacturing_waste_t": {"2018": 600000},
+  "notes_en": "All four hazardous points are flagged 'country data', none as estimated. No figure for 2017, 2021 or 2022. The database does not describe how the Ministry compiled them."
+ },
+ "industrial_survey_2017": {
+  "source_en": "GASTAT Industrial Economic Environment Survey 2017 (release of 27 December 2018)",
+  "source_ar": "الهيئة العامة للإحصاء — مسح البيئة الاقتصادية الصناعية 2017 (خبر 27 ديسمبر 2018)",
+  "url": "https://www.stats.gov.sa/en/w/-gastat-releases-results-of-industrial-economic-environment-survey-2017",
+  "industrial_waste_t_approx": 20200000,
+  "notes_en": "The release says 'about 20.2 million tonnes' (the English text drops the word 'million'; the Arabic has it). Only the press release was reachable: no hazardous split, no disposal methods, no list of industries covered. No 2018 or 2019 edition was found."
+ }
+}

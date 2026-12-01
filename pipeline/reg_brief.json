@@ -1,5 +1,5 @@
 {
- "_howto": "Monthly brief for the Regulatory news tab. Written by Business Development (with Claude) on the first Sunday of each month from that month's gov_news.json; one object per month, newest first. Every point must cite story ids from gov_news.json in `refs` — a point without a source is not published. Upload to pipeline/reg_brief.json; the hourly publisher copies it to the site (sealed like everything else).",
+ "_howto": "Monthly brief for the Regulatory news tab. Written by Business Development (with Claude) on the first Sunday of each month from that month's gov_news.json; one object per month, newest first. Every point must cite story ids from gov_news.json in `refs` — a point without a source is not published. Upload to pipeline/reg_brief.json; the hourly publisher copies it to the site (sealed like everything else). Fast-read fields (1 Dec 2026, optional): `headline_en/ar` on the month; `facts_en/ar` (list of short lines) on a by_body entry; `do_en/ar` (next step) and `why_en/ar` (one line) on a for_eh point. When present the page shows them first and keeps the full `en/ar` text under 'More detail'.",
  "briefs": [
   {
    "month": "2026-10",
@@ -17,6 +17,20 @@
      "ar": "ارتفعت تصاريح الربع الثالث 2026 بنسبة 42% عن الربع نفسه من 2025، بدفع من تصاريح المصانع الإنتاجية، وبأكثر من 6,600 تصريح في الربع (15 أكتوبر). ويحمل نحو 2,000 مصنع مرخّص من وزارة الصناعة والثروة المعدنية تصاريح هذا العام، إضافةً إلى أكثر من 75 تصريحاً لشركات لوجستية مرخّصة من «موانئ» داخل ثمانية موانئ. وصدر منذ بداية العام أكثر من 17,000 تصريح: الرياض أكثر من 2,600، والمنطقة الشرقية أكثر من 1,600، ومكة المكرمة أكثر من 1,200.",
      "refs": [
       "0181a3682769"
+     ],
+     "facts_en": [
+      "Permits in the third quarter: more than 6,600 (+42%)",
+      "Permits so far this year: more than 17,000",
+      "Riyadh more than 2,600; Eastern Region more than 1,600; Makkah more than 1,200",
+      "Licensed factories holding permits: about 2,000",
+      "Logistics companies in eight ports: more than 75 permits"
+     ],
+     "facts_ar": [
+      "تصاريح الربع الثالث: أكثر من 6,600 (+42%)",
+      "تصاريح هذا العام حتى الآن: أكثر من 17,000",
+      "الرياض أكثر من 2,600؛ المنطقة الشرقية أكثر من 1,600؛ مكة المكرمة أكثر من 1,200",
+      "مصانع مرخّصة تحمل تصاريح: نحو 2,000",
+      "شركات لوجستية في ثمانية موانئ: أكثر من 75 تصريحاً"
      ]
     }
    ],
@@ -27,7 +41,11 @@
      "ar": "كل تصريح يعني منشأة خاضعة للتنظيم عليها إدارة نفاياتها وفق معيار. وارتفاع ربعي بنسبة 42% تقوده المصانع يوسّع قاعدة المصنّعين المحتاجين إلى جمع النفايات الخطرة ومعالجتها والتخلص منها عبر جهات مرخّصة. يبيّن عدد التصاريح أين يتنامى النشاط الخاضع للتنظيم، ولا يبيّن كمية النفايات الخطرة التي تولّدها هذه المنشآت؛ فهو مؤشر لتوليد الفرص لا توقّع للأطنان.",
      "refs": [
       "0181a3682769"
-     ]
+     ],
+     "do_en": "Treat newly permitted factories as sales leads for hazardous-waste collection and disposal.",
+     "do_ar": "تعامل مع المصانع المصرّحة حديثاً كفرص بيع لجمع النفايات الخطرة والتخلص منها.",
+     "why_en": "More permitted factories means more sites that must manage waste to a standard. The count is not a tonnage forecast.",
+     "why_ar": "مصانع مصرّحة أكثر تعني مواقع أكثر ملزمة بإدارة نفاياتها وفق معيار. العدد ليس توقعاً للكميات."
     },
     {
      "kind": "watch",
@@ -35,7 +53,11 @@
      "ar": "تأتي مكة المكرمة، منطقة آفاق البيئة ومقر مجمع الجحفة، ثالثةً بأكثر من 1,200 تصريح بعد الرياض والمنطقة الشرقية. وتمثّل المناطق الثلاث المذكورة معاً نحو ثلث تصاريح العام، ولم يذكر الإعلان أرقاماً لبقية المناطق. يُقارن موقع عملاء الشريحة الأولى والمنافسين لدى آفاق البيئة بإجماليات الرياض والشرقية قبل البتّ في توسيع نطاق الجمع أو التغطية البيعية هناك.",
      "refs": [
       "0181a3682769"
-     ]
+     ],
+     "do_en": "Compare where EH's Tier 1 clients and rivals sit against the Riyadh and Eastern totals.",
+     "do_ar": "قارن مواقع عملاء آفاق البيئة من التصنيف الأول ومنافسيها بإجماليات الرياض والشرقية.",
+     "why_en": "Makkah is third with more than 1,200 permits. The release gives no figures for other regions.",
+     "why_ar": "مكة المكرمة ثالثة بأكثر من 1,200 تصريح. الإعلان لا يذكر أرقام المناطق الأخرى."
     },
     {
      "kind": "opportunity",
@@ -43,9 +65,15 @@
      "ar": "حصلت أكثر من 75 شركة خدمات لوجستية مرخّصة من «موانئ» على تصاريح للعمل داخل ثمانية موانئ. وتتعامل هذه الشركات مع مخلفات التزوّد بالوقود والتغليف ونفايات الحاويات، وهو ما يلتقي مع خط خدمات آفاق البيئة. يُضاف الرقم إلى خريطة الموانئ طبقةً مساندة؛ ولم تُذكر أسماء الموانئ في النص المتوافر لدى آفاق البيئة، فيُرجع إلى المركز أو إلى النص العربي للإعلان قبل نسب التصاريح إلى موانئ بعينها.",
      "refs": [
       "0181a3682769"
-     ]
+     ],
+     "do_en": "Add the 75-permit figure to the ports map.",
+     "do_ar": "أضف رقم 75 تصريحاً إلى خريطة الموانئ.",
+     "why_en": "Port logistics operators handle bunkering residues, packaging and container waste. The eight ports are not named in the text EH holds.",
+     "why_ar": "مشغّلو لوجستيات الموانئ يتعاملون مع مخلفات التزويد بالوقود والتغليف ونفايات الحاويات. الموانئ الثمانية غير مسمّاة في النص المتوفر لدى آفاق البيئة."
     }
-   ]
+   ],
+   "headline_en": "October: environmental permits up 42%",
+   "headline_ar": "أكتوبر: التصاريح البيئية ترتفع 42%"
   },
   {
    "month": "2026-09",
@@ -65,6 +93,16 @@
       "217122c1394e",
       "dd00f397f1c6",
       "caadd2678391"
+     ],
+     "facts_en": [
+      "Public digital violation reporting launched, 15 September",
+      "Monitoring agreement for Darin and Tarout island, 15 September",
+      "'Response 25' drill in the Eastern Province: 51 entities, 14 September"
+     ],
+     "facts_ar": [
+      "إطلاق خدمة البلاغ الرقمي عن المخالفات للجمهور، 15 سبتمبر",
+      "اتفاقية رصد لجزيرة دارين وتاروت، 15 سبتمبر",
+      "تمرين «استجابة 25» في المنطقة الشرقية: 51 جهة، 14 سبتمبر"
      ]
     }
    ],
@@ -75,7 +113,11 @@
      "ar": "البلاغات الرقمية من الجمهور تزيد احتمال أن يُبلَّغ عن موقع عميل — أو عن مجمع آفاق البيئة وأسطول النقل — ويُفتَّش بناءً على شكوى لا على جدول. يُستحسن تذكير فرق السلامة بالمواقع بأن النظافة الظاهرة والتوسيم باتا مهمين للجمهور كما للمفتشين.",
      "refs": [
       "217122c1394e"
-     ]
+     ],
+     "do_en": "Remind site HSE teams that housekeeping and labelling are now visible to the public.",
+     "do_ar": "ذكّر فرق الصحة والسلامة والبيئة في المواقع بأن النظافة والملصقات أصبحت مرئية للجمهور.",
+     "why_en": "Any site, including EH's facility and transport fleet, can now be reported and inspected on a complaint.",
+     "why_ar": "أي موقع، بما فيه منشأة آفاق البيئة وأسطول نقلها، يمكن الآن الإبلاغ عنه وتفتيشه بناءً على شكوى."
     },
     {
      "kind": "opportunity",
@@ -83,7 +125,11 @@
      "ar": "زيادة التفتيش المبني على الشكاوى ترفع عادةً الطلب على دعم الالتزام: ملفات التصاريح البيئية وبيانات نقل النفايات وشهادات التخلص مرتّبة. وثائق التتبع لدى آفاق البيئة (F02، F08–F10) هي ما سيُطلب من العملاء.",
      "refs": [
       "217122c1394e"
-     ]
+     ],
+     "do_en": "Keep EH's traceability documents (F02, F08–F10) ready to hand to clients.",
+     "do_ar": "أبقِ وثائق التتبع لدى آفاق البيئة (F02، F08–F10) جاهزة لتسليمها للعملاء.",
+     "why_en": "Complaint-driven inspections raise demand for permit files, waste manifests and disposal certificates.",
+     "why_ar": "التفتيش بناءً على الشكاوى يرفع الطلب على ملفات التصاريح وبيانات النفايات وشهادات التخلص."
     },
     {
      "kind": "opportunity",
@@ -92,9 +138,15 @@
      "refs": [
       "dd00f397f1c6",
       "caadd2678391"
-     ]
+     ],
+     "do_en": "Check whether EH is on the responder lists these drills draw from.",
+     "do_ar": "تحقّق هل آفاق البيئة مدرجة في قوائم المستجيبين التي تعتمد عليها هذه التمارين.",
+     "why_en": "The drill and the island agreement signal continued spending on marine-pollution readiness in the Eastern Province.",
+     "why_ar": "التمرين واتفاقية الجزيرة يشيران إلى استمرار الإنفاق على الجاهزية للتلوث البحري في المنطقة الشرقية."
     }
-   ]
+   ],
+   "headline_en": "September: the regulator widened its enforcement reach",
+   "headline_ar": "سبتمبر: الجهة الرقابية توسّع نطاق الإنفاذ"
   }
  ]
 }

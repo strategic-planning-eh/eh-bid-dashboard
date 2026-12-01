@@ -1,0 +1,67 @@
+{
+ "generated": "2026-12-01 15:04",
+ "title": "Change table — Vision 2030 dashboard: fast-read cards (1 Dec 2026)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "v",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Embed the fast-read text and helpers",
+   "occurrences": 1,
+   "ok": true,
+   "old": "const OWN_COLORS",
+   "new": "const FASTV = {\"NEOM\":{\"line\":[\"PIF's Tabuk region, now shifting from a city to AI and industry.\",\"منطقة الصندوق في تبوك، تتحول الآن من مدينة إلى الذكاء الاصطناعي والصناعة.\"],\"latest\":[[\"Oxagon is now the flagship.\",\"أوكساغون هي المشروع الرئيسي الآن.\"],[\"World Cup stadium inside The Line shelved (Reuters, 4 Oct 2026).\",\"تعليق ملعب كأس العالم داخل ذا لاين (رويترز، 4 أكتوبر 2026).\"],[\"Budgets cut by"
+  },
+  {
+   "file": "v",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Styles for the short line, Latest list and More detail",
+   "occurrences": 1,
+   "ok": true,
+   "old": ".card .desc{font-size:12.5px;color:var(--ink-soft);line-height:1.55;flex:1;}",
+   "new": ".card .desc{font-size:12.5px;color:var(--ink-soft);line-height:1.55;flex:1;}\n  .fv-line{font-size:15px !important;font-weight:600;line-height:1.5;color:var(--ink) !important;}\n  .fv-list{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.55;}.fv-list li{margin:4px 0;}\n  .fv-more{margin:0 0 18px;border-top:1px solid var(--line);padding-top:10px;}.fv-more>summary{cursor:pointer;font-w"
+  },
+  {
+   "file": "v",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "English card: one short line",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"desc\">${p.desc}</div>",
+   "new": "<div class=\"desc\">${fastLine(p,0,p.desc)}</div>"
+  },
+  {
+   "file": "v",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Arabic card: one short line",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"desc\">${arTxt(p,'desc')}</div>",
+   "new": "<div class=\"desc\">${fastLine(p,1,arTxt(p,'desc'))}</div>"
+  },
+  {
+   "file": "v",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "English drawer: line, Latest, Not known yet; original text under More detail",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <div class=\"d-section\"><div class=\"d-desc\">${p.desc}</div></div>\n    ${noteHtml}",
+   "new": "    ${fastBlock(p,0,`<div class=\"d-section\"><div class=\"d-desc\">${p.desc}</div></div>${noteHtml}`)}"
+  },
+  {
+   "file": "v",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Arabic drawer: same structure",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <div class=\"d-section\"><div class=\"d-desc\">${arTxt(p,'desc')}</div></div>\n    ${noteHtml}",
+   "new": "    ${fastBlock(p,1,`<div class=\"d-section\"><div class=\"d-desc\">${arTxt(p,'desc')}</div></div>${noteHtml}`)}"
+  }
+ ]
+}

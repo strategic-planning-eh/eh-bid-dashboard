@@ -1,0 +1,47 @@
+{
+ "generated": "2026-12-01 15:09",
+ "title": "Change table — PIF Strategy page: fast-read additions (1 Dec 2026)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "pif",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "New \"Start here\" panel above the overview",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<section class=\"eh-panel\" id=\"over\">",
+   "new": "<section class=\"eh-panel\" id=\"start\"><h2 id=\"start_h\"></h2><p class=\"sub\" id=\"start_p\"></p><ol id=\"startl\" class=\"startl\"></ol></section>\n\n<section class=\"eh-panel\" id=\"over\">"
+  },
+  {
+   "file": "pif",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Render the Start here list (EN/AR, with page citations)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  // ---- T&O\n",
+   "new": "  // ---- Start here (fast-read, 1 Dec 2026): five facts already on this page, each with a suggested next step\n  const START=[\n   {f:[\"Waste management is in PIF's plan for the first time. PIF does not say which kinds of waste.\",\"إدارة النفايات في خطة الصندوق لأول مرة. الصندوق لا يحدد أي أنواع النفايات.\"],d:[\"Ask SIRC which kinds of waste its role covers.\",\"اسأل «سرك» عن أنواع النفايات التي يشملها"
+  },
+  {
+   "file": "pif",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Opportunities and threats: first five shown, button opens the rest",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  document.getElementById('opps').innerHTML=to(S.opps);document.getElementById('threats').innerHTML=to(S.threats);",
+   "new": "  document.getElementById('opps').innerHTML=to(S.opps);document.getElementById('threats').innerHTML=to(S.threats);\n  ['opps','threats'].forEach(id=>{const ol=document.getElementById(id),n=ol.children.length;let b=document.getElementById(id+'_more');if(n<=5){if(b)b.remove();return;}\n    if(!b){b=document.createElement('button');b.id=id+'_more';b.className='tomore';ol.after(b);b.onclick=()=>{ol.clas"
+  },
+  {
+   "file": "pif",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Styles for Start here and the five-item cap",
+   "occurrences": 1,
+   "ok": true,
+   "old": "ol.to{padding-inline-start:20px;margin:0}",
+   "new": "ol.to{padding-inline-start:20px;margin:0}.startl{margin:6px 0 0;padding-inline-start:22px}.startl li{padding:10px 0;border-bottom:1px solid var(--eh-line,#e3e8ee)}.startl li:last-child{border-bottom:0}.startl .sf{font-weight:600;font-size:15px;line-height:1.5}.startl .sd{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--eh-tint,#eef4f1);font-size:14px;line-height:1.5}.startl .sd b"
+  }
+ ]
+}

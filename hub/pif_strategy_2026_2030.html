@@ -95,7 +95,7 @@ html.iosframe #ehcbtn,html.iosframe #ehcp{display:none !important}            /*
 .tiny{font-size:11px;color:var(--grey)}.grey{color:var(--grey)}td.c{text-align:center}
 .shiftwrap{overflow-x:auto}.shiftwrap svg{width:100%;min-width:640px;height:auto;display:block}
 .stitle{font-size:12px;fill:var(--grey);font-weight:600}.sbox{fill:var(--soft);stroke:var(--line)}.sbox0{stroke-dasharray:3 3}.sbar{fill:rgba(2,125,195,.35)}.slab{font-size:11.5px;fill:var(--ink)}.ebox{fill:var(--card);stroke:var(--b);stroke-width:1.5}.ebox5{stroke:var(--g);stroke-width:2.5}.elab{font-size:12.5px;font-weight:700;fill:var(--b)}.etag{font-size:10.5px;fill:var(--grey)}.lnk{fill:none;stroke:var(--b);stroke-opacity:.3;stroke-width:2}.lnk5{stroke:var(--g);stroke-opacity:.7;stroke-width:3}
-ol.to{padding-inline-start:20px;margin:0}ol.to li{padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
+ol.to{padding-inline-start:20px;margin:0}.startl{margin:6px 0 0;padding-inline-start:22px}.startl li{padding:10px 0;border-bottom:1px solid var(--eh-line,#e3e8ee)}.startl li:last-child{border-bottom:0}.startl .sf{font-weight:600;font-size:15px;line-height:1.5}.startl .sd{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--eh-tint,#eef4f1);font-size:14px;line-height:1.5}.startl .sd b{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--eh-leaf,#2e7d4f);margin-inline-end:8px}ol.to.cap li:nth-child(n+6){display:none}.tomore{margin-top:8px;font:600 13px inherit;color:var(--eh-sea,#0a6fb8);background:none;border:1px solid var(--eh-line,#d5dde5);border-radius:8px;padding:6px 12px;cursor:pointer}@media print{ol.to.cap li:nth-child(n+6){display:list-item}.tomore{display:none}}ol.to li{padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.nf{background:var(--soft);border:1px dashed var(--line);border-radius:14px;padding:3px 10px;font-size:12px;color:var(--grey)}
 nav a.xl{border-color:var(--g);color:var(--g)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;padding:24px;overflow:auto}.modal.on{display:block}.mbox{background:var(--card);color:var(--ink);max-width:960px;margin:0 auto;border-radius:12px;padding:18px 22px;border:1px solid var(--line)}.mhead{display:flex;align-items:center;gap:10px}.mhead h2{margin:0;color:var(--g);font-size:17px}.mhead button{margin-inline-start:auto;min-height:44px;padding:6px 14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:14px;cursor:pointer}
@@ -239,6 +239,8 @@ footer{color:var(--eh-ink-3);font-size:12px}
 <div data-k="howto" class="gl"></div>
 <div class="note d3" data-k="d3"></div>
 <div class="kpis" id="kpis"></div>
+
+<section class="eh-panel" id="start"><h2 id="start_h"></h2><p class="sub" id="start_p"></p><ol id="startl" class="startl"></ol></section>
 
 <section class="eh-panel" id="over"><h2 data-k="h_over"></h2><p class="sub" data-k="p_over"></p>
 <div class="row3"><div><h3 data-k="h_shifts"></h3><div id="shifts"></div></div><div><h3 data-k="h_obj"></h3><ol id="obj"></ol><div class="src" id="objsup"></div></div><div><h3 data-k="h_port"></h3><div id="ports"></div></div></div></section>
@@ -725,9 +727,22 @@ function drawAll(){
   document.getElementById('regabssrc').innerHTML=cite(esc(S.regional.absentSrc),S.regional.absentSrc);
   document.getElementById('regstate').innerHTML=P([S.regional.regionalStatement.en,S.regional.regionalStatement.ar])+' '+cite('Strategy document','Strategy document — whole document searched');
   document.getElementById('reginf').innerHTML=P([S.regional.inference.en,S.regional.inference.ar]);
+  // ---- Start here (fast-read, 1 Dec 2026): five facts already on this page, each with a suggested next step
+  const START=[
+   {f:["Waste management is in PIF's plan for the first time. PIF does not say which kinds of waste.","إدارة النفايات في خطة الصندوق لأول مرة. الصندوق لا يحدد أي أنواع النفايات."],d:["Ask SIRC which kinds of waste its role covers.","اسأل «سرك» عن أنواع النفايات التي يشملها دورها."],s:"Strategy document p.33"},
+   {f:["PIF wants private companies to run and expand its projects.","الصندوق يريد أن تشغّل الشركات الخاصة مشاريعه وتوسّعها."],d:["Mark the PIF-owned companies in EH's client list.","حدّد الشركات المملوكة للصندوق في قائمة عملاء آفاق البيئة."],s:"Strategy document p.23, p.41"},
+   {f:["PIF will push its companies to buy from Saudi suppliers.","الصندوق سيدفع شركاته للشراء من مورّدين سعوديين."],d:["Have EH's local-content figures ready for PIF-company tenders.","جهّز أرقام المحتوى المحلي لآفاق البيئة لمنافسات شركات الصندوق."],s:"Strategy document p.41"},
+   {f:["Car factories at King Abdullah Economic City are about 50 km from Al-Juhfah.","مصانع السيارات في مدينة الملك عبدالله الاقتصادية على بعد نحو 50 كم من الجحفة."],d:["Contact the car factories there about hazardous-waste collection.","تواصل مع مصانع السيارات هناك بشأن جمع النفايات الخطرة."],s:"Strategy document p.29, p.36"},
+   {f:["Red Sea Global buys about $700 million a year from Saudi firms.","البحر الأحمر الدولية تشتري بنحو 700 مليون دولار سنوياً من شركات سعودية."],d:["Check whether EH is a registered Red Sea Global supplier.","تحقّق هل آفاق البيئة مورّد مسجّل لدى البحر الأحمر الدولية."],s:"Strategy document p.56"}];
+  document.getElementById('start_h').textContent=P(['Start here: five points for EH','ابدأ من هنا: خمس نقاط لآفاق البيئة']);
+  document.getElementById('start_p').textContent=P(['Each fact is already on this page, with its source. The next steps are suggestions drafted for this page, not PIF\'s words.','كل حقيقة موجودة في هذه الصفحة مع مصدرها. الخطوات التالية مقترحات صيغت لهذه الصفحة، وليست من كلام الصندوق.']);
+  document.getElementById('startl').innerHTML=START.map(r=>`<li><div class="sf">${P(r.f)} <span class="tiny">${cite(esc(r.s),r.s,'H')}</span></div><div class="sd"><b>${P(['Suggested next step','الخطوة التالية المقترحة'])}</b>${P(r.d)}</div></li>`).join('');
   // ---- T&O
   const to=(arr)=>arr.map(r=>`<li>${P([r[0],r[1]])} <span class="tiny">${cite(esc(r[2]),r[2],r[3])} · ${r[3]}</span></li>`).join('');
   document.getElementById('opps').innerHTML=to(S.opps);document.getElementById('threats').innerHTML=to(S.threats);
+  ['opps','threats'].forEach(id=>{const ol=document.getElementById(id),n=ol.children.length;let b=document.getElementById(id+'_more');if(n<=5){if(b)b.remove();return;}
+    if(!b){b=document.createElement('button');b.id=id+'_more';b.className='tomore';ol.after(b);b.onclick=()=>{ol.classList.toggle('cap');lab();};ol.classList.add('cap');}
+    const lab=()=>{b.textContent=ol.classList.contains('cap')?P(['Show all ','عرض الكل '])+n:P(['Show the first five','عرض أول خمسة']);};lab();});
   // ---- none found
   document.getElementById('nonef').innerHTML=(LANG==='en'?S.noneFound.en:S.noneFound.ar).map(x=>`<span class="nf">${x}</span>`).join('');
   // ---- footer + modal

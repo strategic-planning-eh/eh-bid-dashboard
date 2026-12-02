@@ -13,6 +13,7 @@ RULES
 -->
 
 ## 2026-W49
+news | minor | Regulatory news | November 2026 monthly brief added: enforcement on illegal waste dumping in Riyadh and on factories, with four next steps for EH. It is written from headlines and covers mainly 1–9 November. | أُضيفت الخلاصة الشهرية لنوفمبر 2026: إنفاذ على رمي النفايات المخالف في الرياض وعلى المصانع، مع أربع خطوات تالية لآفاق البيئة. كُتبت من العناوين وتغطي أساساً 1–9 نوفمبر.
 news | minor | Regulatory news | Stories cited in a monthly brief now show a translated headline under the original, marked "EH translation". All other weekly headlines stay in the language of their source. | الأخبار المُشار إليها في الخلاصة الشهرية تعرض الآن عنواناً مترجماً تحت العنوان الأصلي، موسوماً بـ«ترجمة آفاق البيئة». بقية العناوين الأسبوعية تبقى بلغة مصدرها.
 news | major | Corporate & Government News | The Arabic view now shows the story cards too: each of the 48 stories has an Arabic headline and "Next step" line, and opens with key facts, why it matters and what is not known yet in Arabic. The written Arabic report stays below. | العرض العربي يُظهر الآن بطاقات الأخبار أيضاً: لكل خبر من الأخبار الـ48 عنوان عربي وسطر «الخطوة التالية»، ويُفتح بأهم الحقائق ولماذا يهم وما لم يُعرف بعد بالعربية. التقرير العربي المكتوب باقٍ في الأسفل.
 news | minor | Saudi ports | The opening panel now starts with the ports rated a high opportunity for EH. Click one to open its file. | لوحة البداية تبدأ الآن بالموانئ المصنّفة فرصة مرتفعة لآفاق البيئة. اضغط على ميناء لفتح ملفه.

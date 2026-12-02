@@ -2,6 +2,164 @@
  "_howto": "Monthly brief for the Regulatory news tab. Written by Business Development (with Claude) on the first Sunday of each month from that month's gov_news.json; one object per month, newest first. Every point must cite story ids from gov_news.json in `refs` — a point without a source is not published. Upload to pipeline/reg_brief.json; the hourly publisher copies it to the site (sealed like everything else). Fast-read fields (1 Dec 2026, optional): `headline_en/ar` on the month; `facts_en/ar` (list of short lines) on a by_body entry; `do_en/ar` (next step) and `why_en/ar` (one line) on a for_eh point. When present the page shows them first and keeps the full `en/ar` text under 'More detail'. Translated headlines (2 Dec 2026): `story_titles` maps a cited story id to {\"en\": …, \"ar\": …}; fill only the language the source headline is NOT in. Only stories cited in a brief get one; the build log lists them under 'brief-cited stories' and flags any still missing.",
  "briefs": [
   {
+   "month": "2026-11",
+   "written": "2026-12-02",
+   "author_en": "EH Business Development",
+   "author_ar": "إدارة تطوير الأعمال — آفاق البيئة",
+   "coverage_en": "Written from headlines only: 32 stories on file for November, 31 of them dated 1–9 November and one dated 17 November. Nothing is on file for 18–30 November, so this brief describes the first part of the month. No tender notice appears in the month's stories.",
+   "coverage_ar": "كُتب من العناوين فقط: 32 خبراً مسجّلاً لشهر نوفمبر، 31 منها بتاريخ 1–9 نوفمبر وخبر واحد بتاريخ 17 نوفمبر. لا يوجد شيء مسجّل للفترة 18–30 نوفمبر، فهذا الموجز يصف الجزء الأول من الشهر. لا يظهر إعلان منافسة في أخبار الشهر.",
+   "headline_en": "November: enforcement on illegal waste dumping and on factories",
+   "headline_ar": "نوفمبر: إنفاذ على رمي النفايات المخالف وعلى المصانع",
+   "summary_en": "The first days of November were about enforcement. MWAN and Riyadh Municipality recorded about 100 violations for disposing of waste outside designated sites in west Riyadh. The Ministry of Industry and Mineral Resources reported 1,522 field visits to industrial facilities in September. NCEC published its third-quarter air-quality ranking of governorates, with Maysan first. The Saudi Water Authority and Marafiq discussed water services for industrial areas. The vegetation-cover centre ran seed-dispersal and rangeland work in several regions.",
+   "summary_ar": "كانت الأيام الأولى من نوفمبر عن الإنفاذ. رصد «موان» وأمانة الرياض نحو 100 مخالفة للتخلص من النفايات في غير المواقع المخصصة لها بغرب الرياض. وأعلنت وزارة الصناعة والثروة المعدنية تنفيذ 1,522 زيارة ميدانية للمنشآت الصناعية خلال سبتمبر. ونشر المركز الوطني للرقابة على الالتزام البيئي ترتيب المحافظات في جودة الهواء للربع الثالث، وتصدّرته ميسان. وبحثت الهيئة السعودية للمياه و«مرافق» خدمات المياه للمناطق الصناعية. ونفّذ مركز الغطاء النباتي أعمال نثر بذور وتأهيل مراعٍ في عدة مناطق.",
+   "by_body": [
+    {
+     "body": "mwan",
+     "refs": [
+      "99727dea9197"
+     ],
+     "en": "With Riyadh Municipality, MWAN recorded about 100 violations for disposing of waste outside designated sites in the municipality's west Riyadh sector (5 November). The headline gives no fine amounts and does not say which kinds of waste were involved.",
+     "ar": "رصد «موان» مع أمانة الرياض نحو 100 مخالفة للتخلص من النفايات في غير المواقع المخصصة لها بقطاع الأمانة بغرب الرياض (5 نوفمبر). العنوان لا يذكر مبالغ الغرامات ولا أنواع النفايات.",
+     "facts_en": [
+      "About 100 violations for dumping waste outside designated sites",
+      "Where: west Riyadh sector, with Riyadh Municipality",
+      "Date: 5 November",
+      "Not stated: fines and kinds of waste"
+     ],
+     "facts_ar": [
+      "نحو 100 مخالفة للتخلص من النفايات في غير المواقع المخصصة",
+      "المكان: قطاع غرب الرياض، مع أمانة الرياض",
+      "التاريخ: 5 نوفمبر",
+      "غير مذكور: الغرامات وأنواع النفايات"
+     ]
+    },
+    {
+     "body": "mim",
+     "refs": [
+      "9c3cd61c7401",
+      "a4ad227f4183"
+     ],
+     "en": "The Ministry of Industry and Mineral Resources reported 1,522 field visits to industrial facilities in September (3 November) and 1,381 customs-exemption requests handled in the same month (5 November).",
+     "ar": "أعلنت وزارة الصناعة والثروة المعدنية تنفيذ 1,522 زيارة ميدانية للمنشآت الصناعية خلال سبتمبر (3 نوفمبر) ومعالجة 1,381 طلباً للإعفاء الجمركي في الشهر نفسه (5 نوفمبر).",
+     "facts_en": [
+      "Field visits to industrial facilities in September: 1,522",
+      "Customs-exemption requests handled in September: 1,381"
+     ],
+     "facts_ar": [
+      "زيارات ميدانية للمنشآت الصناعية في سبتمبر: 1,522",
+      "طلبات إعفاء جمركي عولجت في سبتمبر: 1,381"
+     ]
+    },
+    {
+     "body": "ncec",
+     "refs": [
+      "c09e5a72fcc5"
+     ],
+     "en": "NCEC published its ranking of governorates with the cleanest air for the third quarter; Maysan came first (3 November).",
+     "ar": "نشر المركز الوطني للرقابة على الالتزام البيئي ترتيب المحافظات الأنقى هواءً للربع الثالث؛ وتصدّرته ميسان (3 نوفمبر).",
+     "facts_en": [
+      "Third-quarter clean-air ranking of governorates published",
+      "First place: Maysan",
+      "Date: 3 November"
+     ],
+     "facts_ar": [
+      "نشر ترتيب المحافظات الأنقى هواءً للربع الثالث",
+      "المركز الأول: ميسان",
+      "التاريخ: 3 نوفمبر"
+     ]
+    },
+    {
+     "body": "rcjy",
+     "refs": [
+      "e52014231e63"
+     ],
+     "en": "The Saudi Water Authority and Marafiq discussed ways to strengthen water services for industrial areas (4 November). The headline reports a discussion, not an agreement or a project.",
+     "ar": "بحثت الهيئة السعودية للمياه و«مرافق» فرص تعزيز خدمات المياه للمناطق الصناعية (4 نوفمبر). العنوان يذكر بحثاً، لا اتفاقية ولا مشروعاً.",
+     "facts_en": [
+      "Saudi Water Authority and Marafiq met on water services for industrial areas",
+      "Date: 4 November",
+      "A discussion only: no agreement or project announced"
+     ],
+     "facts_ar": [
+      "اجتماع الهيئة السعودية للمياه و«مرافق» حول خدمات المياه للمناطق الصناعية",
+      "التاريخ: 4 نوفمبر",
+      "بحث فقط: لا اتفاقية ولا مشروع مُعلن"
+     ]
+    },
+    {
+     "body": "ncvc",
+     "refs": [
+      "594e216b447d",
+      "bc3822192df6",
+      "139a997c0887"
+     ],
+     "en": "Eight stories, the most of any body this month: seed dispersal for rangeland plants in Bisha (4 November) and Al-Baha (8 November), and a completed seed-dispersal initiative to rehabilitate rangelands (17 November).",
+     "ar": "ثمانية أخبار، وهي الأكثر بين الجهات هذا الشهر: نثر بذور النباتات الرعوية في بيشة (4 نوفمبر) والباحة (8 نوفمبر)، واكتمال مبادرة نثر بذور لتأهيل المراعي (17 نوفمبر).",
+     "facts_en": [
+      "Eight stories, the most of any body this month",
+      "Seed dispersal in Bisha (4 November) and Al-Baha (8 November)",
+      "Rangeland seed-dispersal initiative completed (17 November)"
+     ],
+     "facts_ar": [
+      "ثمانية أخبار، الأكثر بين الجهات هذا الشهر",
+      "نثر بذور في بيشة (4 نوفمبر) والباحة (8 نوفمبر)",
+      "اكتمال مبادرة نثر البذور لتأهيل المراعي (17 نوفمبر)"
+     ]
+    }
+   ],
+   "for_eh": [
+    {
+     "kind": "risk",
+     "refs": [
+      "99727dea9197"
+     ],
+     "en": "MWAN is enforcing against disposal outside designated sites jointly with a municipality. Any generator or transporter whose waste ends up at an unlicensed site is exposed, and so is a contractor that cannot show where each load went. EH's manifests and disposal certificates are the evidence clients will be asked for.",
+     "ar": "«موان» ينفّذ الإنفاذ ضد التخلص في غير المواقع المخصصة بالاشتراك مع أمانة. أي منتِج أو ناقل تنتهي نفاياته في موقع غير مرخّص معرّض للمخالفة، وكذلك المقاول الذي لا يستطيع إثبات وجهة كل حمولة. بيانات النقل وشهادات التخلص لدى آفاق البيئة هي الدليل الذي سيُطلب من العملاء.",
+     "do_en": "Check that every EH load this quarter has a closed manifest and a disposal certificate.",
+     "do_ar": "تأكّد من أن لكل حمولة لآفاق البيئة هذا الربع بيان نقل مغلقاً وشهادة تخلص.",
+     "why_en": "MWAN and Riyadh Municipality recorded about 100 dumping violations. Proof of where each load went is what protects EH and its clients.",
+     "why_ar": "«موان» وأمانة الرياض رصدا نحو 100 مخالفة رمي. إثبات وجهة كل حمولة هو ما يحمي آفاق البيئة وعملاءها."
+    },
+    {
+     "kind": "opportunity",
+     "refs": [
+      "99727dea9197",
+      "9c3cd61c7401"
+     ],
+     "en": "Two enforcement signals in one week: dumping violations in Riyadh and 1,522 ministry visits to industrial facilities in September. Facilities that are visited or fined need a licensed disposal route and the paperwork to prove it, which is what EH sells.",
+     "ar": "إشارتا إنفاذ في أسبوع واحد: مخالفات رمي في الرياض و1,522 زيارة وزارية للمنشآت الصناعية في سبتمبر. المنشآت التي تُزار أو تُغرَّم تحتاج مسار تخلص مرخّصاً والوثائق التي تثبته، وهذا ما تبيعه آفاق البيئة.",
+     "do_en": "Offer industrial clients a short check of their waste records before the next ministry visit.",
+     "do_ar": "اعرض على العملاء الصناعيين فحصاً سريعاً لسجلات نفاياتهم قبل الزيارة الوزارية القادمة.",
+     "why_en": "The ministry made 1,522 field visits to industrial facilities in September. The headline does not say what the visits checked.",
+     "why_ar": "الوزارة نفّذت 1,522 زيارة ميدانية للمنشآت الصناعية في سبتمبر. العنوان لا يذكر ما الذي فحصته الزيارات."
+    },
+    {
+     "kind": "watch",
+     "refs": [
+      "e52014231e63"
+     ],
+     "en": "The Saudi Water Authority and Marafiq are discussing water services for industrial areas. Marafiq is an EH client. Nothing has been agreed or tendered, so this is a subject to raise with the account, not a lead yet.",
+     "ar": "الهيئة السعودية للمياه و«مرافق» تبحثان خدمات المياه للمناطق الصناعية. «مرافق» عميل لآفاق البيئة. لم يُتفق على شيء ولم يُطرح شيء، فهذا موضوع يُثار مع الحساب وليس فرصة بعد.",
+     "do_en": "Ask the Marafiq account contact what the talks with the Saudi Water Authority cover.",
+     "do_ar": "اسأل جهة الاتصال في حساب «مرافق» عمّا تتناوله المباحثات مع الهيئة السعودية للمياه.",
+     "why_en": "Marafiq is an EH client. The headline reports a discussion only, with no agreement or tender.",
+     "why_ar": "«مرافق» عميل لآفاق البيئة. العنوان يذكر بحثاً فقط، دون اتفاقية أو منافسة."
+    },
+    {
+     "kind": "watch",
+     "refs": [
+      "c09e5a72fcc5"
+     ],
+     "en": "NCEC now publishes a quarterly air-quality ranking by governorate. The headline names only the top governorate; where Rabigh and the governorates of EH's clients sit is not known from it.",
+     "ar": "المركز الوطني للرقابة على الالتزام البيئي ينشر الآن ترتيباً فصلياً لجودة الهواء بحسب المحافظة. العنوان يذكر المحافظة الأولى فقط؛ وموقع رابغ ومحافظات عملاء آفاق البيئة غير معروف منه.",
+     "do_en": "Open the ranking and note where Rabigh sits.",
+     "do_ar": "افتح الترتيب وسجّل موقع رابغ فيه.",
+     "why_en": "A public ranking by governorate can draw attention to industrial areas. The headline names only Maysan, in first place.",
+     "why_ar": "ترتيب علني بحسب المحافظة قد يلفت النظر إلى المناطق الصناعية. العنوان يذكر ميسان فقط، في المركز الأول."
+    }
+   ]
+  },
+  {
    "month": "2026-10",
    "written": "2026-11-01",
    "author_en": "EH Business Development",
@@ -161,6 +319,30 @@
   },
   "caadd2678391": {
    "en": "\"Response 25\" mobilisation drill starts tomorrow in the Eastern Province with 51 entities taking part"
+  },
+  "99727dea9197": {
+   "en": "Riyadh Municipality and MWAN record about 100 violations for disposing of waste outside designated sites in the municipality's west Riyadh sector"
+  },
+  "9c3cd61c7401": {
+   "en": "Ministry of Industry and Mineral Resources carries out 1,522 field visits to industrial facilities in September"
+  },
+  "a4ad227f4183": {
+   "en": "Ministry of Industry and Mineral Resources handles 1,381 customs-exemption requests in September 2026"
+  },
+  "c09e5a72fcc5": {
+   "en": "Environmental Compliance: Maysan tops the list of governorates with the cleanest air in the Kingdom in the third quarter"
+  },
+  "e52014231e63": {
+   "en": "Saudi Water Authority and Marafiq discuss ways to strengthen water services for industrial areas"
+  },
+  "594e216b447d": {
+   "en": "Vegetation Cover centre in Asir carries out an initiative to disperse rangeland plant seeds in Bisha"
+  },
+  "bc3822192df6": {
+   "en": "Vegetation Cover launches dispersal of wild and rangeland seeds in Al-Baha"
+  },
+  "139a997c0887": {
+   "ar": "مركز الغطاء النباتي يُكمل مبادرة نثر البذور لتأهيل المراعي"
   }
  }
 }

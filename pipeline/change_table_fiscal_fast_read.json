@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-02 09:30",
+ "title": "Change table — Saudi Government Finances: Start here panel (2 Dec 2026)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "fis",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Start here panel above Key figures",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<!-- ============ SECTION 2 — KPI CARDS ============ -->\n<section id=\"kpis\">",
+   "new": "<!-- ============ START HERE (fast-read, 2 Dec 2026) ============ -->\n<section id=\"starthere\">\n  <div class=\"wrap\">\n    <div class=\"sec-head\"><h2>Start here: four things EH should do</h2></div>\n    <p class=\"sec-sub\"><b>Why:</b> the gap between government spending and income reached SAR 244.3 billion in January–September. That is the whole amount the Ministry expected for the year. Our year-end es"
+  },
+  {
+   "file": "fis",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Arabic for the panel added to the page dictionary",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<script type=\"application/json\" id=\"ehArFull\">{",
+   "new": "<script type=\"application/json\" id=\"ehArFull\">{\"Start here: four things EH should do\": \"ابدأ من هنا: أربعة أمور على آفاق البيئة فعلها\", \"<b>Why:<\\/b> the gap between government spending and income reached SAR 244.3 billion in January–September. That is the whole amount the Ministry expected for the year. Our year-end estimate is SAR 300–350 billion.\": \"<b>السبب:<\\/b> الفجوة بين إنفاق الحكومة ودخله"
+  },
+  {
+   "file": "fis",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Styles",
+   "occurrences": 1,
+   "ok": true,
+   "old": "body.ar-mode .eh-en-only{display:none !important}",
+   "new": "body.ar-mode .eh-en-only{display:none !important}\n#starthere .sh-list{margin:6px 0 0;padding-inline-start:24px}#starthere .sh-list li{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25);font-size:15.5px;line-height:1.55}#starthere .sh-list li:last-child{border-bottom:0}#starthere .sh-foot{font-size:13px;margin-top:10px;opacity:.85}#starthere .sh-foot a{font-weight:700}"
+  }
+ ]
+}

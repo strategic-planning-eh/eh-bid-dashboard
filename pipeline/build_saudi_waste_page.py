@@ -318,6 +318,8 @@ svg.ch .unk{fill:url(#hatch)}
 .opp{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--eh-line)}
 .opp:first-of-type{border-top:0}
 .opp .n{font:600 20px var(--eh-display);color:var(--eh-leaf-ink);min-width:1.4em}
+.fr-start{margin:8px 0 0;padding-inline-start:22px}.fr-start li{padding:9px 0;border-bottom:1px solid var(--eh-line)}.fr-start li:last-child{border-bottom:0}
+.fr-do{font-weight:700;font-size:15px;line-height:1.5}.fr-why{font-size:13px;color:var(--eh-ink-2);margin-top:3px;line-height:1.5}
 .opp .st{font-size:14px;line-height:1.6}.opp .st b{font-weight:600}
 .opp .ac{font-size:13px;color:var(--eh-ink);background:var(--eh-tint);border-radius:9px;border-inline-start:3px solid var(--eh-leaf);padding:8px 12px;margin-top:8px}
 .opp .ac b{color:var(--eh-leaf-ink);font-weight:600}
@@ -753,6 +755,7 @@ function forEH(){
     L('Watch item: ask MWAN or GASTAT what the imports are and who receives them.','بند متابعة: سؤال «موان» أو الهيئة عن طبيعة هذه الواردات والجهات المستلمة.')],
    [L(`<b>Environmental permits rose ${PCTp(NC.national.q3_growth_vs_q3_2025)} in the third quarter of 2026, with more than ${NF(NC.national.ytd_2026_min,0)} issued so far this year.</b> Makkah, EH's home region, is third with more than ${NF(NC.regions_ytd_2026_min['SA-02'],0)}, behind Riyadh and the Eastern Region. Each permit is a regulated site that must manage its waste, but the count says nothing about hazardous tonnage.`,`<b>ارتفعت التصاريح البيئية ${PCTp(NC.national.q3_growth_vs_q3_2025)} في الربع الثالث من 2026، وصدر منها أكثر من ${NF(NC.national.ytd_2026_min,0)} منذ بداية العام.</b> وتأتي مكة المكرمة، منطقة آفاق البيئة، ثالثةً بأكثر من ${NF(NC.regions_ytd_2026_min['SA-02'],0)} بعد الرياض والمنطقة الشرقية. كل تصريح يعني منشأة خاضعة للتنظيم عليها إدارة نفاياتها، لكن العدد لا يقول شيئاً عن أطنان النفايات الخطرة.`),
     L('Use as a lead-generation signal: match new permit holders by region against the stakeholder map. Do not use the permit count as a tonnage estimate.','يُستخدم مؤشراً لتوليد الفرص: مطابقة الجهات الحاصلة على تصاريح جديدة بحسب المنطقة مع خريطة أصحاب المصلحة، ولا يُستخدم عدد التصاريح تقديراً للأطنان.')]];
+  $('start').innerHTML=`<h2>${L('Start here: what to do with these numbers','ابدأ من هنا: ماذا نفعل بهذه الأرقام')}<span class="eha">${L('EH analysis','تحليل آفاق البيئة')}</span></h2><div class="note">${L('The first five points from section 6, action first. The figures are computed from the GASTAT files.','أول خمس نقاط من القسم 6، والإجراء أولاً. الأرقام محسوبة من ملفات الهيئة.')}</div><ol class="fr-start">${O.slice(0,5).map(([s,a])=>{const m=/<b>(.*?)<\/b>/.exec(s);return `<li><div class="fr-do">${a}</div><div class="fr-why">${m?m[1]:''}</div></li>`}).join('')}</ol>`;
   $('opps').innerHTML=O.map(([s,a],i)=>`<div class="opp"><div class="n num">${i+1}</div><div><div class="st">${s}</div><div class="ac"><b>${L('Action','الإجراء')}:</b> ${a}</div></div></div>`).join('');
 }
 function notes(){
@@ -815,6 +818,7 @@ HTML = f"""<!DOCTYPE html>
  <div class="note" id="names" style="margin:-4px 0 12px;font-size:12.5px"></div>
  <div class="gapnote" id="gap" role="note"></div>
  <div class="kstrip" id="kstrip"></div>
+ <div class="card" id="start"></div>
 
  <div class="sec" data-sec="1 · Regions|١ · المناطق"></div>
  <div class="card">

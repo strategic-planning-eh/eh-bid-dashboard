@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-02 09:33",
+ "title": "Change table — Saudi ports map: Start here list (2 Dec 2026)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "p",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Opening panel leads with the High-opportunity ports",
+   "occurrences": 1,
+   "ok": true,
+   "old": "railr.innerHTML=`<div class=\"intro\"><h2>${t('welcome')}</h2>",
+   "new": "railr.innerHTML=`<div class=\"intro\">${(()=>{const first=x=>{x=String(x||'');let c=x.split(/[;؛]/)[0];if((c.match(/\\(/g)||[]).length>(c.match(/\\)/g)||[]).length){const j=x.indexOf(')',c.length);if(j>0)c=x.slice(0,j+1);}return c;};const hi=P.filter(p=>p.eh&&p.eh.opportunity&&p.eh.opportunity.score==='High').slice(0,5);if(!hi.length)return'';return `<h2>${lang==='ar'?'ابدأ من هنا: افتح هذه الموانئ أو"
+  },
+  {
+   "file": "p",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Each listed port opens its file",
+   "occurrences": 1,
+   "ok": true,
+   "old": "railr.querySelector('#natbtn').onclick=renderNational }",
+   "new": "railr.querySelector('#natbtn').onclick=renderNational; railr.querySelectorAll('.sh-port').forEach(b=>b.onclick=()=>open(b.dataset.id,true)) }"
+  },
+  {
+   "file": "p",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Styles",
+   "occurrences": 1,
+   "ok": true,
+   "old": ".intro ul{padding-inline-start:18px;margin:8px 0}",
+   "new": ".intro ul{padding-inline-start:18px;margin:8px 0}\n.sh-ports{padding-inline-start:20px;margin:8px 0 4px}.sh-ports li{padding:7px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.25))}.sh-ports li:last-child{border-bottom:0}.sh-port{font:700 14px inherit;color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-align:start;text-decoration:underline;text-underline-offset:3px}.sh-po"
+  }
+ ]
+}

@@ -433,7 +433,11 @@
    "en": "The loan-guarantee product is operational: four bank frameworks plus Kafalah, and Ministry of Finance approval to issue direct and indirect guarantees. This is subsidised credit for environmental infrastructure — the category Al-Juhfah expansion or a new treatment line falls into.",
    "ar": "منتج ضمانات القروض أصبح فعلياً: أربع اتفاقيات بنكية إضافة إلى كفالة، وموافقة وزير المالية على إصدار الضمانات المباشرة وغير المباشرة. تمويل مدعوم للبنية التحتية البيئية — الفئة التي يقع فيها توسيع الجحفة أو أي خط معالجة جديد.",
    "action_en": "Finance to request the guarantee terms (maximum amount, repayment period, share of the loan covered) from the Incentives & Grants department and from Riyad Bank's and SAB's environmental desks; name one specific building or equipment project to use it for.",
-   "action_ar": "تطلب المالية شروط الضمان (الحد الأعلى، المدة، نسبة التغطية) من إدارة الحوافز والمنح ومن بنك الرياض والبنك السعودي الأول؛ وتُقابله بمشروع رأسمالي واحد مُسمّى."
+   "action_ar": "تطلب المالية شروط الضمان (الحد الأعلى، المدة، نسبة التغطية) من إدارة الحوافز والمنح ومن بنك الرياض والبنك السعودي الأول؛ وتُقابله بمشروع رأسمالي واحد مُسمّى.",
+   "short_en": "Loan guarantees are live with four banks.",
+   "short_ar": "ضمانات القروض مفعّلة مع أربعة بنوك.",
+   "do_en": "Finance: request the guarantee terms and name one project to use them for.",
+   "do_ar": "المالية: اطلب شروط الضمان وحدّد مشروعاً واحداً لاستخدامه."
   },
   {
    "group": "money",
@@ -443,7 +447,11 @@
    "en": "Loan support — a non-refundable subsidy of the bank margin at set percentages — is a separate product from the guarantee, explicitly aimed at private investment in environmental infrastructure and services. It stacks with the guarantee.",
    "ar": "دعم القروض — دعم غير مسترد لهامش الربح البنكي بنسب محددة — منتج مستقل عن الضمان، وموجَّه صراحةً لاستثمارات القطاع الخاص في البنية التحتية البيئية وخدماتها. يمكن الجمع بينه وبين الضمان.",
    "action_en": "Ask the same department whether the two products can be combined on one facility and what percentage of the margin is covered.",
-   "action_ar": "استفسار من الإدارة نفسها عن إمكانية الجمع بين المنتجَين على تسهيل واحد ونسبة الهامش المغطاة."
+   "action_ar": "استفسار من الإدارة نفسها عن إمكانية الجمع بين المنتجَين على تسهيل واحد ونسبة الهامش المغطاة.",
+   "short_en": "A second product pays part of the bank margin and is non-refundable.",
+   "short_ar": "منتج ثانٍ يدفع جزءاً من هامش البنك وهو غير مسترد.",
+   "do_en": "Finance: ask if both products can be combined on one facility.",
+   "do_ar": "المالية: اسأل هل يمكن جمع المنتجين في تسهيل واحد."
   },
   {
    "group": "money",
@@ -453,7 +461,11 @@
    "en": "PLAN — the impact-investment portfolio starts January–March 2026 with a stated focus on local and international environmental start-ups and bringing international firms into the Kingdom. EH is not a start-up, but it is exactly the local operating partner an international entrant in hazardous-waste treatment would need.",
    "ar": "خطة — تنطلق محفظة استثمارات الأثر في الربع الأول من 2026 بأطروحة معلنة: الشركات البيئية الناشئة محلياً ودولياً واستقطاب الشركات العالمية. آفاق البيئة ليست شركة ناشئة، لكنها الشريك المحلي التشغيلي الذي تحتاجه أي شركة عالمية تدخل مجال معالجة النفايات الخطرة.",
    "action_en": "Business Development to register EH's profile with the Impact Investments department (Investment & Treasury sector) as a local partner for incoming international companies, and to ask SVC about the co-investment channel opened by their cooperation agreement.",
-   "action_ar": "يسجّل تطوير الأعمال ملف الشركة لدى إدارة استثمارات الأثر (قطاع الاستثمار والخزينة) كشريك محلي للشركات العالمية الوافدة، ويستفسر من SVC عن قناة الاستثمار المشترك التي فتحتها مذكرة التفاهم."
+   "action_ar": "يسجّل تطوير الأعمال ملف الشركة لدى إدارة استثمارات الأثر (قطاع الاستثمار والخزينة) كشريك محلي للشركات العالمية الوافدة، ويستفسر من SVC عن قناة الاستثمار المشترك التي فتحتها مذكرة التفاهم.",
+   "short_en": "The impact-investment portfolio starts January–March 2026.",
+   "short_ar": "محفظة استثمارات الأثر تبدأ في يناير–مارس 2026.",
+   "do_en": "Business Development: register EH as a local partner with the Impact Investments department.",
+   "do_ar": "تطوير الأعمال: سجّل آفاق البيئة شريكاً محلياً لدى إدارة استثمارات الأثر."
   },
   {
    "group": "money",
@@ -463,7 +475,11 @@
    "en": "Grants are addressed to universities, research institutions and non-profits — not to companies directly. The route in is co-applying with a university on a research grant (the Fund funded a 5-project research fellowship, a seed-bank study and a coral-regrowth study in 2025).",
    "ar": "المنح موجَّهة للجامعات والمؤسسات البحثية والمنظمات غير الربحية — لا للشركات مباشرة. المدخل هو التقديم المشترك مع جامعة على منحة بحثية (موّل الصندوق في 2025 زمالة بحثية بخمسة أبحاث ودراسة بنك بذور ودراسة استعادة الشعاب المرجانية).",
    "action_en": "Consulting to propose one applied-research topic from EH's operating data (e.g. hazardous-waste characterisation in the Western Region) to KAU or KSU as a joint grant application through the portal.",
-   "action_ar": "تقترح إدارة الاستشارات موضوعاً بحثياً تطبيقياً واحداً من بيانات التشغيل (مثل توصيف النفايات الخطرة في المنطقة الغربية) على جامعة الملك عبدالعزيز أو جامعة الملك سعود كطلب منحة مشترك عبر البوابة."
+   "action_ar": "تقترح إدارة الاستشارات موضوعاً بحثياً تطبيقياً واحداً من بيانات التشغيل (مثل توصيف النفايات الخطرة في المنطقة الغربية) على جامعة الملك عبدالعزيز أو جامعة الملك سعود كطلب منحة مشترك عبر البوابة.",
+   "short_en": "Grants go to universities and non-profits, not to companies.",
+   "short_ar": "المنح تذهب للجامعات والجهات غير الربحية، لا للشركات.",
+   "do_en": "Consulting: propose one joint research topic to KAU or KSU.",
+   "do_ar": "الاستشارات: اقترح موضوع بحث مشترك واحداً على جامعة الملك عبدالعزيز أو الملك سعود."
   },
   {
    "group": "tenders",
@@ -473,7 +489,11 @@
    "en": "The environmental-inspection public–private partnership already has a call for companies to pre-qualify under the national privatisation framework. Inspection of licensed facilities is squarely within EH's consulting licence scope — but a partnership project of this size will be won by a group of companies bidding together, not by one consultancy.",
    "ar": "مشروع الشراكة لخدمة التفتيش البيئي طُرحت له وثيقة طلب التأهيل فعلاً وفق الإطار الوطني للتخصيص. التفتيش على المنشآت المرخصة يقع في صميم نطاق ترخيص الاستشارات لدى آفاق البيئة — لكن شراكة بهذا الحجم يفوز بها تحالف لا شركة استشارية منفردة.",
    "action_en": "Business Development to obtain the pre-qualification documents from NCEC / the privatisation team this month, decide EH's role in a group bid (running the inspections, or specialist sub-contractor), and line up an international inspection-services partner before the full tender is issued.",
-   "action_ar": "يحصل تطوير الأعمال على وثيقة التأهيل من المركز الوطني للرقابة على الالتزام البيئي أو فريق التخصيص هذا الشهر، ويحدد دور الشركة في التحالف (مشغّل للتفتيش أم مقاول فني من الباطن)، ويرتّب شريكاً عالمياً في خدمات التفتيش قبل مرحلة طلب العروض."
+   "action_ar": "يحصل تطوير الأعمال على وثيقة التأهيل من المركز الوطني للرقابة على الالتزام البيئي أو فريق التخصيص هذا الشهر، ويحدد دور الشركة في التحالف (مشغّل للتفتيش أم مقاول فني من الباطن)، ويرتّب شريكاً عالمياً في خدمات التفتيش قبل مرحلة طلب العروض.",
+   "short_en": "The environmental-inspection partnership is calling companies to pre-qualify.",
+   "short_ar": "شراكة التفتيش البيئي تدعو الشركات للتأهيل المسبق.",
+   "do_en": "Business Development: get the pre-qualification documents from NCEC this month.",
+   "do_ar": "تطوير الأعمال: احصل على وثائق التأهيل المسبق من المركز هذا الشهر."
   },
   {
    "group": "tenders",
@@ -483,7 +503,11 @@
    "en": "EXPRO has approved the air, water and soil monitoring projects and the environmental emergency-response project for execution. Emergency response (spills, illegal dumping, industrial incidents) is a hazardous-waste operator's business; monitoring is a lab-and-field business EH can bid with a partner.",
    "ar": "وافقت هيئة كفاءة الإنفاق على مشاريع رصد جودة الهواء والمياه والتربة ومشروع الاستجابة للطوارئ البيئية للانتقال إلى التنفيذ. الاستجابة للطوارئ (الانسكابات، الردم غير النظامي، الحوادث الصناعية) عمل مشغّل نفايات خطرة؛ أما الرصد فعمل مختبرات وميدان يمكن المنافسة عليه مع شريك.",
    "action_en": "Operations to prepare a Western-Region emergency-response capability statement (fleet, storage, response times from Al-Juhfah) now, so it is ready when the tender documents appear on Etimad.",
-   "action_ar": "تُعدّ العمليات بيان قدرات للاستجابة للطوارئ في المنطقة الغربية (الأسطول، التخزين، أزمنة الاستجابة من الجحفة) الآن، ليكون جاهزاً عند ظهور وثائق الطرح على اعتماد."
+   "action_ar": "تُعدّ العمليات بيان قدرات للاستجابة للطوارئ في المنطقة الغربية (الأسطول، التخزين، أزمنة الاستجابة من الجحفة) الآن، ليكون جاهزاً عند ظهور وثائق الطرح على اعتماد.",
+   "short_en": "Monitoring and emergency-response projects are approved for execution.",
+   "short_ar": "مشاريع الرصد والاستجابة للطوارئ معتمدة للتنفيذ.",
+   "do_en": "Operations: prepare a Western-Region emergency-response capability statement.",
+   "do_ar": "العمليات: أعدّ بيان قدرات للاستجابة الطارئة في المنطقة الغربية."
   },
   {
    "group": "tenders",
@@ -493,7 +517,11 @@
    "en": "80 of the 123 investment opportunities the Fund catalogued are in the waste activity — but only 4 are listed as MWAN private-sector attraction opportunities, so most of the 80 sit with the other centres or in the Fund's own studies. The list itself is the asset; the report does not publish it.",
    "ar": "80 من 123 فرصة استثمارية حصرها الصندوق في نشاط النفايات — لكن 4 فقط مدرجة كفرص جذب لدى المركز الوطني لإدارة النفايات، فأغلب الثمانين لدى المراكز الأخرى أو في دراسات الصندوق. القائمة نفسها هي الأصل؛ والتقرير لا ينشرها.",
    "action_en": "Business Development to request the waste-opportunity list and the 45 feasibility studies from the Economic Affairs department (Strategy & Partnerships sector) — the Fund presents these at investor workshops and chambers of commerce, so attendance at the next one is the low-cost route.",
-   "action_ar": "يطلب تطوير الأعمال قائمة فرص النفايات ودراسات الجدوى الـ45 من إدارة الشؤون الاقتصادية (قطاع الاستراتيجية والشراكات) — يعرضها الصندوق في ورش المستثمرين والغرف التجارية، فحضور الورشة القادمة هو الطريق الأقل تكلفة."
+   "action_ar": "يطلب تطوير الأعمال قائمة فرص النفايات ودراسات الجدوى الـ45 من إدارة الشؤون الاقتصادية (قطاع الاستراتيجية والشراكات) — يعرضها الصندوق في ورش المستثمرين والغرف التجارية، فحضور الورشة القادمة هو الطريق الأقل تكلفة.",
+   "short_en": "80 of 123 catalogued investment opportunities are in waste.",
+   "short_ar": "80 من 123 فرصة استثمارية مصنّفة هي في النفايات.",
+   "do_en": "Business Development: request the waste-opportunity list and the 45 feasibility studies.",
+   "do_ar": "تطوير الأعمال: اطلب قائمة فرص النفايات ودراسات الجدوى الـ45."
   },
   {
    "group": "tenders",
@@ -503,7 +531,11 @@
    "en": "The Fund's own procurement runs at 83 days from tender to contract (2025), against a maximum of 130 set by EXPRO. EH's one tender to the Fund so far — sustainability consulting for the national centres, bid 17/26 — was cancelled; the Fund then delivered the Sustainability programme (environmental, social and governance standards) with the centres itself (p. 109).",
    "ar": "دورة المشتريات في الصندوق نفسه 83 يوماً من الطرح إلى التعاقد (2025) مقابل حد أقصى 130 يوماً من هيئة كفاءة الإنفاق. المنافسة الوحيدة التي تقدمت لها آفاق البيئة لدى الصندوق — خدمات استشارية للمعايير البيئية والاجتماعية للمراكز، المنافسة 17/26 — أُلغيت؛ ثم نفّذ الصندوق برنامج المعايير مع المراكز بنفسه (ص 109).",
    "action_en": "Use 83 days as the planning parameter for any Fund tender. Ask the Strategic Planning & Performance department whether the sustainability work will be re-tendered for phase two (monitoring-plan implementation at the five centres).",
-   "action_ar": "اعتماد 83 يوماً كمعيار تخطيط لأي منافسة لدى الصندوق. الاستفسار من إدارة التخطيط الاستراتيجي وإدارة الأداء عمّا إذا كان نطاق المعايير سيُطرح مجدداً للمرحلة الثانية (تنفيذ خطط الرصد في المراكز الخمسة)."
+   "action_ar": "اعتماد 83 يوماً كمعيار تخطيط لأي منافسة لدى الصندوق. الاستفسار من إدارة التخطيط الاستراتيجي وإدارة الأداء عمّا إذا كان نطاق المعايير سيُطرح مجدداً للمرحلة الثانية (تنفيذ خطط الرصد في المراكز الخمسة).",
+   "short_en": "The Fund takes 83 days from tender to contract.",
+   "short_ar": "الصندوق يستغرق 83 يوماً من الطرح إلى التعاقد.",
+   "do_en": "Ask if the sustainability work (bid 17/26, cancelled) will be re-tendered.",
+   "do_ar": "اسأل هل سيُعاد طرح أعمال الاستدامة (المنافسة 17/26، الملغاة)."
   },
   {
    "group": "rules",
@@ -513,7 +545,11 @@
    "en": "NCEC is moving 14 licences, 34 services and 4 clearances onto a fee schedule, and NCW 12 licences and 8 permits. Paid licensing raises the cost of non-compliance and makes clients want the application right the first time — that increases demand for permitting and environmental impact assessment support, while price-sensitive clients will push back on consultancy fees to offset the new state fees.",
    "ar": "المركز الوطني للرقابة على الالتزام البيئي ينقل 14 ترخيصاً و34 خدمة و4 فسوحات إلى جدول مقابل مالي، والمركز الوطني لتنمية الحياة الفطرية 12 ترخيصاً و8 تصاريح. الترخيص المدفوع يرفع كلفة عدم الامتثال ويجعل العملاء يريدون طلباً صحيحاً من المرة الأولى — ما يزيد الطلب على خدمات التصاريح ودراسات الأثر، في حين سيضغط العملاء الحساسون للسعر على أتعاب الاستشارات لتعويض الرسوم الجديدة.",
    "action_en": "Consulting to map EH's permitting products to the 14 NCEC licences and 4 clearances once the schedule is published, and to price a fixed-fee 'licence pack' for repeat industrial clients.",
-   "action_ar": "تُطابق إدارة الاستشارات منتجات التصاريح لدى الشركة مع التراخيص الـ14 والفسوحات الـ4 فور نشر الجدول، وتُسعّر «حزمة ترخيص» بأتعاب ثابتة للعملاء الصناعيين المتكررين."
+   "action_ar": "تُطابق إدارة الاستشارات منتجات التصاريح لدى الشركة مع التراخيص الـ14 والفسوحات الـ4 فور نشر الجدول، وتُسعّر «حزمة ترخيص» بأتعاب ثابتة للعملاء الصناعيين المتكررين.",
+   "short_en": "NCEC is moving 14 licences and 34 services onto a fee schedule.",
+   "short_ar": "المركز ينقل 14 ترخيصاً و34 خدمة إلى جدول رسوم.",
+   "do_en": "Consulting: map EH's permitting products to the 14 licences once the schedule is published.",
+   "do_ar": "الاستشارات: اربط منتجات التصاريح لدى آفاق البيئة بالتراخيص الـ14 عند نشر الجدول."
   },
   {
    "group": "rules",
@@ -523,7 +559,11 @@
    "en": "WATCH — procurement for the five centres is being centralised under the Fund's shared-services programme: 12 of 33 services live (36 %), Service agreements signed for procurement, staff seconded, Support for the Oracle finance-and-operations system in place. EH's 30 tenders to NCEC, NCVC, MWAN and MEWA are all still Pending or Cancelled in the tracker — none decided — which is consistent with procurement in transition.",
    "ar": "متابعة — يجري تركيز مشتريات المراكز الخمسة تحت برنامج الخدمات المشتركة في الصندوق: 12 من 33 خدمة فعّالة (36%)، اتفاقيات مستوى خدمة للمشتريات، موظفون منتدَبون، دعم Oracle نظام تخطيط الموارد. منافسات آفاق البيئة الثلاثون لدى المراكز الوطنية والوزارة كلها ما تزال «قيد الانتظار» أو «ملغاة» في جدول العطاءات — لم يُحسم أي منها — وهو ما يتفق مع مرحلة انتقال المشتريات.",
    "action_en": "Business Development to confirm with each centre's procurement contact whether vendor registration and tender publication now run through the shared-services programme, and where; add the programme's Procurement & Contracts department to the stakeholder map as a top-priority contact.",
-   "action_ar": "يتأكد تطوير الأعمال من جهة المشتريات في كل مركز عمّا إذا كان تسجيل الموردين ونشر المنافسات يمرّان الآن عبر برنامج الخدمات المشتركة، وأين؛ وتُضاف إدارة المشتريات والعقود في البرنامج إلى خريطة أصحاب المصلحة كجهة تواصل من الفئة الأولى."
+   "action_ar": "يتأكد تطوير الأعمال من جهة المشتريات في كل مركز عمّا إذا كان تسجيل الموردين ونشر المنافسات يمرّان الآن عبر برنامج الخدمات المشتركة، وأين؛ وتُضاف إدارة المشتريات والعقود في البرنامج إلى خريطة أصحاب المصلحة كجهة تواصل من الفئة الأولى.",
+   "short_en": "Procurement for the five centres is being centralised under the Fund.",
+   "short_ar": "مشتريات المراكز الخمسة تُجمع مركزياً تحت الصندوق.",
+   "do_en": "Business Development: confirm with each centre where vendor registration now runs.",
+   "do_ar": "تطوير الأعمال: تأكّد من كل مركز أين يجري تسجيل الموردين الآن."
   },
   {
    "group": "rules",
@@ -533,7 +573,11 @@
    "en": "The five-year infrastructure portfolio for all five centres now has completed starting assessments and identified funding sources, and the medium-term financial plan to 2030 is done. This is the list of building and equipment projects EH's clients will tender from for the rest of the decade.",
    "ar": "محفظة البنية التحتية الخمسية للمراكز الخمسة صار لها خطوط أساس مكتملة ومصادر تمويل محددة، واكتملت الخطة المالية متوسطة المدى حتى 2030. هذه هي محفظة المشاريع الرأسمالية التي ستطرح منها جهات آفاق البيئة العميلة منافساتها لبقية العقد.",
    "action_en": "Request the published portion of the portfolio (starting assessments done with EXPRO's method are typically shared with approved suppliers) and align EH's 2027 supplier-approval calendar to it.",
-   "action_ar": "طلب الجزء المنشور من المحفظة (خطوط الأساس وفق منهجية هيئة كفاءة الإنفاق تُشارَك عادةً مع الموردين المؤهلين) ومواءمة تقويم التأهيل المسبق لعام 2027 معه."
+   "action_ar": "طلب الجزء المنشور من المحفظة (خطوط الأساس وفق منهجية هيئة كفاءة الإنفاق تُشارَك عادةً مع الموردين المؤهلين) ومواءمة تقويم التأهيل المسبق لعام 2027 معه.",
+   "short_en": "A five-year infrastructure portfolio for the five centres is funded.",
+   "short_ar": "محفظة بنية تحتية خمسية للمراكز الخمسة لها مصادر تمويل.",
+   "do_en": "Request the published part of the portfolio.",
+   "do_ar": "اطلب الجزء المنشور من المحفظة."
   },
   {
    "group": "competitors",
@@ -543,7 +587,11 @@
    "en": "Three private waste projects received Fund grants in 2025: a lead-acid battery recycler (50,000 tonnes), a smart-recycling-station operator in Riyadh (3 stations, 1,000 tonnes), and an animal-waste plant in Al-Kharj (2,240 tonnes a year). The report does not name the companies. The Kharj plant overlaps EH's biogas / organic-waste interest; the battery recycler is a hazardous-waste peer.",
    "ar": "ثلاثة مشاريع نفايات خاصة تلقّت منحاً من الصندوق في 2025: معيد تدوير بطاريات الرصاص (50 ألف طن)، مشغّل محطات إعادة تدوير ذكية في الرياض (3 محطات، 1,000 طن)، ومنشأة معالجة نفايات حيوانية بتقنية التجفيف الحراري في الخرج (2,240 طناً سنوياً). التقرير لا يذكر أسماء الشركات. منشأة الخرج تتقاطع مع اهتمام الشركة بالغاز الحيوي والنفايات العضوية؛ ومعيد تدوير البطاريات نظير في النفايات الخطرة.",
    "action_en": "Identify the three grantees (Incentives & Grants publishes agreement signings on X and LinkedIn — the 18 agreements are there) and add them to the stakeholder map as competitors/partners with 'Fund grant recipient 2025' in the notes.",
-   "action_ar": "تحديد المستفيدين الثلاثة (تنشر إدارة الحوافز والمنح توقيعات مذكرات التفاهم على إكس ولينكدإن — الاتفاقيات الـ18 موجودة هناك) وإضافتهم إلى خريطة أصحاب المصلحة كمنافسين/شركاء مع ملاحظة «مستفيد من منح الصندوق 2025»."
+   "action_ar": "تحديد المستفيدين الثلاثة (تنشر إدارة الحوافز والمنح توقيعات مذكرات التفاهم على إكس ولينكدإن — الاتفاقيات الـ18 موجودة هناك) وإضافتهم إلى خريطة أصحاب المصلحة كمنافسين/شركاء مع ملاحظة «مستفيد من منح الصندوق 2025».",
+   "short_en": "Three private waste projects received Fund grants in 2025.",
+   "short_ar": "ثلاثة مشاريع نفايات خاصة حصلت على منح من الصندوق في 2025.",
+   "do_en": "Identify the three grantees and add them to the stakeholder map.",
+   "do_ar": "حدّد الجهات الثلاث الحاصلة على المنح وأضفها إلى خريطة أصحاب المصلحة."
   },
   {
    "group": "competitors",
@@ -553,7 +601,11 @@
    "en": "Saudi Energy (formerly Saudi Electricity Company) — EH's largest client by tenders and value — is building a carbon-credit business model with NCVC and the Fund. EH is not in that conversation, and it is adjacent to EH's landfill-gas and organic-waste work.",
    "ar": "الشركة السعودية للطاقة (الشركة السعودية للكهرباء سابقاً) — أكبر عملاء آفاق البيئة بعدد المنافسات وقيمتها — تبني نموذج عمل لأرصدة الكربون مع المركز الوطني لتنمية الغطاء النباتي والصندوق. آفاق البيئة ليست طرفاً في هذا الحوار، وهو ملاصق لعملها في غاز المرادم والنفايات العضوية.",
    "action_en": "Business Development to raise measuring, reporting and independently checking carbon credits for waste-sector methane with the Saudi Energy environment team at the next account meeting, positioned as a service EH can deliver under the Fund's carbon strategy.",
-   "action_ar": "يطرح تطوير الأعمال خدمات القياس والإبلاغ والتحقق لأرصدة الكربون من ميثان قطاع النفايات مع فريق البيئة في الشركة السعودية للطاقة في اجتماع الحساب القادم، بوصفها خدمة يمكن للشركة تقديمها ضمن استراتيجية الصندوق للكربون."
+   "action_ar": "يطرح تطوير الأعمال خدمات القياس والإبلاغ والتحقق لأرصدة الكربون من ميثان قطاع النفايات مع فريق البيئة في الشركة السعودية للطاقة في اجتماع الحساب القادم، بوصفها خدمة يمكن للشركة تقديمها ضمن استراتيجية الصندوق للكربون.",
+   "short_en": "Saudi Energy is building a carbon-credit model with NCVC and the Fund.",
+   "short_ar": "الشركة السعودية للطاقة تبني نموذج أرصدة كربونية مع مركز الغطاء النباتي والصندوق.",
+   "do_en": "Business Development: raise carbon-credit measurement with Saudi Energy at the next account meeting.",
+   "do_ar": "تطوير الأعمال: اطرح قياس الأرصدة الكربونية مع الشركة السعودية للطاقة في اجتماع الحساب القادم."
   },
   {
    "group": "competitors",
@@ -563,7 +615,11 @@
    "en": "The Green Factory initiative with NCEC targets 100 factories and 300 staff for compliance and circular-economy training. That is the audience of EH's Training Center, being trained by the regulator's own programme.",
    "ar": "مبادرة المصنع الأخضر مع المركز الوطني للرقابة على الالتزام البيئي تستهدف 100 مصنع و300 موظف للتدريب على الالتزام والاقتصاد الدائري. هذا هو جمهور مركز التدريب في آفاق البيئة، يتدرّب عبر برنامج الجهة الرقابية نفسها.",
    "action_en": "Training Center to offer itself to NCEC / the Fund as a delivery partner for the factory training (accredited environmental training is a listed EH service) rather than compete with the initiative.",
-   "action_ar": "يعرض مركز التدريب نفسه على المركز الوطني للرقابة على الالتزام البيئي أو الصندوق كشريك تنفيذ لتدريب المصانع (التدريب البيئي المعتمد خدمة مدرجة لدى الشركة) بدلاً من منافسة المبادرة."
+   "action_ar": "يعرض مركز التدريب نفسه على المركز الوطني للرقابة على الالتزام البيئي أو الصندوق كشريك تنفيذ لتدريب المصانع (التدريب البيئي المعتمد خدمة مدرجة لدى الشركة) بدلاً من منافسة المبادرة.",
+   "short_en": "The Green Factory initiative will train 100 factories and 300 staff.",
+   "short_ar": "مبادرة المصنع الأخضر ستدرّب 100 مصنع و300 موظف.",
+   "do_en": "Training Center: offer to deliver the factory training with NCEC.",
+   "do_ar": "مركز التدريب: اعرض تنفيذ تدريب المصانع مع المركز."
   },
   {
    "group": "competitors",
@@ -573,7 +629,11 @@
    "en": "The Fund's flagship beach clean-up initiative ran in Jeddah with MWAN under the Governor's patronage — EH's home city — with 200+ volunteers and AI/drone surveys, and won the Makkah Environmental Excellence Award. EH was not a named partner.",
    "ar": "مبادرة حماية الشواطئ الرائدة نُفّذت في جدة مع المركز الوطني لإدارة النفايات برعاية محافظ جدة — مدينة آفاق البيئة — بأكثر من 200 متطوع ومسوحات بالذكاء الاصطناعي والدرون، ونالت جائزة مكة للتميز البيئي. لم تكن آفاق البيئة شريكاً مُسمّى.",
    "action_en": "Offer EH's licensed collection and disposal capacity for the next round (the 8.4 tonnes of mixed waste needed a licensed disposal route) — a low-cost visibility win with MWAN and the Governorate.",
-   "action_ar": "عرض قدرات الشركة المرخصة في الجمع والتخلص للجولة القادمة (8.4 طن من النفايات المختلطة احتاجت مساراً مرخصاً للتخلص) — مكسب حضور منخفض الكلفة مع المركز الوطني لإدارة النفايات والمحافظة."
+   "action_ar": "عرض قدرات الشركة المرخصة في الجمع والتخلص للجولة القادمة (8.4 طن من النفايات المختلطة احتاجت مساراً مرخصاً للتخلص) — مكسب حضور منخفض الكلفة مع المركز الوطني لإدارة النفايات والمحافظة.",
+   "short_en": "The Fund's beach clean-up ran in Jeddah without EH.",
+   "short_ar": "حملة تنظيف الشواطئ للصندوق أُقيمت في جدة دون آفاق البيئة.",
+   "do_en": "Operations: offer EH's licensed collection and disposal for the next round.",
+   "do_ar": "العمليات: اعرض خدمات الجمع والتخلص المرخّصة لآفاق البيئة للجولة القادمة."
   }
  ],
  "xref": {

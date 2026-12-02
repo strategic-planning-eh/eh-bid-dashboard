@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-02 09:27",
+ "title": "Change table — Environment Fund tab: fast-read shape (2 Dec 2026)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "ef",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "New Start here card under the headline tiles",
+   "occurrences": 1,
+   "ok": true,
+   "old": " <div class=\"kstrip\" id=\"kstrip\"></div>\n",
+   "new": " <div class=\"kstrip\" id=\"kstrip\"></div>\n <div class=\"card\" id=\"start\"></div>\n"
+  },
+  {
+   "file": "ef",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Opportunity cards lead with the short line and next step; Start here list rendered from the Now actions",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div><div class=\"st\">${esc(L(o.en,o.ar))}</div><div class=\"ac\"><b>${L('Action','الإجراء')}:</b> ${esc(L(o.action_en,o.action_ar))}</div></div></div>`).join('');",
+   "new": "<div>${o.short_en?`<div class=\"st fr-s\">${esc(L(o.short_en,o.short_ar||o.short_en))}</div><div class=\"ac\"><b>${L('Next step','الخطوة التالية')}:</b> ${esc(L(o.do_en,o.do_ar||o.do_en))}</div><details class=\"fr-more\"><summary>${L('More detail','تفاصيل أكثر')}</summary><div class=\"st\">${esc(L(o.en,o.ar))}</div><div class=\"ac\"><b>${L('Action','الإجراء')}:</b> ${esc(L(o.action_en,o.action_ar))}</div></"
+  },
+  {
+   "file": "ef",
+   "kind": "exact",
+   "category": "fast-read",
+   "note": "Styles",
+   "occurrences": 1,
+   "ok": true,
+   "old": ".opp .ac b{color:var(--eh-leaf-ink);font-weight:600}",
+   "new": ".opp .ac b{color:var(--eh-leaf-ink);font-weight:600}\n.opp .st.fr-s{font-weight:700;font-size:15px}.fr-more{margin-top:8px}.fr-more>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--eh-sea)}.fr-more .st{margin-top:8px;color:var(--eh-ink-2)}\n.fr-start{margin:8px 0 0;padding-inline-start:22px}.fr-start li{padding:9px 0;border-bottom:1px solid var(--eh-line)}.fr-start li:last-child{b"
+  }
+ ]
+}

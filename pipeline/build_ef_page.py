@@ -182,6 +182,11 @@ body.dark .tabs button.on{color:#0D1736}
 .opp .st{font-size:14px;line-height:1.6;color:var(--eh-ink)}
 .opp .ac{font-size:13px;color:var(--eh-ink);background:var(--eh-tint);border-radius:9px;border-inline-start:3px solid var(--eh-leaf);padding:9px 12px;margin-top:8px}
 .opp .ac b{color:var(--eh-leaf-ink);font-weight:600}
+.opp .st.fr-s{font-weight:700;font-size:15px}.fr-more{margin-top:8px}.fr-more>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--eh-sea)}.fr-more .st{margin-top:8px;color:var(--eh-ink-2)}
+.fr-start{margin:8px 0 0;padding-inline-start:22px}.fr-start li{padding:9px 0;border-bottom:1px solid var(--eh-line)}.fr-start li:last-child{border-bottom:0}
+.fr-do{font-weight:700;font-size:15px;line-height:1.5}.fr-why{font-size:13px;color:var(--eh-ink-2);margin-top:3px;line-height:1.5}
+.fr-btn{margin-top:8px;font:600 13px inherit;color:var(--eh-sea);background:none;border:1px solid var(--eh-line);border-radius:8px;padding:6px 12px;cursor:pointer}
+@media print{.fr-more>*{display:block!important}.fr-rest{display:block!important}.fr-btn{display:none!important}}
 /* tables */
 table.t{font-size:13px;font-variant-numeric:tabular-nums}
 table.t th{font:600 12.5px var(--eh-font);text-transform:none;letter-spacing:0;color:var(--eh-ink-2);background:var(--eh-tint);padding:8px 9px;border-bottom:1px solid var(--eh-line)}
@@ -251,7 +256,12 @@ function render(){
  $('h-opp').textContent=L('What it means for EH — grouped by question, with when it matters and who at EH acts','ماذا يعني لآفاق البيئة — مصنَّف بحسب السؤال، ومعلَّم بالأفق والجهة المسؤولة');
  const G=[['money',L('Money EH can access','تمويل يمكن لآفاق البيئة الوصول إليه')],['tenders',L('Tenders EH will see','منافسات ستراها آفاق البيئة')],['rules',L('Rules and costs that shift','قواعد وتكاليف تتغير')],['competitors',L('Competitors and partners the Fund is funding','منافسون وشركاء يموّلهم الصندوق')]];
  $('tabs').innerHTML=G.map(([k,l])=>`<button class="${k===GROUP?'on':''}" onclick="GROUP='${k}';render();window.EH_SHARED&&EH_SHARED.viewIn($('opps'))">${l} <span style="opacity:.7">(${EF.opportunities.filter(o=>o.group===k).length})</span></button>`).join('');
- $('opps').innerHTML=EF.opportunities.filter(o=>o.group===GROUP).map(o=>`<div class="opp"><div class="chips"><span class="chip h-${o.horizon}">${esc(L(o.horizon,HOR[o.horizon]||o.horizon))}</span><span class="chip o">${esc(L(OWN_EN[o.owner]||o.owner,OWN[o.owner]||o.owner))}</span>${P(o.page)}</div><div><div class="st">${esc(L(o.en,o.ar))}</div><div class="ac"><b>${L('Action','الإجراء')}:</b> ${esc(L(o.action_en,o.action_ar))}</div></div></div>`).join('');
+ $('opps').innerHTML=EF.opportunities.filter(o=>o.group===GROUP).map(o=>`<div class="opp"><div class="chips"><span class="chip h-${o.horizon}">${esc(L(o.horizon,HOR[o.horizon]||o.horizon))}</span><span class="chip o">${esc(L(OWN_EN[o.owner]||o.owner,OWN[o.owner]||o.owner))}</span>${P(o.page)}</div><div>${o.short_en?`<div class="st fr-s">${esc(L(o.short_en,o.short_ar||o.short_en))}</div><div class="ac"><b>${L('Next step','الخطوة التالية')}:</b> ${esc(L(o.do_en,o.do_ar||o.do_en))}</div><details class="fr-more"><summary>${L('More detail','تفاصيل أكثر')}</summary><div class="st">${esc(L(o.en,o.ar))}</div><div class="ac"><b>${L('Action','الإجراء')}:</b> ${esc(L(o.action_en,o.action_ar))}</div></details>`:`<div class="st">${esc(L(o.en,o.ar))}</div><div class="ac"><b>${L('Action','الإجراء')}:</b> ${esc(L(o.action_en,o.action_ar))}</div>`}</div></div>`).join('');
+ (function(){const now=EF.opportunities.filter(o=>o.horizon==='Now'&&o.do_en);const el=$('start');if(!now.length){el.style.display='none';return;}
+  const row=o=>`<li><div class="fr-do">${esc(L(o.do_en,o.do_ar||o.do_en))}</div><div class="fr-why">${esc(L(o.short_en,o.short_ar||o.short_en))} ${P(o.page)}</div></li>`;
+  el.innerHTML=`<h2>${L('Start here: what to do now','ابدأ من هنا: ما يُفعل الآن')}</h2><div class="note">${L('The actions marked Now in this reading of the report, shortened. The full text is in the section below.','الإجراءات المعلَّمة «الآن» في هذه القراءة للتقرير، مختصرة. النص الكامل في القسم التالي.')}</div>`+
+   `<ol class="fr-start">${now.slice(0,5).map(row).join('')}</ol>`+(now.length>5?`<ol class="fr-start fr-rest" start="6" style="display:none">${now.slice(5).map(row).join('')}</ol><button class="fr-btn" id="fr-btn">${L('Show all ','عرض الكل ')}${now.length}</button>`:'');
+  const b=document.getElementById('fr-btn');if(b)b.onclick=()=>{const r=el.querySelector('.fr-rest'),o=r.style.display==='none';r.style.display=o?'':'none';b.textContent=o?L('Show the first five','عرض أول خمسة'):L('Show all ','عرض الكل ')+now.length;};})();
  // programme map
  $('pmwrap').innerHTML=mir(programmeMap());
  $('charts').innerHTML=`<div class="card"><h2>${L('The Kingdom by the Fund\'s numbers — what the report quantifies','المملكة بأرقام الصندوق — ما يقيسه التقرير')}</h2><div class="note">${L('Every figure the report gives a number to, charted. It does not itemise the 80 waste opportunities or the 45 feasibility studies — those counts are the most the report discloses (see "What we don\'t know").','كل ما أعطاه التقرير رقماً، مرسوماً. لا يفصّل التقرير فرص النفايات الثمانين ولا دراسات الجدوى الـ45 — تلك الأعداد هي أقصى ما يكشفه (انظر «ما لا نعرفه»).')}</div></div>`+EF.charts.map(c=>`<div class="card"><div class="hd"><h2>${esc(L(c.title_en,c.title_ar))}</h2><button class="png" onclick="exPNG('${c.id}','${c.id.replace('c-','')}')">${L('Export PNG','تصدير PNG')}</button></div><div class="note">${esc(L(c.sub_en,c.sub_ar))} · ${c.pages.map(P).join(' ')}</div>${mir(chart(c))}</div>`).join('');
@@ -396,6 +406,7 @@ HTML = f"""<!DOCTYPE html>
 <main>
  <div class="stamp" id="stamp"></div>
  <div class="kstrip" id="kstrip"></div>
+ <div class="card" id="start"></div>
  <div class="card" id="xref"></div>
  <div class="card"><h2 id="h-opp"></h2><div class="tabs" id="tabs"></div><div id="opps"></div></div>
  <div class="card" id="pmwrap"></div>

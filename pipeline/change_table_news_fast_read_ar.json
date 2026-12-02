@@ -1,0 +1,67 @@
+{
+ "generated": "2026-12-02 09:51",
+ "title": "Change table — News briefing: Arabic story cards (2 Dec 2026)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read-ar",
+   "note": "Language-aware helpers, Arabic labels, Arabic section headings, re-render on language change",
+   "occurrences": 1,
+   "ok": true,
+   "old": "function fr(d){return FAST[d.id]||null}\nfunction shortHead(d){const f=fr(d);return f&&f.h?f.h:d.headline}\nfunction isNoAct(f){return /^No action/i.test(f.do||'')}\n",
+   "new": "function isAr(){return document.body.classList.contains('ar-mode')}\nfunction fr(d){const f=FAST[d.id];if(!f)return null;return isAr()&&f.ar&&f.ar.h?f.ar:f}\nfunction shortHead(d){const f=fr(d);return f&&f.h?f.h:d.headline}\nfunction isNoAct(f){return /^(No action|لا إجراء)/i.test(f.do||'')}\nfunction FL(){return isAr()?{next:'الخطوة التالية',facts:'أهم الحقائق',why:'لماذا يهم آفاق البيئة',unk:'غير مع"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read-ar",
+   "note": "Card: Arabic headline and next step in the Arabic view",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <div class=\"c-head${fr(d)?' fast':''}\" style=\"margin-top:8px\">${esc(shortHead(d))}</div>\n    ${fr(d)&&fr(d).do?`<div class=\"c-do${isNoAct(fr(d))?' none':''}\"><b>Next step</b>${esc(fr(d).do)}</div>`:''}",
+   "new": "    <div class=\"c-head${fr(d)?' fast':''}\" style=\"margin-top:8px\" dir=\"auto\">${esc(shortHead(d))}</div>\n    ${fr(d)&&fr(d).do?`<div class=\"c-do${isNoAct(fr(d))?' none':''}\" dir=\"auto\"><b>${FL().next}</b>${esc(fr(d).do)}</div>`:''}"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read-ar",
+   "note": "Card link wording follows the language",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<span class=\"c-more\">Key facts and detail →</span>",
+   "new": "<span class=\"c-more\">${FL().link}</span>"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read-ar",
+   "note": "Panel headline direction",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    <h3>${esc(shortHead(d))}</h3>",
+   "new": "    <h3 dir=\"auto\">${esc(shortHead(d))}</h3>"
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read-ar",
+   "note": "Panel: fast-read block in Arabic; the English original stays under \"Full text (in English)\"",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    ${f?`<div class=\"fx-do${isNoAct(f)?' none':''}\"><span class=\"lab\">Next step</span>${esc(f.do)}</div>\n    ${f.facts.length?`<div class=\"pf ${accent}\"><div class=\"pf-lab\">Key facts</div><ul class=\"fx-facts\">${f.facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}\n    <div class=\"pf ${accent}\"><div class=\"pf-lab\">Why it matters to EH</div><div class=\"pf-val\">${esc(f.why)}</div></div>\n    ",
+   "new": "    ${f?`<div class=\"fx-ar\" dir=\"${isAr()?'rtl':'ltr'}\"><div class=\"fx-do${isNoAct(f)?' none':''}\"><span class=\"lab\">${FL().next}</span>${esc(f.do)}</div>\n    ${f.facts.length?`<div class=\"pf ${accent}\"><div class=\"pf-lab\">${FL().facts}</div><ul class=\"fx-facts\">${f.facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}\n    <div class=\"pf ${accent}\"><div class=\"pf-lab\">${FL().why}</div><div "
+  },
+  {
+   "file": "news",
+   "kind": "exact",
+   "category": "fast-read-ar",
+   "note": "Arabic view keeps the two card sections and the panel visible",
+   "occurrences": 1,
+   "ok": true,
+   "old": ".fx-more[open]>summary{margin-bottom:10px}",
+   "new": ".fx-more[open]>summary{margin-bottom:10px}\n/* Arabic view (2 Dec 2026): the story cards and the side panel stay on screen */\nbody.ar-mode #sec-corp.eh-en-only:not([style*=\"none\"]),body.ar-mode #sec-gov.eh-en-only:not([style*=\"none\"]){display:block !important}\nbody.ar-mode aside.panel.eh-en-only{display:flex !important}\nbody.ar-mode #sec-corp .legend,body.ar-mode #sec-gov .legend{display:none}\nbody"
+  }
+ ]
+}

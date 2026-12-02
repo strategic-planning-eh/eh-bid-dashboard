@@ -13,6 +13,7 @@ RULES
 -->
 
 ## 2026-W49
+news | major | Corporate & Government News | The Arabic view now shows the story cards too: each of the 48 stories has an Arabic headline and "Next step" line, and opens with key facts, why it matters and what is not known yet in Arabic. The written Arabic report stays below. | العرض العربي يُظهر الآن بطاقات الأخبار أيضاً: لكل خبر من الأخبار الـ48 عنوان عربي وسطر «الخطوة التالية»، ويُفتح بأهم الحقائق ولماذا يهم وما لم يُعرف بعد بالعربية. التقرير العربي المكتوب باقٍ في الأسفل.
 news | minor | Saudi ports | The opening panel now starts with the ports rated a high opportunity for EH. Click one to open its file. | لوحة البداية تبدأ الآن بالموانئ المصنّفة فرصة مرتفعة لآفاق البيئة. اضغط على ميناء لفتح ملفه.
 news | minor | Saudi waste | New "Start here" card under the headline figures: the first five points for EH from section 6, action first, each with its computed figure. | بطاقة جديدة «ابدأ من هنا» تحت الأرقام الرئيسية: أول خمس نقاط لآفاق البيئة من القسم 6، والإجراء أولاً، مع الرقم المحسوب لكل منها.
 news | minor | Saudi Government Finances 2026 | New "Start here" panel above the key figures: the four things EH should do, one line each, the two numbers that explain why, and a link to the full section. | لوحة جديدة «ابدأ من هنا» فوق الأرقام الرئيسية: الأمور الأربعة التي على آفاق البيئة فعلها، كل منها في سطر، والرقمان اللذان يشرحان السبب، ورابط إلى القسم الكامل.

@@ -157,7 +157,8 @@ jobs:
       # ---------- Organisations view: News & Vision 2030 section (10 Nov 2026). Runs here because it needs the Regulatory news feed restored
       #            just above; the page built earlier stays in place if this step fails (it then shows "No news on record"). ----------
       - name: List the stories the monthly briefs cite (and any that still need a translated headline)
-        run: python pipeline/print_brief_stories.py site/gov_news.json pipeline/reg_brief.json || true
+        # the reading list for the monthly brief: every story of last month, printed to this log (the feed is not kept in the repo)
+        run: python pipeline/print_brief_stories.py site/gov_news.json pipeline/reg_brief.json --month "$(date -u -d "$(date -u +%Y-%m-15) -1 month" +%Y-%m)" || true
 
       - name: Add News & Vision 2030 to the Organisations view
         run: |

@@ -1,5 +1,5 @@
 {
- "_howto": "Monthly brief for the Regulatory news tab. Written by Business Development (with Claude) on the first Sunday of each month from that month's gov_news.json; one object per month, newest first. Every point must cite story ids from gov_news.json in `refs` — a point without a source is not published. Upload to pipeline/reg_brief.json; the hourly publisher copies it to the site (sealed like everything else). Fast-read fields (1 Dec 2026, optional): `headline_en/ar` on the month; `facts_en/ar` (list of short lines) on a by_body entry; `do_en/ar` (next step) and `why_en/ar` (one line) on a for_eh point. When present the page shows them first and keeps the full `en/ar` text under 'More detail'.",
+ "_howto": "Monthly brief for the Regulatory news tab. Written by Business Development (with Claude) on the first Sunday of each month from that month's gov_news.json; one object per month, newest first. Every point must cite story ids from gov_news.json in `refs` — a point without a source is not published. Upload to pipeline/reg_brief.json; the hourly publisher copies it to the site (sealed like everything else). Fast-read fields (1 Dec 2026, optional): `headline_en/ar` on the month; `facts_en/ar` (list of short lines) on a by_body entry; `do_en/ar` (next step) and `why_en/ar` (one line) on a for_eh point. When present the page shows them first and keeps the full `en/ar` text under 'More detail'. Translated headlines (2 Dec 2026): `story_titles` maps a cited story id to {\"en\": …, \"ar\": …}; fill only the language the source headline is NOT in. Only stories cited in a brief get one; the build log lists them under 'brief-cited stories' and flags any still missing.",
  "briefs": [
   {
    "month": "2026-10",
@@ -148,5 +148,6 @@
    "headline_en": "September: the regulator widened its enforcement reach",
    "headline_ar": "سبتمبر: الجهة الرقابية توسّع نطاق الإنفاذ"
   }
- ]
+ ],
+ "story_titles": {}
 }

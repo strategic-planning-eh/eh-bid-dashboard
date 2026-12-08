@@ -213,6 +213,16 @@ jobs:
           retention-days: 90
           overwrite: true
 
+      # ---------- Plain-language gate (roadmap X8): no internal codes, developer leftovers or untranslated pairs in what a
+      #            reader can see. Pages built from live market data are reported only and can never stop the publish ----------
+      - name: Plain-language check
+        run: python pipeline/lint_plain.py --site site --report pipeline/plain_language_report.json
+
+      # ---------- Versioned shared files (roadmap X9): every reference to eh-shared.css / eh-shared.js / eh-ar-dashboard.js
+      #            in the published pages gets ?v=<fingerprint>, so a fix reaches every device without a hard refresh ----------
+      - name: Stamp the shared files with a version
+        run: python pipeline/stamp_shared.py --site site
+
       # ---------- Visual regression gate (roadmap X7): every page, EN + AR, must render with painted charts and no script errors,
       #            and must not have changed by more than 6 % of pixels since the last good build (baseline = artefact) ----------
       - name: Restore visual baseline

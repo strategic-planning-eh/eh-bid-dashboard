@@ -332,6 +332,17 @@ nav a,#nav a,body.dark #nav a{font:600 13.5px var(--eh-font);color:var(--eh-ink-
 nav a:hover{color:var(--eh-ink)}
 nav a.on,#nav a.on,body.dark #nav a.on{color:var(--eh-ink);background:none;box-shadow:inset 0 -3px 0 var(--eh-sea);border-color:transparent}
 .ntf,.nsub .newb{background:var(--eh-leaf-ink)}
+/* four menus (roadmap N4): menus on the first row, the open menu's tabs on the second */
+#nav.navin{display:block;padding:0 10px}
+#nav .navgrp,#nav .navsub{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#nav .navgrp::-webkit-scrollbar,#nav .navsub::-webkit-scrollbar{display:none}
+#nav .navgrp a,#nav .navsub a{white-space:nowrap;cursor:pointer;flex:0 0 auto}
+#nav .navgrp a.grp{font:700 14px var(--eh-font);padding:12px 16px 11px}
+#nav .navsub{border-top:1px solid var(--eh-line);background:var(--eh-paper);margin:0 -10px;padding:0 10px}
+#nav .navsub a,body.dark #nav .navsub a{font:600 12.5px var(--eh-font);padding:9px 13px;box-shadow:none;border-radius:999px;margin:6px 0}
+#nav .navsub a.on,body.dark #nav .navsub a.on{background:var(--eh-sea);color:#fff;box-shadow:none}
+#nav .navsub a.on .ntf{background:#fff;color:var(--eh-sea)}
+@media print{#nav .navgrp{display:none}#nav .navsub a:not(.on){display:none}}
 /* headings */
 .sech,body.dark .sech{font:600 23px/1.25 var(--eh-display);color:var(--eh-ink);margin:10px 0 6px}
 .sech:before{display:none}

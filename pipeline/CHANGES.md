@@ -12,6 +12,12 @@ RULES
  • This file is confidential like the rest of the hub.
 -->
 
+## 2026-W50
+bids | major | Navigation | The 12 section tabs are now 4 menus — Overview, Pipeline & Pricing, Competitors & Clients, Tenders & Notes. Pick a menu and its tabs appear on the row below. Every existing link still opens the right tab. | أصبحت التبويبات الاثنا عشر في 4 قوائم: نظرة عامة، المنافسات والتسعير، المنافسون والعملاء، القائمة والملاحظات. اختر قائمة فتظهر تبويباتها في السطر التالي. كل الروابط السابقة تفتح التبويب الصحيح.
+bids | minor | Headline figures | Win rate, total tendered value and open pipeline now come first, in larger tiles. "Tenders tracked" moves to fourth. | نسبة الفوز وإجمالي قيمة المنافسات والمحفظة المفتوحة تظهر الآن أولاً في بطاقات أكبر، وانتقلت «المنافسات المتتبعة» إلى المرتبة الرابعة.
+hub | minor | All pages | Fixes to the shared look and behaviour now reach every device on the next visit. A hard refresh is no longer needed. | إصلاحات المظهر والسلوك المشترك تصل الآن إلى كل جهاز عند الزيارة التالية دون حاجة إلى تحديث قسري.
+hub | minor | All pages | New check before every publish: a page showing an internal working code, a developer note or an untranslated phrase stops the build until it is reworded. Today's pages pass with nothing flagged. | فحص جديد قبل كل نشر: أي صفحة تُظهر رمزاً داخلياً أو ملاحظة مطوّر أو عبارة غير مترجمة توقف البناء حتى تُعاد صياغتها. الصفحات الحالية تجتاز الفحص دون أي ملاحظة.
+
 ## 2026-W49
 news | minor | Regulatory news | November 2026 monthly brief added: enforcement on illegal waste dumping in Riyadh and on factories, with four next steps for EH. It is written from headlines and covers mainly 1–9 November. | أُضيفت الخلاصة الشهرية لنوفمبر 2026: إنفاذ على رمي النفايات المخالف في الرياض وعلى المصانع، مع أربع خطوات تالية لآفاق البيئة. كُتبت من العناوين وتغطي أساساً 1–9 نوفمبر.
 news | minor | Regulatory news | Stories cited in a monthly brief now show a translated headline under the original, marked "EH translation". All other weekly headlines stay in the language of their source. | الأخبار المُشار إليها في الخلاصة الشهرية تعرض الآن عنواناً مترجماً تحت العنوان الأصلي، موسوماً بـ«ترجمة آفاق البيئة». بقية العناوين الأسبوعية تبقى بلغة مصدرها.

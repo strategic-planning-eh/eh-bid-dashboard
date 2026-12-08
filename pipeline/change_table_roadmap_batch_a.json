@@ -1,0 +1,47 @@
+{
+ "generated": "2026-12-08 13:02",
+ "title": "Change table — roadmap batch A (hero tiles, four menus)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "hero-tiles",
+   "note": "rKPI(): win rate, total tendered value, open pipeline first, marked hero",
+   "occurrences": 1,
+   "ok": true,
+   "old": " kc(k.total,t('Tenders tracked','المنافسات المتتبَّعة'),exScopeLabel())+\n kc('SAR '+fmtM(k.pipeline),t('Total tendered value','إجمالي قيمة المنافسات'),k.with_value+t(' priced',' مُسعّرة'))+\n kc('SAR '+fmtM(k.open_pipeline),t('Open pipeline','المحفظة المفتوحة'),k.open_count+t(' pending',' قيد الانتظار'))+\n kc(pct(k.win_rate),t('Win rate','نسبة الفوز'),k.eh_won+'/'+k.awarded+t(' awarded',' مُرساة'),",
+   "new": " kc(pct(k.win_rate),t('Win rate','نسبة الفوز'),k.eh_won+'/'+k.awarded+t(' awarded',' مُرساة'),(k.win_rate>=50?'g':'r')+' hero')+\n kc('SAR '+fmtM(k.pipeline),t('Total tendered value','إجمالي قيمة المنافسات'),k.with_value+t(' priced',' مُسعّرة'),'hero')+\n kc('SAR '+fmtM(k.open_pipeline),t('Open pipeline','المحفظة المفتوحة'),k.open_count+t(' pending',' قيد الانتظار'),'hero')+\n kc(k.total,t('Tenders t"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "four-menus",
+   "note": "rNav(): four menus on the top row, the open menu's tabs on the second row",
+   "occurrences": 1,
+   "ok": true,
+   "old": "function rNav(){$('nav').innerHTML=TABS.map(([id,en,ar])=>`<a id=\"t-${id}\" class=\"${curTab==id?'on':''}\" onclick=\"go('${id}')\">${t(en,ar)}${ntfTab(id)?`<span class=\"ntf\">${ntfTab(id)}</span>`:''}</a>`).join('');}",
+   "new": "/* 8 Dec 2026 (roadmap N4): 12 tabs in 4 menus. The top row is the menus; the second row is the tabs of the open menu.\n   A tab id that is in no menu still shows, in the last menu, so a new tab can never go missing. */\nconst TABGROUPS=[\n ['g-overview','Overview','نظرة عامة',['overview','executive','winloss']],\n ['g-pipeline','Pipeline & Pricing','المنافسات والتسعير',['pipeline','pricing','funnel',"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "four-menus",
+   "note": "go(): redraws the two-row nav (only the open menu's tabs exist in the page), sections toggle as before",
+   "occurrences": 1,
+   "ok": true,
+   "old": "function go(id){if(ntfTab(id)){NTF.seen.add(id);setTimeout(rNav,50);}curTab=id;TABS.forEach(([tt])=>{$('t-'+tt).classList.toggle('on',tt==id);$('s-'+tt).classList.toggle('on',tt==id);});window.scrollTo(0,0);}",
+   "new": "function go(id){if(ntfTab(id)){NTF.seen.add(id);setTimeout(rNav,50);}curTab=id;rNav();TABS.forEach(([tt])=>{$('s-'+tt).classList.toggle('on',tt==id);});window.scrollTo(0,0);}"
+  },
+  {
+   "file": "gen",
+   "kind": "exact",
+   "category": "four-menus",
+   "note": "Bid & Tender skin: styles for the menu row and the tab row (light, dark, phone scroll, print)",
+   "occurrences": 1,
+   "ok": true,
+   "old": ".ntf,.nsub .newb{background:var(--eh-leaf-ink)}\n",
+   "new": ".ntf,.nsub .newb{background:var(--eh-leaf-ink)}\n/* four menus (roadmap N4): menus on the first row, the open menu's tabs on the second */\n#nav.navin{display:block;padding:0 10px}\n#nav .navgrp,#nav .navsub{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}\n#nav .navgrp::-webkit-scrollbar,#nav .navsub::-webkit-scrollbar{display:none}\n#nav .navgrp a,#nav .navs"
+  }
+ ]
+}

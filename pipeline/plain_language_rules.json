@@ -1,0 +1,36 @@
+{
+ "note": "Rules for pipeline/lint_plain.py. Patterns are regular expressions applied to reader-visible text and to the English side of every bilingual pair.",
+ "patterns": {
+  "code": [
+   "\\bD-?\\d{1,2}\\b(?!\\s*(?:chart|map|model|view|\\.js))",
+   "\\b[EBNXL]-\\d{1,2}\\b",
+   "(?<![A-Za-z0-9./_-])(?:cf|bc)(?![A-Za-z0-9./_-])"
+  ],
+  "leftover": [
+   "\\bTODO\\b",
+   "\\bTBD\\b",
+   "\\bFIXME\\b",
+   "(?i)lorem ipsum"
+  ],
+  "jargon": [
+   "\\bAuM\\b",
+   "\\bGICS\\b"
+  ]
+ },
+ "same_in_both_languages_ok": [],
+ "report_only_pages": [
+  "etimad_tenders.html",
+  "organisations.html"
+ ],
+ "page_aliases": {
+  "index.html": "EH_Hub.html"
+ },
+ "curated_json_blocks": [
+  "environment_fund_2025.html#EF",
+  "saudi_fiscal_monitor_2026.html#ehArFull",
+  "saudi_waste.html#DATA",
+  "saudi_ports_map.html#data",
+  "saudi_ports_map.html#mkt",
+  "saudi_ports_map.html#cos"
+ ]
+}

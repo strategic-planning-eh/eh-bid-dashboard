@@ -374,9 +374,9 @@ function renderCompetitors(){
  const freq=recurring.slice().sort((a,b)=>b.encounters-a.encounters).slice(0,14);
  $('s-competitors').innerHTML=
  `<div class="sech">${t('Competitive landscape','المشهد التنافسي')}</div><div class="secsub">${t('Every company that has bid against EH, rebuilt directly from the detailed bidder sheets — '+all.length+' distinct competitors across the '+(BA.pricing.summary.eh_rosters!=null?BA.pricing.summary.eh_rosters:BA.pricing.summary.tenders)+' bid sheets that list EH.','كل شركة تقدّمت بعرض ضد EH، مُعاد بناؤها مباشرة من كشوف المتقدمين التفصيلية — '+all.length+' منافساً متمايزاً عبر '+(BA.pricing.summary.eh_rosters!=null?BA.pricing.summary.eh_rosters:BA.pricing.summary.tenders)+' كشف متقدمين يرد فيه EH.')}</div>
- ${cmpCard()}
  <div class="card"><h3>${t('Most frequent competitors (shared tenders with EH)','المنافسون الأكثر تكراراً (منافسات مشتركة مع EH)')}</h3><div class="note">${t('How many tenders each competitor has bid in alongside EH. Red bars are competitors that have actually beaten EH to an award.','عدد المنافسات التي تقدّم فيها كل منافس إلى جانب EH. الأعمدة الحمراء منافسون تغلّبوا فعلاً على EH في الترسية.')}</div>
    ${hbar(freq,{val:d=>d.encounters,lab:d=>d.name,fmt:v=>v,sub:d=>d.wins?'· '+d.wins+t(' win vs EH',' فوز على EH'):'',color:d=>d.wins?C.red:C.blue,maxlab:40,rh:24})}</div>
+ ${cmpCard()}
  <div class="card"><h3>${t('Competitor scorecard — head-to-head vs EH','بطاقة أداء المنافسين — مواجهة مباشرة مع EH')}</h3>
    <div class="note">${t('Encounters = shared tenders. Undercut = of the tenders where both were priced, the share where the competitor bid below EH. Won = tenders this competitor actually won.','المواجهات = المنافسات المشتركة. الخفض = من المنافسات التي سُعّر فيها الطرفان، نسبة تقديم المنافس بأقل من EH. الفوز = المنافسات التي فاز بها هذا المنافس فعلاً.')}</div>
    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:10px 13px;background:#F4F8F5;border:1px solid #E3EAE5;border-radius:9px">

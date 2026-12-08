@@ -1,0 +1,27 @@
+{
+ "generated": "2026-12-08 14:46",
+ "title": "Change table — Compare two competitors moved below Most frequent competitors",
+ "failures": [],
+ "changes": [
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "compare-position",
+   "note": "Competitors: \"Compare two competitors\" no longer opens the tab",
+   "occurrences": 1,
+   "ok": true,
+   "old": " ${cmpCard()}\n <div class=\"card\"><h3>${t('Most frequent competitors (shared tenders with EH)'",
+   "new": " <div class=\"card\"><h3>${t('Most frequent competitors (shared tenders with EH)'"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "compare-position",
+   "note": "Competitors: \"Compare two competitors\" sits after \"Most frequent competitors\" and before the scorecard",
+   "occurrences": 1,
+   "ok": true,
+   "old": " <div class=\"card\"><h3>${t('Competitor scorecard — head-to-head vs EH'",
+   "new": " ${cmpCard()}\n <div class=\"card\"><h3>${t('Competitor scorecard — head-to-head vs EH'"
+  }
+ ]
+}

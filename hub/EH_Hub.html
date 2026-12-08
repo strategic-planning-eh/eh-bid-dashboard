@@ -308,6 +308,7 @@ html[lang=ar] .conf span[lang=ar]{display:inline}
 @media(min-width:821px) and (max-width:1100px){.brand small,.brand .desc{display:none !important}.brand h1,body.dark .brand h1{font-size:17px}.foot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* audit shell-21: the result picked with the arrow keys */
 #qdrop .qh.act{background:var(--eh-tint) !important}
+#briefbtn.on{background:var(--eh-sea,#0072BB) !important;color:#fff !important;border-color:var(--eh-sea,#0072BB) !important}
 </style>
 </head>
 <body>
@@ -325,6 +326,7 @@ html[lang=ar] .conf span[lang=ar]{display:inline}
   <button id="wnbtn" class="hbtn" onclick="wnOpen()" aria-haspopup="dialog" aria-controls="wnpanel" aria-expanded="false" title="What's New" data-tt-en="What's New" data-tt-ar="ما الجديد" style="position:relative"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end:0"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="tl wnlbl" data-en="What&#39;s New" data-ar="ما الجديد">What's New</span><span id="wnbadge" class="wnbadge" hidden></span></button>
   <button id="themebtn" class="hbtn" onclick="hubTheme()" title="Toggle dark theme across all views" aria-label="Toggle dark theme" data-tt-en="Switch every view between light and dark" data-tt-ar="التبديل بين الوضع الفاتح والداكن في كل اللوحات" data-al-en="Switch light or dark theme" data-al-ar="تبديل الوضع الفاتح أو الداكن">🌙</button>
   <button id="langbtn" onclick="hubLang()" title="Switch language across all views" data-tt-en="Switch every view to Arabic" data-tt-ar="تحويل كل اللوحات إلى الإنجليزية" style="padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:700">عربي</button>
+  <button id="briefbtn" class="hbtn" onclick="hubBrief()" aria-pressed="false" title="Brief mode: summary and headline numbers only" data-tt-en="Brief mode: show only each page's summary and headline numbers" data-tt-ar="العرض المختصر: خلاصة كل صفحة وأرقامها الرئيسية فقط" data-al-en="Brief mode: summary and headline numbers only" data-al-ar="العرض المختصر: الخلاصة والأرقام الرئيسية فقط" style="font-size:12.5px;font-weight:700"><span class="tl" data-en="Brief" data-ar="مختصر">Brief</span></button>
   <button onclick="hubPrint()" title="Print or save this view as PDF" aria-label="Print or save the current view as PDF" data-tt-en="Print or save this view as PDF" data-tt-ar="طباعة هذه اللوحة أو حفظها PDF" data-al-en="Print or save the current view as PDF" data-al-ar="طباعة اللوحة الحالية أو حفظها PDF" style="padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:13px;line-height:1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-3px"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></button>
   <button onclick="hubFS()" title="Presentation mode (fullscreen)" aria-label="Fullscreen current view" data-tt-en="Presentation mode (full screen)" data-tt-ar="وضع العرض (ملء الشاشة)" data-al-en="Show the current view full screen" data-al-ar="عرض اللوحة الحالية بملء الشاشة" style="padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:13px"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
   <nav aria-label="Hub sections — أقسام المنصة"><div class="tabs" role="tablist">
@@ -388,6 +390,7 @@ html[lang=ar] .conf span[lang=ar]{display:inline}
     <h2 id="wnttl"><span class="tl" data-en="What&#39;s New" data-ar="ما الجديد">What's New</span></h2>
     <button class="wnx" onclick="wnClose()" aria-label="Close What's New" data-al-en="Close What's New" data-al-ar="إغلاق ما الجديد">✕</button></div>
   <div class="wnfresh" id="wnfresh"></div>
+  <a class="wnguide" href="style_guide.html" target="_blank" rel="noopener" style="display:block;margin:2px 18px 8px;font-size:12.5px;font-weight:600;color:var(--eh-sea-ink,#00609E);text-decoration:none"><span class="tl" data-en="Style guide: how the hub is meant to look and read →" data-ar="دليل الأسلوب: كيف يُفترض أن تبدو المنصة وتُقرأ ←">Style guide: how the hub is meant to look and read →</span></a>
   <div class="wnmonths" id="wnmonths" aria-label="Months"></div>
   <div class="wnweeks" id="wnweeks" role="tablist" aria-label="Weeks"></div>
   <div class="wntabs" role="tablist" aria-label="Sections">
@@ -565,6 +568,20 @@ function qGo(name){
   go(document.querySelector('.tab[data-f="stake"]'));
   try{ document.getElementById('f-stake').contentWindow.selByName(name); }catch(e){}
 }
+// ---- brief mode (8 Dec 2026): every page shows only its summary and headline numbers; eh-shared.js does the work ----
+var hubB=false;
+try{ hubB=localStorage.getItem('ehhub.brief')==='1'; }catch(e){}
+function bcastBrief(){
+  var b=document.getElementById('briefbtn'); if(b){ b.setAttribute('aria-pressed',hubB?'true':'false'); b.classList.toggle('on',hubB); }
+  document.querySelectorAll('iframe').forEach(function(f){ try{ if(f.src) f.contentWindow.postMessage({ehhub:'brief',on:hubB},'*'); }catch(e){} });
+}
+function hubBrief(on){
+  hubB=(typeof on==='boolean')?on:!hubB;
+  try{ localStorage.setItem('ehhub.brief',hubB?'1':'0'); }catch(e){}
+  bcastBrief();
+}
+window.addEventListener('message',function(e){ if(e.data&&e.data.ehhub==='brief-off') hubBrief(false); });
+window.addEventListener('load',function(){ if(hubB) setTimeout(bcastBrief,900); });
 // ---- print / save as PDF: the frame on screen, prepared for paper by eh-shared.js (9 Nov 2026) ----
 function hubCurFrame(){
   var f=document.querySelector('iframe.on');

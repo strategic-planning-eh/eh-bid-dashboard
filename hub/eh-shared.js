@@ -1,4 +1,5 @@
-/* eh-shared.js — EH Hub shared behaviour layer · v2.1.0 · 2026-11-09 (v2.0.0 2026-10-12; v1.1.0 2026-09-08)
+/* eh-shared.js — EH Hub shared behaviour layer · v2.2.0 · 2026-12-08 (v2.1.0 2026-11-09; v2.0.0 2026-10-12; v1.1.0 2026-09-08)
+   v2.2.0: brief mode — {ehhub:'brief',on:true|false} or window.ehBrief(true|false) shows only the page's summary panel and headline numbers.
    v2.1.0: print / save as PDF of the whole page on {ehhub:'print'}, window.ehPrint() or Ctrl/Cmd+P.
    Include with <script src="eh-shared.js" defer></script> after the page's own scripts.
    1. Embedded mode: adds html.eh-embedded (+ html.eh-page-<id>) when the page is inside the hub.
@@ -40,6 +41,8 @@
     if(d.ehhub==='lang'&&(d.lang==='ar'||d.lang==='en')){ var f=LANG[PAGE]; try{ if(f)f(d.lang); }catch(err){} applyLangDir(d.lang); setTimeout(floorText,50); }
     if(d.ehhub==='theme'&&(d.theme==='dark'||d.theme==='light')){ var g=THEME[PAGE]; try{ if(g)g(d.theme); }catch(err){} }
     if(d.ehhub==='print'){ ehPrint(); }
+    if(d.ehhub==='brief'){ ehBrief(!!d.on); }
+    if((d.ehhub==='lang'||d.ehhub==='theme')&&BRIEF.on){ setTimeout(briefMark,450); }
   });
 
   /* 2b. Print / save as PDF (9 Nov 2026): open every scrolling panel, hide floating chrome, add a header, print, restore. */
@@ -270,5 +273,58 @@
     });
   }
   ready(syncStamp);
-  window.EH_SHARED={version:'2.1.0',print:ehPrint,page:PAGE,embedded:embedded,motion:motion,floorText:floorText,viewIn:viewIn,contour:contour,markChartsIn:markChartsIn};
+
+  /* 2c. Brief mode (8 Dec 2026, roadmap L8): only the summary panel and the headline numbers.
+     The summary blocks are found by selector (or data-brief); each one and every container leading to it is marked,
+     and the stylesheet hides the unmarked siblings along the way. Nothing is removed or rewritten. */
+  var BRIEF={on:false,obs:null,timer:null,undo:null,
+    sel:'[data-brief],#start,#starthere,.fr-start,#kpis,.kpis,#kstrip,.kstrip,#kpism,#kpiBar,.kpi-bar,#arKpiBar,.ar-kpi-bar,#kpiGrid,.biz-kpis,#kband,#brief',
+    /* what a page does on the way in, and how it is put back on the way out */
+    enter:{
+      bids:function(){ if(typeof go!=='function'||typeof curTab==='undefined')return null; var was=curTab; if(was!=='executive')go('executive'); return function(){ if(was!=='executive')go(was); }; },
+      bub:function(){ if(typeof setView!=='function'||typeof viewMode==='undefined')return null; var was=viewMode; if(was!=='exec')setView('exec'); return function(){ if(was!=='exec')setView(was); }; }
+    }};
+  function briefAr(){ return /^ar/i.test(html.lang||'')||html.dir==='rtl'||document.body.classList.contains('ar')||document.body.classList.contains('rtl'); }
+  function briefBar(found){
+    var bar=document.getElementById('ehBriefBar');
+    if(!bar){ bar=document.createElement('div'); bar.id='ehBriefBar'; bar.className='eh-brief-bar eh-brief-keep'; bar.setAttribute('role','status'); document.body.insertBefore(bar,document.body.firstChild); }
+    var ar=briefAr(); bar.dir=ar?'rtl':'ltr';
+    var msg=found?(ar?'العرض المختصر: الخلاصة والأرقام الرئيسية فقط.':'Brief mode: the summary and the headline numbers only.')
+                 :(ar?'العرض المختصر: لا توجد خلاصة لهذه الصفحة بعد، لذا تظهر كاملة.':'Brief mode: this page has no short version yet, so it is shown in full.');
+    bar.innerHTML='<span></span><button type="button"></button>';
+    bar.firstChild.textContent=msg; bar.lastChild.textContent=ar?'عرض الصفحة كاملة':'Show full page';
+    bar.lastChild.onclick=function(){ if(embedded){ try{ parent.postMessage({ehhub:'brief-off'},'*'); return; }catch(e){} } ehBrief(false); };
+  }
+  function briefClear(){ [].forEach.call(document.querySelectorAll('.eh-brief-path,.eh-brief-keep'),function(el){ if(el.id!=='ehBriefBar')el.classList.remove('eh-brief-path','eh-brief-keep'); }); document.body.classList.remove('eh-brief-path'); }
+  function briefMark(){
+    if(!BRIEF.on)return;
+    if(BRIEF.obs)BRIEF.obs.disconnect();
+    briefClear();
+    var keep=[].filter.call(document.querySelectorAll(BRIEF.sel),function(el){
+      if(el.id==='ehBriefBar'||!el.parentElement||el===document.body)return false;
+      return !el.parentElement.closest(BRIEF.sel);                      /* a block inside a kept block is already kept */
+    });
+    keep.forEach(function(el){ el.classList.add('eh-brief-keep'); var p=el.parentElement; while(p&&p!==document.body){ p.classList.add('eh-brief-path'); p=p.parentElement; } });
+    if(keep.length)document.body.classList.add('eh-brief-path');
+    html.classList.toggle('eh-brief-none',!keep.length);
+    briefBar(keep.length>0);
+    if(BRIEF.obs)BRIEF.obs.observe(document.body,{childList:true,subtree:true});
+  }
+  function ehBrief(on){
+    on=!!on; if(on===BRIEF.on){ if(on)briefMark(); return; }
+    BRIEF.on=on; html.classList.toggle('eh-brief',on);
+    if(on){
+      try{ var f=BRIEF.enter[PAGE]; BRIEF.undo=f?f():null; }catch(e){ BRIEF.undo=null; }
+      if(!BRIEF.obs&&window.MutationObserver)BRIEF.obs=new MutationObserver(function(){ clearTimeout(BRIEF.timer); BRIEF.timer=setTimeout(briefMark,180); });
+      briefMark(); window.scrollTo(0,0);
+    }else{
+      if(BRIEF.obs)BRIEF.obs.disconnect(); clearTimeout(BRIEF.timer);
+      briefClear(); html.classList.remove('eh-brief-none');
+      var bar=document.getElementById('ehBriefBar'); if(bar)bar.parentNode.removeChild(bar);
+      try{ if(BRIEF.undo)BRIEF.undo(); }catch(e){} BRIEF.undo=null;
+    }
+  }
+  window.ehBrief=ehBrief;
+  if(embedded){ try{ if(localStorage.getItem('ehhub.brief')==='1')ready(function(){ setTimeout(function(){ ehBrief(true); },500); }); }catch(e){} }
+  window.EH_SHARED={version:'2.2.0',brief:ehBrief,print:ehPrint,page:PAGE,embedded:embedded,motion:motion,floorText:floorText,viewIn:viewIn,contour:contour,markChartsIn:markChartsIn};
 })();

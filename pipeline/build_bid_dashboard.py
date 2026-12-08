@@ -343,6 +343,12 @@ nav a.on,#nav a.on,body.dark #nav a.on{color:var(--eh-ink);background:none;box-s
 #nav .navsub a.on,body.dark #nav .navsub a.on{background:var(--eh-sea);color:#fff;box-shadow:none}
 #nav .navsub a.on .ntf{background:#fff;color:var(--eh-sea)}
 @media print{#nav .navgrp{display:none}#nav .navsub a:not(.on){display:none}}
+/* headline tiles that open their tenders (roadmap X5) */
+.kc.kcd{cursor:pointer;transition:transform var(--eh-dur-1) var(--eh-ease),box-shadow var(--eh-dur-1) var(--eh-ease),border-color var(--eh-dur-1) var(--eh-ease)}
+.kc.kcd:hover,.kc.kcd:focus-visible{transform:translateY(-2px);border-color:var(--eh-sea);box-shadow:0 8px 20px -12px rgba(0,114,187,.55);outline:none}
+.kc .kcgo{margin-top:8px;font:700 12px var(--eh-font);color:var(--eh-sea-ink)}
+body.dark .kc .kcgo{color:#7CC4F0}
+@media print{.kc .kcgo{display:none}}
 /* headings */
 .sech,body.dark .sech{font:600 23px/1.25 var(--eh-display);color:var(--eh-ink);margin:10px 0 6px}
 .sech:before{display:none}

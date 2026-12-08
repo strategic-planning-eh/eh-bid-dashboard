@@ -128,7 +128,7 @@ function rNav(){
 function jumpTo(tab,which){
  var keys=(which==='nw'||which==='upd'||which==='px')?Array.from(NTF[which]):[which];
  if(!keys.length){go(tab);return;}
- if(tab==='tenders'){TF.year='all';TF.outcome='all';TF.platform='all';TF.svc='all';TF.q='';TF.only=new Set(keys);renderTenders();}
+ if(tab==='tenders'){TF.year='all';TF.outcome='all';TF.platform='all';TF.svc='all';TF.q='';TF.only=new Set(keys);TF.onlyWhy=null;renderTenders();}
  if(tab==='pricing'){BA.pricing.rows.forEach(function(r,i){if(keys.indexOf(r.year+'-'+r.sn)>-1)pxExpand[i]=true;});renderPricing();}
  go(tab);
  if(!document.getElementById('bkflashcss')){var st=document.createElement('style');st.id='bkflashcss';st.textContent='@keyframes bkflash{0%,60%{background:#FFF1C9;box-shadow:inset 4px 0 0 #E8862E}100%{background:transparent;box-shadow:none}}.bkflash,.bkflash td{animation:bkflash 2.6s ease-out}';document.head.appendChild(st);}
@@ -139,16 +139,21 @@ function go(id){if(ntfTab(id)){NTF.seen.add(id);setTimeout(rNav,50);}curTab=id;r
 
 // ---------- KPI STRIP ----------
 let k=BA.kpi;
-function kc(v,l,d,cls){return `<div class="kc"><div class="v ${cls||''}">${v}</div><div class="l">${l}</div>${d?`<div class="d">${d}</div>`:''}</div>`;}
+/* 8 Dec 2026 (roadmap X5): a tile with a `drill` key opens the tenders behind its number. The lists come from the
+   pipeline (BA.kpi_rows); where a build has none, the tile is a plain tile. */
+function kpiRows(key){var r=(BA.kpi_rows||{})[key];return (r&&r.length)?r:null;}
+function kpiDrill(key,label){var r=kpiRows(key);if(!r)return;TF.year='all';TF.outcome='all';TF.platform='all';TF.svc='all';TF.q='';TF.flag='all';TF.bigx=false;TF.only=new Set(r);TF.onlyWhy=label;renderTenders();go('tenders');}
+function kc(v,l,d,cls,drill){var r=drill&&kpiRows(drill),lab=String(l).replace(/<[^>]+>/g,'').replace(/'/g,'’').replace(/"/g,'');
+ return `<div class="kc${r?' kcd':''}"${r?` role="button" tabindex="0" onclick="kpiDrill('${drill}','${lab}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiDrill('${drill}','${lab}')}" title="${t('Open the '+r.length+' tenders behind this number','افتح '+r.length+' منافسة وراء هذا الرقم')}"`:''}><div class="v ${cls||''}">${v}</div><div class="l">${l}</div>${d?`<div class="d">${d}</div>`:''}${r?`<div class="kcgo">${t('See the '+r.length+' tenders','عرض '+r.length+' منافسة')} <span aria-hidden="true">${t('→','←')}</span></div>`:''}</div>`;}
 function rKPI(){$('kstrip').innerHTML=
- kc(pct(k.win_rate),t('Win rate','نسبة الفوز'),k.eh_won+'/'+k.awarded+t(' awarded',' مُرساة'),(k.win_rate>=50?'g':'r')+' hero')+
- kc('SAR '+fmtM(k.pipeline),t('Total tendered value','إجمالي قيمة المنافسات'),k.with_value+t(' priced',' مُسعّرة'),'hero')+
- kc('SAR '+fmtM(k.open_pipeline),t('Open pipeline','المحفظة المفتوحة'),k.open_count+t(' pending',' قيد الانتظار'),'hero')+
- kc(k.total,t('Tenders tracked','المنافسات المتتبَّعة'),exScopeLabel())+
+ kc(pct(k.win_rate),t('Win rate','نسبة الفوز'),k.eh_won+'/'+k.awarded+t(' awarded',' مُرساة'),(k.win_rate>=50?'g':'r')+' hero','awarded')+
+ kc('SAR '+fmtM(k.pipeline),t('Total tendered value','إجمالي قيمة المنافسات'),k.with_value+t(' priced',' مُسعّرة'),'hero','with_value')+
+ kc('SAR '+fmtM(k.open_pipeline),t('Open pipeline','المحفظة المفتوحة'),k.open_count+t(' pending',' قيد الانتظار'),'hero','open')+
+ kc(k.total,t('Tenders tracked','المنافسات المتتبَّعة'),exScopeLabel(),'','total')+
  kc(k.competitors,t('Competitors faced','المنافسون المواجَهون'),t('head-to-head','مواجهة مباشرة'))+
- kc(k.avg_bidders,t('Avg participants / tender','متوسط المشاركين بالمنافسة'),t('max ','الأقصى ')+k.max_bidders)+
- kc(Math.round(100*k.committee_accept/k.committee_total)+'%',t('Bid selectivity','انتقائية التقديم'),k.committee_accept+'/'+k.committee_total+t(' accepted',' مقبولة'))+
- kc('SAR '+fmtM(k.median_value),t('Median tender','وسيط قيمة المنافسة'),t('typical size','الحجم النموذجي'));}
+ kc(k.avg_bidders,t('Avg participants / tender','متوسط المشاركين بالمنافسة'),t('max ','الأقصى ')+k.max_bidders,'','with_bidders')+
+ kc(Math.round(100*k.committee_accept/k.committee_total)+'%',t('Bid selectivity','انتقائية التقديم'),k.committee_accept+'/'+k.committee_total+t(' accepted',' مقبولة'),'','committee')+
+ kc('SAR '+fmtM(k.median_value),t('Median tender','وسيط قيمة المنافسة'),t('typical size','الحجم النموذجي'),'','with_value');}
 
 // one tender, one slice (12 Oct 2026, audit bids-04): «لم تتم الترسية» rows are EH's losses, so they are not counted again
 function wlSegs(wl){const pend=wl.pending!=null?wl.pending:(wl.in_progress||0)+(wl.no_status||0);
@@ -565,7 +570,7 @@ const ls=tLossSplit(list), tc=tTopClient(list), lag=tAwardLag(list);
  $('s-tenders').innerHTML=
  `<div class="sech">${t('All tracked tenders','جميع المنافسات المتتبَّعة')}</div><div class="secsub">${t('Every real tender in the workbooks (empty placeholder rows excluded). Filter by any column or search; the figures and sentences below follow the filters. ','كل منافسة فعلية في الملفات (بلا صفوف فارغة). صفِّ بأي عمود أو ابحث؛ الأرقام والجمل أدناه تتبع التصفية. ')}<b>${list.length}</b>${t(' of '+BA.bidlist.length+' shown.',' من '+BA.bidlist.length+' معروضة.')}</div>
  ${ctrls}
- ${TF.only?`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 12px;background:#FFF8EC;border:1px solid #EAD9B0;border-radius:9px;padding:8px 13px;font-size:12px;color:#5C4A14"><b>${t('Showing the '+TF.only.size+' tender(s) flagged since '+(NTF.when||'your last visit'),'عرض '+TF.only.size+' منافسة/منافسات مُعلَّمة منذ '+(NTF.when||'آخر زيارة'))}</b><button onclick="TF.only=null;renderTenders()" style="margin-inline-start:auto;border:1px solid #D9C48E;background:#fff;color:#8A6D2E;border-radius:7px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer">${t('Show all tenders','عرض كل المنافسات')}</button></div>`:''}
+ ${TF.only?`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 12px;background:#FFF8EC;border:1px solid #EAD9B0;border-radius:9px;padding:8px 13px;font-size:12px;color:#5C4A14"><b>${TF.onlyWhy?t('Showing the '+TF.only.size+' tenders behind “'+TF.onlyWhy+'”','عرض '+TF.only.size+' منافسة وراء «'+TF.onlyWhy+'»'):t('Showing the '+TF.only.size+' tender(s) flagged since '+(NTF.when||'your last visit'),'عرض '+TF.only.size+' منافسة/منافسات مُعلَّمة منذ '+(NTF.when||'آخر زيارة'))}</b><button onclick="TF.only=null;renderTenders()" style="margin-inline-start:auto;border:1px solid #D9C48E;background:#fff;color:#8A6D2E;border-radius:7px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer">${t('Show all tenders','عرض كل المنافسات')}</button></div>`:''}
  ${strip}
  ${says}
  <div class="card" style="padding:6px 10px">
@@ -889,7 +894,7 @@ function exOpening(B,d){
  const l1=t(`${Math.round(100*noRes/Math.max(n,1))}% of our tenders have no recorded result, so every rate on this page is computed on ${d.decided} decided tenders.`,`${Math.round(100*noRes/Math.max(n,1))}% من منافساتنا بلا نتيجة مسجّلة، فكل نسبة في هذه الصفحة محسوبة على ${d.decided} منافسة محسومة.`);
  const l2=tot&&top?t(`When we lose on price it is in ${top.svc==='(unset)'?'unclassified tenders':dv(DSVC,top.svc)} (${Math.round(100*top.total/tot)}% of below-EH prices) and mostly to government buyers (${gov} of ${tot})${med!=null?`, typically ${med}% above the lowest bid`:''}.`,`عندما نخسر على السعر فذلك في ${top.svc==='(unset)'?'منافسات غير مصنّفة':dv(DSVC,top.svc)} (${Math.round(100*top.total/tot)}% من الأسعار الأدنى من EH) ولدى جهات حكومية غالباً (${gov} من ${tot})${med!=null?`، وعادةً بفارق ${med}% فوق أدنى عرض`:''}.`):'';
  const l3=half?t(`Competition is wide, not deep: ${half} rivals account for half of all ${et} encounters, and the ones that price below us sit in every tier.`,`المنافسة واسعة لا عميقة: ${half} منافساً يمثّلون نصف المواجهات ال${et}، ومن يسعّرون دوننا موجودون في كل الفئات.`):'';
- return `<div class="excov" style="font-size:13.5px;line-height:1.7"><b>${t('In three sentences','في ثلاث جمل')}</b><br>1. ${esc(l1)}${l2?'<br>2. '+esc(l2):''}${l3?'<br>3. '+esc(l3):''}</div>`;
+ return `<div class="excov" id="ex-opening" data-brief style="font-size:13.5px;line-height:1.7"><b>${t('In three sentences','في ثلاث جمل')}</b><br>1. ${esc(l1)}${l2?'<br>2. '+esc(l2):''}${l3?'<br>3. '+esc(l3):''}</div>`;
 }
 // ---- PNG export: clone the SVG, inline the stylesheet's text styles, paint on a white canvas at 2.5×
 // brand fonts for exported PNGs: fetched once, embedded as data URIs so the image renders them (12 Oct 2026)

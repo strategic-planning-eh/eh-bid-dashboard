@@ -68,6 +68,7 @@ jobs:
           cp hub/government_news.html site/ 2>/dev/null || true
           cp hub/saudi_waste.html site/ 2>/dev/null || true
           cp hub/saudi_ports_map.html site/ 2>/dev/null || true
+          cp hub/style_guide.html site/ 2>/dev/null || true   # style guide (roadmap L9) — linked from the What's New panel
           cp pipeline/reg_brief.json site/ 2>/dev/null || true
           cp hub/eh-shared.css hub/eh-shared.js hub/eh-ar-dashboard.js site/ 2>/dev/null || true
           cp -r hub/vendor site/vendor 2>/dev/null || true

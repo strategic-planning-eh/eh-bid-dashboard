@@ -1,0 +1,207 @@
+{
+ "generated": "2026-12-08 14:09",
+ "title": "Change table — roadmap batch B (brief mode, headline-number drill-down, style guide link)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "eh-shared.js header: v2.2.0",
+   "occurrences": 1,
+   "ok": true,
+   "old": "/* eh-shared.js — EH Hub shared behaviour layer · v2.1.0 · 2026-11-09 (v2.0.0 2026-10-12; v1.1.0 2026-09-08)\n",
+   "new": "/* eh-shared.js — EH Hub shared behaviour layer · v2.2.0 · 2026-12-08 (v2.1.0 2026-11-09; v2.0.0 2026-10-12; v1.1.0 2026-09-08)\n   v2.2.0: brief mode — {ehhub:'brief',on:true|false} or window.ehBrief(true|false) shows only the page's summary panel and headline numbers.\n"
+  },
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "Hub bridge: {ehhub:\"brief\"} switches brief mode; a language or theme change re-marks the page",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    if(d.ehhub==='print'){ ehPrint(); }\n",
+   "new": "    if(d.ehhub==='print'){ ehPrint(); }\n    if(d.ehhub==='brief'){ ehBrief(!!d.on); }\n    if((d.ehhub==='lang'||d.ehhub==='theme')&&BRIEF.on){ setTimeout(briefMark,450); }\n"
+  },
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "anchor check (no change)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  /* when embedded, adopt the hub's current language and theme on load without waiting for a click */\n",
+   "new": "  /* when embedded, adopt the hub's current language and theme on load without waiting for a click */\n"
+  },
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "eh-shared.js: brief mode (mark the summary blocks, hide the rest, restore on exit); EH_SHARED.version 2.2.0",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  ready(syncStamp);\n  window.EH_SHARED={version:'2.1.0',print:ehPrint,",
+   "new": "  ready(syncStamp);\n\n  /* 2c. Brief mode (8 Dec 2026, roadmap L8): only the summary panel and the headline numbers.\n     The summary blocks are found by selector (or data-brief); each one and every container leading to it is marked,\n     and the stylesheet hides the unmarked siblings along the way. Nothing is removed or rewritten. */\n  var BRIEF={on:false,obs:null,timer:null,undo:null,\n    sel:'[d"
+  },
+  {
+   "file": "css",
+   "kind": "append",
+   "category": "brief-mode",
+   "note": "eh-shared.css: brief-mode rules appended (hide unmarked siblings, release fixed-height layouts, the notice bar)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "",
+   "new": "\n/* ---- Brief mode (v2.2.0, roadmap L8): only the summary panel and headline numbers. eh-shared.js marks what stays. ---- */\nhtml.eh-brief .eh-brief-path>*:not(.eh-brief-path):not(.eh-brief-keep):not(script):not(style):not(link){display:none !important}\nhtml.eh-brief:not(.eh-brief-none),html.eh-brief:not(.eh-brief-none) body{height:auto !important;min-height:0 !important;overflow:visible !importa"
+  },
+  {
+   "file": "css",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "eh-shared.css header: v2.2.0",
+   "occurrences": 1,
+   "ok": true,
+   "old": "/* eh-shared.css — EH Hub design system · v2.1.0 · 2026-11-09 (print rules) · v2.0.0 · 2026-10-12",
+   "new": "/* eh-shared.css — EH Hub design system · v2.2.0 · 2026-12-08 (brief mode) · v2.1.0 · 2026-11-09 (print rules) · v2.0.0 · 2026-10-12"
+  },
+  {
+   "file": "hub",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "Hub toolbar: Brief button before Print",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  <button onclick=\"hubPrint()\" title=\"Print or save this view as PDF\"",
+   "new": "  <button id=\"briefbtn\" class=\"hbtn\" onclick=\"hubBrief()\" aria-pressed=\"false\" title=\"Brief mode: summary and headline numbers only\" data-tt-en=\"Brief mode: show only each page's summary and headline numbers\" data-tt-ar=\"العرض المختصر: خلاصة كل صفحة وأرقامها الرئيسية فقط\" data-al-en=\"Brief mode: summary and headline numbers only\" data-al-ar=\"العرض المختصر: الخلاصة والأرقام الرئيسية فقط\" style=\"fon"
+  },
+  {
+   "file": "hub",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "Hub shell: hubBrief() — remembers the choice, tells every open page, listens for \"Show full page\"",
+   "occurrences": 1,
+   "ok": true,
+   "old": "// ---- print / save as PDF: the frame on screen, prepared for paper by eh-shared.js (9 Nov 2026) ----\n",
+   "new": "// ---- brief mode (8 Dec 2026): every page shows only its summary and headline numbers; eh-shared.js does the work ----\nvar hubB=false;\ntry{ hubB=localStorage.getItem('ehhub.brief')==='1'; }catch(e){}\nfunction bcastBrief(){\n  var b=document.getElementById('briefbtn'); if(b){ b.setAttribute('aria-pressed',hubB?'true':'false'); b.classList.toggle('on',hubB); }\n  document.querySelectorAll('iframe')."
+  },
+  {
+   "file": "hub",
+   "kind": "exact",
+   "category": "style-guide",
+   "note": "What's New panel: link to the style guide page",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  <div class=\"wnfresh\" id=\"wnfresh\"></div>\n",
+   "new": "  <div class=\"wnfresh\" id=\"wnfresh\"></div>\n  <a class=\"wnguide\" href=\"style_guide.html\" target=\"_blank\" rel=\"noopener\" style=\"display:block;margin:2px 18px 8px;font-size:12.5px;font-weight:600;color:var(--eh-sea-ink,#00609E);text-decoration:none\"><span class=\"tl\" data-en=\"Style guide: how the hub is meant to look and read →\" data-ar=\"دليل الأسلوب: كيف يُفترض أن تبدو المنصة وتُقرأ ←\">Style guide: h"
+  },
+  {
+   "file": "hub",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "Hub shell: pressed state of the Brief button",
+   "occurrences": 1,
+   "ok": true,
+   "old": "</style>\n</head>",
+   "new": "#briefbtn.on{background:var(--eh-sea,#0072BB) !important;color:#fff !important;border-color:var(--eh-sea,#0072BB) !important}\n</style>\n</head>"
+  },
+  {
+   "file": "ba",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "bid_analytics2.py: kpi_rows — the tender keys behind each headline number, per year scope",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    out['bidlist']=bidlist\n",
+   "new": "    out['bidlist']=bidlist\n\n    # ---- the tenders behind each headline number (roadmap X5, 8 Dec 2026). Same expressions as the kpi block above,\n    #      so a tile and the list it opens cannot disagree. Keys are '<year>-<sn>', as the All Tenders list uses. ----\n    _k=lambda b:'%s-%s'%(b['year'],b['sn'])\n    _open=[b for b in bids if not b.get('decided') and (b.get('status') or '')!='Cancelled'"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "kc(): optional drill key makes the tile a button that opens its tenders in All Tenders",
+   "occurrences": 1,
+   "ok": true,
+   "old": "function kc(v,l,d,cls){return `<div class=\"kc\"><div class=\"v ${cls||''}\">${v}</div><div class=\"l\">${l}</div>${d?`<div class=\"d\">${d}</div>`:''}</div>`;}",
+   "new": "/* 8 Dec 2026 (roadmap X5): a tile with a `drill` key opens the tenders behind its number. The lists come from the\n   pipeline (BA.kpi_rows); where a build has none, the tile is a plain tile. */\nfunction kpiRows(key){var r=(BA.kpi_rows||{})[key];return (r&&r.length)?r:null;}\nfunction kpiDrill(key,label){var r=kpiRows(key);if(!r)return;TF.year='all';TF.outcome='all';TF.platform='all';TF.svc='all';T"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "rKPI(): win rate → the awarded tenders; tendered value → the priced tenders; open pipeline → the pending tenders; tenders tracked → all",
+   "occurrences": 1,
+   "ok": true,
+   "old": " kc(pct(k.win_rate),t('Win rate','نسبة الفوز'),k.eh_won+'/'+k.awarded+t(' awarded',' مُرساة'),(k.win_rate>=50?'g':'r')+' hero')+\n kc('SAR '+fmtM(k.pipeline),t('Total tendered value','إجمالي قيمة المنافسات'),k.with_value+t(' priced',' مُسعّرة'),'hero')+\n kc('SAR '+fmtM(k.open_pipeline),t('Open pipeline','المحفظة المفتوحة'),k.open_count+t(' pending',' قيد الانتظار'),'hero')+\n kc(k.total,t('Tenders t",
+   "new": " kc(pct(k.win_rate),t('Win rate','نسبة الفوز'),k.eh_won+'/'+k.awarded+t(' awarded',' مُرساة'),(k.win_rate>=50?'g':'r')+' hero','awarded')+\n kc('SAR '+fmtM(k.pipeline),t('Total tendered value','إجمالي قيمة المنافسات'),k.with_value+t(' priced',' مُسعّرة'),'hero','with_value')+\n kc('SAR '+fmtM(k.open_pipeline),t('Open pipeline','المحفظة المفتوحة'),k.open_count+t(' pending',' قيد الانتظار'),'hero','op"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "rKPI(): average participants → the tenders with a recorded number of bidders",
+   "occurrences": 1,
+   "ok": true,
+   "old": " kc(k.avg_bidders,t('Avg participants / tender','متوسط المشاركين بالمنافسة'),t('max ','الأقصى ')+k.max_bidders)+",
+   "new": " kc(k.avg_bidders,t('Avg participants / tender','متوسط المشاركين بالمنافسة'),t('max ','الأقصى ')+k.max_bidders,'','with_bidders')+"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "rKPI(): bid selectivity → the tenders the committee ruled on",
+   "occurrences": 1,
+   "ok": true,
+   "old": "k.committee_accept+'/'+k.committee_total+t(' accepted',' مقبولة'))+",
+   "new": "k.committee_accept+'/'+k.committee_total+t(' accepted',' مقبولة'),'','committee')+"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "rKPI(): median tender → the priced tenders",
+   "occurrences": 1,
+   "ok": true,
+   "old": "t('Median tender','وسيط قيمة المنافسة'),t('typical size','الحجم النموذجي'));}",
+   "new": "t('Median tender','وسيط قيمة المنافسة'),t('typical size','الحجم النموذجي'),'','with_value');}"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "All Tenders notice: names the headline number the list belongs to",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<b>${t('Showing the '+TF.only.size+' tender(s) flagged since '+(NTF.when||'your last visit'),'عرض '+TF.only.size+' منافسة/منافسات مُعلَّمة منذ '+(NTF.when||'آخر زيارة'))}</b>",
+   "new": "<b>${TF.onlyWhy?t('Showing the '+TF.only.size+' tenders behind “'+TF.onlyWhy+'”','عرض '+TF.only.size+' منافسة وراء «'+TF.onlyWhy+'»'):t('Showing the '+TF.only.size+' tender(s) flagged since '+(NTF.when||'your last visit'),'عرض '+TF.only.size+' منافسة/منافسات مُعلَّمة منذ '+(NTF.when||'آخر زيارة'))}</b>"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "jumpTo(): a jump from the What's New strip clears the headline-number label",
+   "occurrences": 1,
+   "ok": true,
+   "old": "TF.q='';TF.only=new Set(keys);renderTenders();}",
+   "new": "TF.q='';TF.only=new Set(keys);TF.onlyWhy=null;renderTenders();}"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "brief-mode",
+   "note": "Executive Summary: the three opening sentences are marked as the page's brief",
+   "occurrences": 1,
+   "ok": true,
+   "old": " return `<div class=\"excov\" style=\"font-size:13.5px;line-height:1.7\"><b>${t('In three sentences','في ثلاث جمل')}</b>",
+   "new": " return `<div class=\"excov\" id=\"ex-opening\" data-brief style=\"font-size:13.5px;line-height:1.7\"><b>${t('In three sentences','في ثلاث جمل')}</b>"
+  },
+  {
+   "file": "gen",
+   "kind": "exact",
+   "category": "drill-down",
+   "note": "Bid & Tender skin: clickable headline tiles (hover, focus, \"See the N tenders\" line)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "@media print{#nav .navgrp{display:none}#nav .navsub a:not(.on){display:none}}\n",
+   "new": "@media print{#nav .navgrp{display:none}#nav .navsub a:not(.on){display:none}}\n/* headline tiles that open their tenders (roadmap X5) */\n.kc.kcd{cursor:pointer;transition:transform var(--eh-dur-1) var(--eh-ease),box-shadow var(--eh-dur-1) var(--eh-ease),border-color var(--eh-dur-1) var(--eh-ease)}\n.kc.kcd:hover,.kc.kcd:focus-visible{transform:translateY(-2px);border-color:var(--eh-sea);box-shadow:0"
+  }
+ ]
+}

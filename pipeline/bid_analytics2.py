@@ -420,6 +420,18 @@ def compute(bids, rfull, comp, wcanon=None):
     out['turnaround']=turnaround
     out['bidlist']=bidlist
 
+    # ---- the tenders behind each headline number (roadmap X5, 8 Dec 2026). Same expressions as the kpi block above,
+    #      so a tile and the list it opens cannot disagree. Keys are '<year>-<sn>', as the All Tenders list uses. ----
+    _k=lambda b:'%s-%s'%(b['year'],b['sn'])
+    _open=[b for b in bids if not b.get('decided') and (b.get('status') or '')!='Cancelled']
+    out['kpi_rows']=dict(
+     total=[_k(b) for b in bids],
+     with_value=[_k(b) for b in bids if b['value']],
+     open=[_k(b) for b in _open],
+     awarded=[_k(b) for b in awarded],
+     committee=[_k(b) for b in bids if b['committee']],
+     with_bidders=[_k(b) for b in bids if b['nbid']])
+
     # ---------- REFUSED BIDS (why declined) ----------
     def reason_cat(txt):
         t=txt.lower()

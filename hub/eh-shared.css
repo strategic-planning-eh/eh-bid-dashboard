@@ -1,4 +1,4 @@
-/* eh-shared.css — EH Hub design system · v2.1.0 · 2026-11-09 (print rules) · v2.0.0 · 2026-10-12
+/* eh-shared.css — EH Hub design system · v2.2.0 · 2026-12-08 (brief mode) · v2.1.0 · 2026-11-09 (print rules) · v2.0.0 · 2026-10-12
    Loaded by every page in hub/ (and the generated bid, Environment Fund and Government Tenders pages).
    One source of truth for: brand fonts, colour and type tokens, Arabic tuning, shared components, the motion
    system, and embedded-mode header collapse. Page-specific styling lives in each page's <style id="eh-skin">.
@@ -233,3 +233,15 @@ html[data-eh-motion="off"] *,html[data-eh-motion="off"] *::before{animation:none
 html.eh-printing #ehPrintHead{display:block;padding:0 0 10px;margin:0 0 14px;border-bottom:2px solid #15224D;font-family:inherit}
 #ehPrintHead .ehph-t{font-size:18px;font-weight:800;color:#15224D}
 #ehPrintHead .ehph-s{font-size:11px;color:#5F7078;margin-top:3px}
+
+/* ---- Brief mode (v2.2.0, roadmap L8): only the summary panel and headline numbers. eh-shared.js marks what stays. ---- */
+html.eh-brief .eh-brief-path>*:not(.eh-brief-path):not(.eh-brief-keep):not(script):not(style):not(link){display:none !important}
+html.eh-brief:not(.eh-brief-none),html.eh-brief:not(.eh-brief-none) body{height:auto !important;min-height:0 !important;overflow:visible !important;overflow-y:auto !important}
+html.eh-brief:not(.eh-brief-none) .eh-brief-path{height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;position:static !important;transform:none !important}
+html.eh-brief:not(.eh-brief-none) .eh-brief-keep:not(.eh-brief-bar){position:static !important;max-height:none !important}
+.eh-brief-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0;padding:9px 16px;background:var(--eh-info-bg);color:var(--eh-ink);border-bottom:1px solid var(--eh-line);font:600 13px/1.5 var(--eh-font);position:relative;z-index:5}
+.eh-brief-bar button{margin-inline-start:auto;border:1px solid var(--eh-sea);background:var(--eh-paper);color:var(--eh-sea-ink);border-radius:var(--eh-r-ctl);padding:5px 12px;font:700 12.5px var(--eh-font);cursor:pointer}
+.eh-brief-bar button:hover{background:var(--eh-sea);color:#fff}
+body.dark .eh-brief-bar,html.dark .eh-brief-bar,html[data-theme=dark] .eh-brief-bar{background:#14224A;color:#E6EDF7;border-color:#2A3A66}
+body.dark .eh-brief-bar button,html.dark .eh-brief-bar button,html[data-theme=dark] .eh-brief-bar button{background:transparent;color:#9CCBEA;border-color:#4C8FC0}
+@media print{.eh-brief-bar button{display:none}}

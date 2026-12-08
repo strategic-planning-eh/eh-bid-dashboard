@@ -174,7 +174,77 @@ function rOverview(){
      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">${donut(segs,{center:pct(k.win_rate),csub:t('WIN RATE','نسبة الفوز')})}<div>${legend(segs)}</div></div></div>
    <div class="card"><h3>${t('2025 → 2026 trajectory','مسار 2025 → 2026')}</h3><div class="note">${tTrend()}</div>
      ${cardRow([[t('Tenders','المنافسات'),t2[2025].bids+' → '+t2[2026].bids,''],[t('Win rate','نسبة الفوز'),pct(t2[2025].win_rate)+' → '+pct(t2[2026].win_rate),t2[2026].win_rate<t2[2025].win_rate?'down':''],[t('Tendered value','قيمة المنافسات'),'SAR '+fmtM(t2[2025].pipeline)+' → '+fmtM(t2[2026].pipeline),''],[t('Avg bidders','متوسط المتقدمين'),t2[2025].avg_bidders+' → '+t2[2026].avg_bidders,'']])}</div>
- </div>`;
+ </div>
+ ${slopeSvc()}`;
+}
+// ===================== roadmap X4: slope chart — service-line share of tenders, 2025 → 2026 =====================
+function slopeSvc(){
+ const a=(BAD.y2025&&BAD.y2025.service_mix)||[], b=(BAD.y2026&&BAD.y2026.service_mix)||[];
+ const ta=a.reduce((s,x)=>s+x.count,0), tb=b.reduce((s,x)=>s+x.count,0);
+ if(!ta||!tb) return '';
+ const names=Array.from(new Set(a.map(x=>x.name).concat(b.map(x=>x.name))));
+ const rows=names.map(n=>{const x=a.find(r=>r.name===n),y=b.find(r=>r.name===n);return {n:n,c0:x?x.count:0,c1:y?y.count:0,p0:x?100*x.count/ta:0,p1:y?100*y.count/tb:0};});
+ const rtl=L==='ar', W=760, top=46, bot=26, H=Math.max(300,top+bot+rows.length*30), x0=rtl?W-270:270, x1=rtl?270:W-270;
+ const mx=Math.max.apply(null,rows.map(r=>Math.max(r.p0,r.p1)))||1, y=p=>top+(H-top-bot)*(1-p/mx);
+ /* labels: keep at least 17px between neighbours on each side */
+ function spread(key){const o=rows.map(r=>({r:r,y:y(r[key])})).sort((u,v)=>u.y-v.y);for(let i=1;i<o.length;i++)if(o[i].y-o[i-1].y<17)o[i].y=o[i-1].y+17;
+  const over=o.length?o[o.length-1].y-(H-8):0;if(over>0)o.forEach(z=>{z.y-=over;});const m=new Map();o.forEach(z=>m.set(z.r,z.y));return m;}
+ const l0=spread('p0'), l1=spread('p1'), r1=v=>Math.round(v);
+ const col=r=>{const d=r.p1-r.p0;return Math.abs(d)<1.5?C.gray||'#7C8A99':(d>0?C.green:C.red);};
+ let out=`<text x="${x0}" y="22" text-anchor="middle" style="font-weight:700;font-size:14px;fill:currentColor">2025</text><text x="${x1}" y="22" text-anchor="middle" style="font-weight:700;font-size:14px;fill:currentColor">2026</text>
+  <line x1="${x0}" y1="${top-8}" x2="${x0}" y2="${H-bot+8}" stroke="currentColor" stroke-opacity=".18"/><line x1="${x1}" y1="${top-8}" x2="${x1}" y2="${H-bot+8}" stroke="currentColor" stroke-opacity=".18"/>`;
+ rows.forEach(r=>{const c=col(r),nm=esc(dv(DSVC,r.n));
+  out+=`<line x1="${x0}" y1="${y(r.p0)}" x2="${x1}" y2="${y(r.p1)}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"><title>${nm}: ${r1(r.p0)}% (${r.c0}) → ${r1(r.p1)}% (${r.c1})</title></line>
+   <circle cx="${x0}" cy="${y(r.p0)}" r="4" fill="${c}"/><circle cx="${x1}" cy="${y(r.p1)}" r="4" fill="${c}"/>
+   <text x="${rtl?x0+12:x0-12}" y="${l0.get(r)+4}" text-anchor="${rtl?'start':'end'}" style="font-size:12px;fill:currentColor">${nm} · <tspan style="font-weight:700">${r1(r.p0)}%</tspan></text>
+   <text x="${rtl?x1-12:x1+12}" y="${l1.get(r)+4}" text-anchor="${rtl?'end':'start'}" style="font-size:12px;fill:currentColor"><tspan style="font-weight:700">${r1(r.p1)}%</tspan> · ${nm}</text>`;});
+ const named=rows.filter(r=>r.n!=='Unclassified'&&r.n!=='(unset)'), by=named.slice().sort((u,v)=>(v.p1-v.p0)-(u.p1-u.p0));
+ const up=by[0], dn=by[by.length-1]; let cap='';
+ if(up&&up.p1-up.p0>=1.5) cap+=t(`Biggest rise: ${dv(DSVC,up.n)}, from ${r1(up.p0)}% to ${r1(up.p1)}% of the year's tenders. `,`أكبر ارتفاع: ${dv(DSVC,up.n)}، من ${r1(up.p0)}% إلى ${r1(up.p1)}% من منافسات السنة. `);
+ if(dn&&dn!==up&&dn.p0-dn.p1>=1.5) cap+=t(`Biggest fall: ${dv(DSVC,dn.n)}, from ${r1(dn.p0)}% to ${r1(dn.p1)}%. `,`أكبر انخفاض: ${dv(DSVC,dn.n)}، من ${r1(dn.p0)}% إلى ${r1(dn.p1)}%. `);
+ if(!cap) cap=t('No service line moved by more than a point or two. ','لم يتحرك أي خط خدمة بأكثر من نقطة أو نقطتين. ');
+ const un=rows.find(r=>r.n==='Unclassified');
+ if(un&&Math.abs(un.p1-un.p0)>=5) cap+=t(`Read with care: tenders with no service line went from ${r1(un.p0)}% to ${r1(un.p1)}%, so part of any change is better tagging, not more bidding.`,`اقرأ بحذر: المنافسات بلا خط خدمة انتقلت من ${r1(un.p0)}% إلى ${r1(un.p1)}%، فجزء من أي تغيّر سببه تصنيف أفضل لا منافسات أكثر.`);
+ return `<div class="card" data-guide="${esc(cap.trim())}"><h3>${t('Where our bidding moved, 2025 → 2026','أين تحرّكت منافساتنا، 2025 → 2026')} ${exBtn('svgSlopeSvc','service-lines-2025-2026')}</h3>
+  <div class="note">${t(`Each line is a service line. Its height is that line's share of the tenders tracked in the year: ${ta} tenders in 2025, ${tb} so far in 2026. Shares are used, not counts, because 2026 is a part year. Green rose, red fell, grey barely moved.`,`كل خط يمثّل خط خدمة، وارتفاعه هو حصته من منافسات السنة: ${ta} منافسة في 2025 و${tb} حتى الآن في 2026. نستخدم الحصص لا الأعداد لأن 2026 سنة جزئية. الأخضر ارتفع والأحمر انخفض والرمادي شبه ثابت.`)}</div>
+  <div style="overflow-x:auto"><svg id="svgSlopeSvc" viewBox="0 0 ${W} ${H}" style="width:100%;min-width:560px;max-width:${W}px;display:block;margin:0 auto" role="img" aria-label="${t('Slope chart: share of tenders by service line, 2025 and 2026','رسم انحدار: حصة المنافسات حسب خط الخدمة، 2025 و2026')}">${out}</svg></div>
+  <div class="excov">${esc(cap.trim())}</div></div>`;
+}
+
+// ===================== roadmap L6: compare two competitors =====================
+const CMP={a:null,b:null};
+function cmpList(){return BA.competitors.slice().sort((x,y)=>y.encounters-x.encounters||String(x.name).localeCompare(String(y.name)));}
+function cmpPick(w,i){const l=cmpList();if(l[+i]){CMP[w]=l[+i].name;renderCompetitors();}}
+function cmpCard(){
+ const l=cmpList(); if(l.length<2) return '';
+ if(!l.some(c=>c.name===CMP.a)) CMP.a=l[0].name;
+ if(!l.some(c=>c.name===CMP.b)||CMP.b===CMP.a) CMP.b=l.find(c=>c.name!==CMP.a).name;
+ const A=l.find(c=>c.name===CMP.a), B=l.find(c=>c.name===CMP.b);
+ const opts=sel=>l.map((c,i)=>`<option value="${i}" ${c.name===sel?'selected':''}>${esc(c.name)} · ${c.encounters}</option>`).join('');
+ const none=t('none recorded','لا يوجد مسجَّل');
+ const rowsDef=[
+  [t('Tenders shared with EH','منافسات مشتركة مع EH'),c=>c.encounters,v=>v],
+  [t('Tenders won against EH','منافسات فاز بها على EH'),c=>c.wins,v=>v],
+  [t('Tenders where both were priced','منافسات سُعّر فيها الطرفان'),c=>c.priced_vs,v=>v],
+  [t('Priced below EH','سعّر دون EH'),c=>c.priced_vs?c.undercut:null,(v,c)=>v+' / '+c.priced_vs+' ('+c.undercut_pct+'%)'],
+  [t('Average price (SAR)','متوسط السعر (ريال)'),c=>c.avg_price||null,v=>fmtM(v)],
+  [t('Times disqualified','مرات الاستبعاد'),c=>c.dq,v=>v]];
+ const bar=(v,mx,c)=>`<div style="height:9px;border-radius:5px;background:${c};width:${v&&mx?Math.max(3,Math.round(100*v/mx)):0}%"></div>`;
+ const body=rowsDef.map(([lab,get,f])=>{const va=get(A),vb=get(B),mx=Math.max(va||0,vb||0);
+  const cell=(v,c,colr,side)=>`<td style="width:36%;text-align:${side};padding:9px 0 10px;vertical-align:middle"><div style="font-weight:700;margin-bottom:4px">${v==null?`<span style="font-weight:400;opacity:.7">${none}</span>`:f(v,c)}</div><div style="display:flex;justify-content:flex-${side}">${bar(v,mx,colr)}</div></td>`;
+  return `<tr style="border-top:1px solid rgba(128,140,160,.28)">${cell(va,A,C.blue,'end')}<th scope="row" style="width:28%;text-align:center;font-weight:600;font-size:12.5px;padding:9px 10px;vertical-align:middle">${lab}</th>${cell(vb,B,C.green,'start')}</tr>`;}).join('');
+ let cap;
+ if(A.wins!==B.wins){const w=A.wins>B.wins?A:B,o=w===A?B:A;cap=t(`${w.name} has taken more tenders from EH: ${w.wins} against ${o.wins}.`,`${w.name} أخذ من EH منافسات أكثر: ${w.wins} مقابل ${o.wins}.`);}
+ else if(A.priced_vs&&B.priced_vs&&A.undercut_pct!==B.undercut_pct){const w=A.undercut_pct>B.undercut_pct?A:B,o=w===A?B:A;cap=t(`Neither has won more against EH. ${w.name} prices below EH more often: ${w.undercut_pct}% of priced head-to-heads against ${o.undercut_pct}%.`,`لم يفز أحدهما على EH أكثر من الآخر. ${w.name} يسعّر دون EH أكثر: ${w.undercut_pct}% من المواجهات المسعّرة مقابل ${o.undercut_pct}%.`);}
+ else cap=t('On the recorded tenders the two have the same record against EH.','في المنافسات المسجّلة للاثنين السجل نفسه أمام EH.');
+ const selCss='max-width:100%;width:100%;padding:8px 10px;border:1px solid #D5DEE2;border-radius:8px;font:600 12.5px inherit;background:inherit;color:inherit';
+ return `<div class="card" id="cmpcard" data-guide="${esc(cap)}"><h3>${t('Compare two competitors','قارن بين منافسَين')}</h3>
+  <div class="note">${t('Pick any two companies that have bid against EH. The number after each name is how many tenders it shared with EH. Figures follow the year switch at the top.','اختر أي شركتين تقدّمتا ضد EH. الرقم بعد كل اسم هو عدد المنافسات المشتركة مع EH. الأرقام تتبع مبدّل السنة في الأعلى.')}</div>
+  <table style="width:100%;border-collapse:collapse;table-layout:fixed"><thead><tr>
+   <td style="width:36%"><select aria-label="${t('First competitor','المنافس الأول')}" onchange="cmpPick('a',this.value)" style="${selCss};border-top:3px solid ${C.blue}">${opts(CMP.a)}</select></td><td style="width:28%"></td>
+   <td style="width:36%"><select aria-label="${t('Second competitor','المنافس الثاني')}" onchange="cmpPick('b',this.value)" style="${selCss};border-top:3px solid ${C.green}">${opts(CMP.b)}</select></td></tr></thead>
+  <tbody>${body}</tbody></table>
+  <div class="excov">${esc(cap)}</div></div>`;
 }
 function cardRow(items){return '<div class="cardrow">'+items.map(([l,v,f])=>`<div class="metric"><div class="mv" style="${f=='down'?'color:#C0504D':''}">${v}</div><div class="ml">${l}</div></div>`).join('')+'</div>';}
 
@@ -304,6 +374,7 @@ function renderCompetitors(){
  const freq=recurring.slice().sort((a,b)=>b.encounters-a.encounters).slice(0,14);
  $('s-competitors').innerHTML=
  `<div class="sech">${t('Competitive landscape','المشهد التنافسي')}</div><div class="secsub">${t('Every company that has bid against EH, rebuilt directly from the detailed bidder sheets — '+all.length+' distinct competitors across the '+(BA.pricing.summary.eh_rosters!=null?BA.pricing.summary.eh_rosters:BA.pricing.summary.tenders)+' bid sheets that list EH.','كل شركة تقدّمت بعرض ضد EH، مُعاد بناؤها مباشرة من كشوف المتقدمين التفصيلية — '+all.length+' منافساً متمايزاً عبر '+(BA.pricing.summary.eh_rosters!=null?BA.pricing.summary.eh_rosters:BA.pricing.summary.tenders)+' كشف متقدمين يرد فيه EH.')}</div>
+ ${cmpCard()}
  <div class="card"><h3>${t('Most frequent competitors (shared tenders with EH)','المنافسون الأكثر تكراراً (منافسات مشتركة مع EH)')}</h3><div class="note">${t('How many tenders each competitor has bid in alongside EH. Red bars are competitors that have actually beaten EH to an award.','عدد المنافسات التي تقدّم فيها كل منافس إلى جانب EH. الأعمدة الحمراء منافسون تغلّبوا فعلاً على EH في الترسية.')}</div>
    ${hbar(freq,{val:d=>d.encounters,lab:d=>d.name,fmt:v=>v,sub:d=>d.wins?'· '+d.wins+t(' win vs EH',' فوز على EH'):'',color:d=>d.wins?C.red:C.blue,maxlab:40,rh:24})}</div>
  <div class="card"><h3>${t('Competitor scorecard — head-to-head vs EH','بطاقة أداء المنافسين — مواجهة مباشرة مع EH')}</h3>

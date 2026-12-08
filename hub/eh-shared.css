@@ -1,4 +1,4 @@
-/* eh-shared.css — EH Hub design system · v2.2.0 · 2026-12-08 (brief mode) · v2.1.0 · 2026-11-09 (print rules) · v2.0.0 · 2026-10-12
+/* eh-shared.css — EH Hub design system · v2.3.0 · 2026-12-08 (brief mode, guided mode) · v2.1.0 · 2026-11-09 (print rules) · v2.0.0 · 2026-10-12
    Loaded by every page in hub/ (and the generated bid, Environment Fund and Government Tenders pages).
    One source of truth for: brand fonts, colour and type tokens, Arabic tuning, shared components, the motion
    system, and embedded-mode header collapse. Page-specific styling lives in each page's <style id="eh-skin">.
@@ -245,3 +245,18 @@ html.eh-brief:not(.eh-brief-none) .eh-brief-keep:not(.eh-brief-bar){position:sta
 body.dark .eh-brief-bar,html.dark .eh-brief-bar,html[data-theme=dark] .eh-brief-bar{background:#14224A;color:#E6EDF7;border-color:#2A3A66}
 body.dark .eh-brief-bar button,html.dark .eh-brief-bar button,html[data-theme=dark] .eh-brief-bar button{background:transparent;color:#9CCBEA;border-color:#4C8FC0}
 @media print{.eh-brief-bar button{display:none}}
+
+/* ---- Guided mode (v2.3.0, roadmap L5): one block outlined at a time; the card sits at the bottom of the screen. ---- */
+.eh-guide-on{outline:3px solid var(--eh-sea) !important;outline-offset:5px;border-radius:var(--eh-r-panel);scroll-margin:90px}
+@media (prefers-reduced-motion:no-preference){.eh-guide-on{animation:ehGuidePulse var(--eh-dur-3) var(--eh-ease) 1}}
+@keyframes ehGuidePulse{0%{outline-color:transparent;outline-offset:14px}100%{outline-color:var(--eh-sea);outline-offset:5px}}
+.eh-guide-card{position:fixed;z-index:2147483000;inset-inline:0;bottom:14px;margin:0 auto;width:min(560px,calc(100vw - 24px));background:var(--eh-deep);color:#fff;border-radius:var(--eh-r-panel);padding:13px 16px 12px;box-shadow:0 14px 40px -10px rgba(13,23,54,.6);font:400 13.5px/1.55 var(--eh-font)}
+.eh-guide-card .g-n{font:700 11.5px var(--eh-font);opacity:.7;letter-spacing:.04em}
+.eh-guide-card .g-t{font:600 16px/1.3 var(--eh-display);margin:2px 0 4px}
+.eh-guide-card .g-b{opacity:.92}
+.eh-guide-card .g-ctl{display:flex;gap:8px;margin-top:10px}
+.eh-guide-card button{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:var(--eh-r-ctl);padding:6px 13px;font:700 12.5px var(--eh-font);cursor:pointer}
+.eh-guide-card button.pri{background:#fff;color:var(--eh-deep);border-color:#fff}
+.eh-guide-card button:disabled{opacity:.35;cursor:default}
+.eh-guide-card button[data-g=close]{margin-inline-start:auto}
+@media print{.eh-guide-card{display:none !important}.eh-guide-on{outline:0 !important}}

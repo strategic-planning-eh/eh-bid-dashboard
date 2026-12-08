@@ -333,6 +333,7 @@ html[dir=rtl] #wsList td,html[dir=rtl] #wsList th{text-align:right}
   html[dir=rtl] .ecard .eh2,html[dir=rtl] .ecard .esub,html[dir=rtl] .ecard .heatnote{left:auto;right:0}
   html[lang=ar] .ecard::after{content:"⟷ اسحب الرسم"}
 }
+.eq{font:600 20px/1.3 var(--eh-display,inherit);margin:18px 0 -4px}.eq small{display:block;font:400 13px/1.5 var(--eh-font,inherit);opacity:.75;margin-top:2px}html[lang=ar] .eq [lang=en],html:not([lang=ar]) .eq [lang=ar]{display:none}
 </style>
 </head>
 <body>
@@ -364,27 +365,27 @@ html[dir=rtl] #wsList td,html[dir=rtl] #wsList th{text-align:right}
   <div class="heatnote" id="execYearNote" style="padding:0 0 8px"><b id="execScopeLbl"></b>Charts are interactive: scroll to zoom · drag to pan · double-click to reset · PNG ⬇ exports the current view.</div>
   <div class="kband" id="kband"></div>
   <div class="egrid">
-    <div class="ecard eh-panel">
+    <div class="ecard eh-panel" style="order:21">
       <div class="eh2">Revenue Bridge · 2025 → 2026 <button class="png" data-svg="svgBridge">Export PNG</button></div>
       <div class="esub">What drove the change — click a bar for the client names behind it</div>
       <svg id="svgBridge" viewBox="0 0 960 420"></svg>
     </div>
-    <div class="ecard eh-panel">
+    <div class="ecard eh-panel" style="order:11">
       <div class="eh2">Client Concentration <button class="png" data-svg="svgPareto">Export PNG</button></div>
       <div class="esub" id="paretoSub"></div>
       <svg id="svgPareto" viewBox="0 0 960 440"></svg>
     </div>
-    <div class="ecard eh-panel">
+    <div class="ecard eh-panel" style="order:22">
       <div class="eh2">Client Retention · 2025 → 2026 <button class="png" data-svg="svgRet">Export PNG</button></div>
       <div class="esub">Client movement between years — click a bar for names</div>
       <svg id="svgRet" viewBox="0 0 960 300"></svg>
     </div>
-    <div class="ecard eh-panel">
+    <div class="ecard eh-panel" style="order:23">
       <div class="eh2">Sector Mix Shift · share of revenue <button class="png" data-svg="svgSlope">Export PNG</button></div>
       <div class="esub">Hollow dot = 2025 share · filled dot = 2026 share · green/red = share gained or lost</div>
       <svg id="svgSlope" viewBox="0 0 960 480"></svg>
     </div>
-    <div class="ecard eh-panel">
+    <div class="ecard eh-panel" style="order:31">
       <div class="eh2">Client Depth vs Value <span class="ytog" id="ytogQuad" role="group" aria-label="Year scope"><button data-y="2025">2025</button><button data-y="2026">2026</button><button data-y="both" class="on">Both</button></span> <button class="png" id="quadListBtn" onclick="qlToggle()" style="margin-inline-start:6px">Show all 60 names</button> <button class="png" data-svg="svgQuad">Export PNG</button></div>
       <div class="esub">Top 60 clients by value. Right = gives EH <b>many projects</b>; up = worth <b>a lot of money</b>. The dashed lines are the middle of this group, splitting four kinds of client — tap or hover any dot for the name and numbers.
       <div style="margin-top:6px;font-size:11.5px;line-height:1.7">
@@ -396,16 +397,19 @@ html[dir=rtl] #wsList td,html[dir=rtl] #wsList th{text-align:right}
       <svg id="svgQuad" viewBox="0 0 960 460"></svg>
       <div id="quadList" style="display:none;margin-top:10px"></div>
     </div>
-    <div class="ecard eh-panel">
+    <div class="ecard eh-panel" style="order:12">
       <div class="eh2">Deal-Size Distribution <span class="ytog" id="ytogDeal" role="group" aria-label="Year scope"><button data-y="2025">2025</button><button data-y="2026">2026</button><button data-y="both" class="on">Both</button></span> <button class="png" data-svg="svgDeal">Export PNG</button></div>
       <div class="esub">Clients bucketed by average deal size (total value ÷ total projects)</div>
       <svg id="svgDeal" viewBox="0 0 960 340"></svg>
     </div>
-    <div class="ecard eh-panel" style="grid-column:1/-1">
+    <div class="ecard eh-panel" style="grid-column:1/-1;order:32">
       <div class="eh2">Whitespace Shortlist · cross-sell targets <span class="ytog" id="ytogWs" role="group" aria-label="Year scope"><button data-y="2025">2025</button><button data-y="2026">2026</button><button data-y="both" class="on">Both</button></span></div>
       <div class="esub">Each top client&#8217;s biggest services (blue, with share of their spend) next to the EH services they have <b>never</b> bought (green) &mdash; keyword-classified from project descriptions</div>
       <div id="wsList"></div>
     </div>
+    <div class="eq" style="order:10"><span lang="en">Who pays us most?</span><span lang="ar">من يدفع لنا أكثر؟</span><small><span lang="en">How much of the revenue sits with a few clients, and how big the jobs are.</span><span lang="ar">كم من الإيراد يتركّز لدى عملاء قليلين، وما حجم الأعمال.</span></small></div>
+    <div class="eq" style="order:20"><span lang="en">Who is growing?</span><span lang="ar">من ينمو؟</span><small><span lang="en">What moved revenue between the two years: new, lost and returning clients, and which sectors.</span><span lang="ar">ما الذي حرّك الإيراد بين السنتين: عملاء جدد ومفقودون وعائدون، وأي القطاعات.</span></small></div>
+    <div class="eq" style="order:30"><span lang="en">Where is the gap?</span><span lang="ar">أين الفجوة؟</span><small><span lang="en">Clients with room to buy more, and services they do not yet buy from EH.</span><span lang="ar">عملاء لديهم مجال لشراء المزيد، وخدمات لا يشترونها بعد من آفاق البيئة.</span></small></div>
   </div>
   <div class="enote">Data coverage: priced ledger lines only. Rows without a SAR amount (services delivered or scoped without captured pricing) are excluded from all figures on this page.</div>
 </div>

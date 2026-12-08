@@ -1,0 +1,207 @@
+{
+ "generated": "2026-12-08 14:27",
+ "title": "Change table — roadmap batch C (slope chart, compare two competitors, guided mode, Clients three questions)",
+ "failures": [],
+ "changes": [
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "slope-compare",
+   "note": "app.js: slopeSvc() — service-line share slope chart; cmpCard() — compare two competitors",
+   "occurrences": 1,
+   "ok": true,
+   "old": "function cardRow(items){",
+   "new": "// ===================== roadmap X4: slope chart — service-line share of tenders, 2025 → 2026 =====================\nfunction slopeSvc(){\n const a=(BAD.y2025&&BAD.y2025.service_mix)||[], b=(BAD.y2026&&BAD.y2026.service_mix)||[];\n const ta=a.reduce((s,x)=>s+x.count,0), tb=b.reduce((s,x)=>s+x.count,0);\n if(!ta||!tb) return '';\n const names=Array.from(new Set(a.map(x=>x.name).concat(b.map(x=>x.name)))"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "slope-compare",
+   "note": "Overview: the slope chart sits under the outcome and trajectory cards",
+   "occurrences": 1,
+   "ok": true,
+   "old": "t2[2025].avg_bidders+' → '+t2[2026].avg_bidders,'']])}</div>\n </div>`;\n}",
+   "new": "t2[2025].avg_bidders+' → '+t2[2026].avg_bidders,'']])}</div>\n </div>\n ${slopeSvc()}`;\n}"
+  },
+  {
+   "file": "app",
+   "kind": "exact",
+   "category": "slope-compare",
+   "note": "Competitors: \"Compare two competitors\" card opens the tab",
+   "occurrences": 1,
+   "ok": true,
+   "old": " <div class=\"card\"><h3>${t('Most frequent competitors (shared tenders with EH)'",
+   "new": " ${cmpCard()}\n <div class=\"card\"><h3>${t('Most frequent competitors (shared tenders with EH)'"
+  },
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "guided-mode",
+   "note": "Hub bridge: {ehhub:\"guide\"} starts or stops the walk-through; a language change restarts it at the same step",
+   "occurrences": 1,
+   "ok": true,
+   "old": "    if(d.ehhub==='brief'){ ehBrief(!!d.on); }\n",
+   "new": "    if(d.ehhub==='brief'){ ehBrief(!!d.on); }\n    if(d.ehhub==='guide'){ ehGuide(d.on); }\n    if(d.ehhub==='lang'&&GUIDE.on){ setTimeout(function(){ var i=GUIDE.i; ehGuide(false); ehGuide(true); guideShow(i); },600); }\n"
+  },
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "guided-mode",
+   "note": "eh-shared.js: guided mode (find the blocks, outline one at a time, explain it in the page's own words)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  window.ehBrief=ehBrief;\n",
+   "new": "  window.ehBrief=ehBrief;\n\n  /* 2d. Guided \"read this page\" mode (8 Dec 2026, roadmap L5): opt-in. One block at a time is outlined and scrolled\n     into view; a small card says what it is in the page's own words (data-guide, else its caption or note). */\n  var GUIDE={on:false,i:0,steps:[],card:null,\n    sel:'[data-guide],#start,#starthere,.fr-start,#kstrip,.kstrip,#kpis,.kpis,#kpiBar,.kpi-bar,#kb"
+  },
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "guided-mode",
+   "note": "EH_SHARED.version 2.3.0",
+   "occurrences": 1,
+   "ok": true,
+   "old": "window.EH_SHARED={version:'2.2.0',brief:ehBrief,",
+   "new": "window.EH_SHARED={version:'2.3.0',brief:ehBrief,guide:ehGuide,"
+  },
+  {
+   "file": "js",
+   "kind": "exact",
+   "category": "guided-mode",
+   "note": "eh-shared.js header: v2.3.0",
+   "occurrences": 1,
+   "ok": true,
+   "old": "/* eh-shared.js — EH Hub shared behaviour layer · v2.2.0 · 2026-12-08 (",
+   "new": "/* eh-shared.js — EH Hub shared behaviour layer · v2.3.0 · 2026-12-08 (v2.3.0 adds guided mode: {ehhub:'guide'} or window.ehGuide(); "
+  },
+  {
+   "file": "css",
+   "kind": "append",
+   "category": "guided-mode",
+   "note": "eh-shared.css: guided-mode rules appended (outline, the card, print)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "",
+   "new": "\n/* ---- Guided mode (v2.3.0, roadmap L5): one block outlined at a time; the card sits at the bottom of the screen. ---- */\n.eh-guide-on{outline:3px solid var(--eh-sea) !important;outline-offset:5px;border-radius:var(--eh-r-panel);scroll-margin:90px}\n@media (prefers-reduced-motion:no-preference){.eh-guide-on{animation:ehGuidePulse var(--eh-dur-3) var(--eh-ease) 1}}\n@keyframes ehGuidePulse{0%{outli"
+  },
+  {
+   "file": "css",
+   "kind": "exact",
+   "category": "guided-mode",
+   "note": "eh-shared.css header: v2.3.0",
+   "occurrences": 1,
+   "ok": true,
+   "old": "/* eh-shared.css — EH Hub design system · v2.2.0 · 2026-12-08 (brief mode)",
+   "new": "/* eh-shared.css — EH Hub design system · v2.3.0 · 2026-12-08 (brief mode, guided mode)"
+  },
+  {
+   "file": "hub",
+   "kind": "exact",
+   "category": "guided-mode",
+   "note": "Hub toolbar: Guide button after Brief",
+   "occurrences": 1,
+   "ok": true,
+   "old": "  <button onclick=\"hubPrint()\" title=\"Print or save this view as PDF\"",
+   "new": "  <button id=\"guidebtn\" class=\"hbtn\" onclick=\"hubGuide()\" title=\"Guide: walk through this page one block at a time\" data-tt-en=\"Guide: walk through the page on screen, one block at a time\" data-tt-ar=\"الدليل: جولة في الصفحة الظاهرة، قسماً قسماً\" data-al-en=\"Guide: walk through this page one block at a time\" data-al-ar=\"الدليل: جولة في هذه الصفحة قسماً قسماً\" style=\"font-size:12.5px;font-weight:700"
+  },
+  {
+   "file": "hub",
+   "kind": "exact",
+   "category": "guided-mode",
+   "note": "Hub shell: hubGuide() — tells the page on screen to start (or stop) its walk-through",
+   "occurrences": 1,
+   "ok": true,
+   "old": "window.addEventListener('message',function(e){ if(e.data&&e.data.ehhub==='brief-off') hubBrief(false); });\n",
+   "new": "window.addEventListener('message',function(e){ if(e.data&&e.data.ehhub==='brief-off') hubBrief(false); });\n// ---- guided mode (8 Dec 2026): walks the page on screen; eh-shared.js does the work, and only when asked ----\nfunction hubGuide(){ var f=hubCurFrame(); if(!f||!f.src) return; try{ f.contentWindow.postMessage({ehhub:'guide'},'*'); }catch(e){} }\n"
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: three question headings added to the chart grid (after the cards in the markup, placed by order)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "      <div id=\"wsList\"></div>\n    </div>\n  </div>\n",
+   "new": "      <div id=\"wsList\"></div>\n    </div>\n    <div class=\"eq\" style=\"order:10\"><span lang=\"en\">Who pays us most?</span><span lang=\"ar\">من يدفع لنا أكثر؟</span><small><span lang=\"en\">How much of the revenue sits with a few clients, and how big the jobs are.</span><span lang=\"ar\">كم من الإيراد يتركّز لدى عملاء قليلين، وما حجم الأعمال.</span></small></div>\n    <div class=\"eq\" style=\"order:20\"><span la"
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: \"Revenue Bridge · 2025 → 2026\" placed under its question (order 21)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"ecard eh-panel\">\n      <div class=\"eh2\">Revenue Bridge · 2025 → 2026 ",
+   "new": "<div class=\"ecard eh-panel\" style=\"order:21\">\n      <div class=\"eh2\">Revenue Bridge · 2025 → 2026 "
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: \"Client Concentration\" placed under its question (order 11)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"ecard eh-panel\">\n      <div class=\"eh2\">Client Concentration ",
+   "new": "<div class=\"ecard eh-panel\" style=\"order:11\">\n      <div class=\"eh2\">Client Concentration "
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: \"Client Retention · 2025 → 2026\" placed under its question (order 22)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"ecard eh-panel\">\n      <div class=\"eh2\">Client Retention · 2025 → 2026 ",
+   "new": "<div class=\"ecard eh-panel\" style=\"order:22\">\n      <div class=\"eh2\">Client Retention · 2025 → 2026 "
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: \"Sector Mix Shift · share of revenue\" placed under its question (order 23)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"ecard eh-panel\">\n      <div class=\"eh2\">Sector Mix Shift · share of revenue ",
+   "new": "<div class=\"ecard eh-panel\" style=\"order:23\">\n      <div class=\"eh2\">Sector Mix Shift · share of revenue "
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: \"Client Depth vs Value\" placed under its question (order 31)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"ecard eh-panel\">\n      <div class=\"eh2\">Client Depth vs Value ",
+   "new": "<div class=\"ecard eh-panel\" style=\"order:31\">\n      <div class=\"eh2\">Client Depth vs Value "
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: \"Deal-Size Distribution\" placed under its question (order 12)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"ecard eh-panel\">\n      <div class=\"eh2\">Deal-Size Distribution ",
+   "new": "<div class=\"ecard eh-panel\" style=\"order:12\">\n      <div class=\"eh2\">Deal-Size Distribution "
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: \"Whitespace Shortlist\" placed under \"Where is the gap?\" (order 32)",
+   "occurrences": 1,
+   "ok": true,
+   "old": "<div class=\"ecard eh-panel\" style=\"grid-column:1/-1\">\n      <div class=\"eh2\">Whitespace Shortlist",
+   "new": "<div class=\"ecard eh-panel\" style=\"grid-column:1/-1;order:32\">\n      <div class=\"eh2\">Whitespace Shortlist"
+  },
+  {
+   "file": "bub",
+   "kind": "exact",
+   "category": "three-questions",
+   "note": "Executive view: styles for the question headings",
+   "occurrences": 1,
+   "ok": true,
+   "old": "</style>\n</head>",
+   "new": ".eq{font:600 20px/1.3 var(--eh-display,inherit);margin:18px 0 -4px}.eq small{display:block;font:400 13px/1.5 var(--eh-font,inherit);opacity:.75;margin-top:2px}html[lang=ar] .eq [lang=en],html:not([lang=ar]) .eq [lang=ar]{display:none}\n</style>\n</head>"
+  }
+ ]
+}

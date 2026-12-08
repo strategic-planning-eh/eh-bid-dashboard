@@ -5,6 +5,23 @@ Effort: **S** = under a day · **M** = 2–5 days · **L** = a week or more. Eve
 
 ---
 
+## Status on 8 Dec 2026 · الحالة في 8 ديسمبر 2026
+
+| Done | Partly | Waiting |
+|---|---|---|
+| N1 N2 N3 N4 N5 N6 · X3 X4 X5 X7 X8 X9 · L2 L5 L6 L7 L8 L9 L10 | X1 X2 X6 · L1 L3 | L4 |
+
+- **X2** is done as a grouping only: the seven Clients charts sit under the three questions and none was removed. Dropping charts still needs Youssef's agreement.
+- **X4**: the bid slope chart is new; the PIF "promised vs delivered" comparison and the Clients "Sector Mix Shift" already covered the other two.
+- **X5** covers the Bid & Tender headline numbers; stakeholder counts are not yet linked to their rows.
+- **L6** compares two competitors; two years side by side is the year switch plus the trajectory card.
+- **Waiting on data:** X1 (a fixed id for every number), X6 and L4 (PIF Annual Report 2026), L1 (generator locations and waste types), L3 (MWAN register export).
+
+- **X2** نُفّذ كتجميع فقط: رسوم العملاء السبعة تحت الأسئلة الثلاثة ولم يُحذف أي رسم. حذف رسوم ما زال يحتاج موافقة يوسف.
+- **بانتظار بيانات:** X1 (معرّف ثابت لكل رقم)، X6 وL4 (التقرير السنوي 2026 للصندوق)، L1 (مواقع المولّدين وأنواع النفايات)، L3 (سجل تراخيص موان).
+
+---
+
 ## English
 
 ### Where we are after Stage B

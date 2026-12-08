@@ -1,4 +1,4 @@
-/* eh-shared.js — EH Hub shared behaviour layer · v2.2.0 · 2026-12-08 (v2.1.0 2026-11-09; v2.0.0 2026-10-12; v1.1.0 2026-09-08)
+/* eh-shared.js — EH Hub shared behaviour layer · v2.3.0 · 2026-12-08 (v2.3.0 adds guided mode: {ehhub:'guide'} or window.ehGuide(); v2.1.0 2026-11-09; v2.0.0 2026-10-12; v1.1.0 2026-09-08)
    v2.2.0: brief mode — {ehhub:'brief',on:true|false} or window.ehBrief(true|false) shows only the page's summary panel and headline numbers.
    v2.1.0: print / save as PDF of the whole page on {ehhub:'print'}, window.ehPrint() or Ctrl/Cmd+P.
    Include with <script src="eh-shared.js" defer></script> after the page's own scripts.
@@ -42,6 +42,8 @@
     if(d.ehhub==='theme'&&(d.theme==='dark'||d.theme==='light')){ var g=THEME[PAGE]; try{ if(g)g(d.theme); }catch(err){} }
     if(d.ehhub==='print'){ ehPrint(); }
     if(d.ehhub==='brief'){ ehBrief(!!d.on); }
+    if(d.ehhub==='guide'){ ehGuide(d.on); }
+    if(d.ehhub==='lang'&&GUIDE.on){ setTimeout(function(){ var i=GUIDE.i; ehGuide(false); ehGuide(true); guideShow(i); },600); }
     if((d.ehhub==='lang'||d.ehhub==='theme')&&BRIEF.on){ setTimeout(briefMark,450); }
   });
 
@@ -325,6 +327,53 @@
     }
   }
   window.ehBrief=ehBrief;
+
+  /* 2d. Guided "read this page" mode (8 Dec 2026, roadmap L5): opt-in. One block at a time is outlined and scrolled
+     into view; a small card says what it is in the page's own words (data-guide, else its caption or note). */
+  var GUIDE={on:false,i:0,steps:[],card:null,
+    sel:'[data-guide],#start,#starthere,.fr-start,#kstrip,.kstrip,#kpis,.kpis,#kpiBar,.kpi-bar,#kband,.card,.ecard,.chart-card,.panel,.exc,figure',
+    cap:'.eh-caption,.excov,.cap,.chart-cap,.esub,.note,.secsub,figcaption,.sub,.desc,p',
+    head:'h1,h2,h3,h4,.eh2,.sech,.ttl,.title'};
+  function guideSteps(){
+    var all=[].filter.call(document.querySelectorAll(GUIDE.sel),function(el){
+      if(el.closest('#ehGuideCard,#ehBriefBar'))return false; var r=el.getBoundingClientRect();
+      return r.width>=140&&r.height>=44&&getComputedStyle(el).visibility!=='hidden'; });
+    all=all.filter(function(el){ return !all.some(function(o){ return o!==el&&o.contains(el); }); });   /* outermost block only */
+    return all.slice(0,16);
+  }
+  function guideText(el){
+    var ar=briefAr(), clean=function(s){ return (s||'').replace(/\s+/g,' ').replace(/Export PNG|تصدير PNG/g,'').trim(); };
+    var h=el.querySelector(GUIDE.head), title=clean(h&&h.textContent);
+    if(!title){ title=el.matches('#start,#starthere,.fr-start')?(ar?'ابدأ هنا':'Start here'):/kpi|kstrip|kband/i.test(el.id+' '+el.className)?(ar?'الأرقام الرئيسية':'Headline numbers'):(ar?'هذا القسم':'This block'); }
+    var body=clean(el.getAttribute('data-guide'));
+    if(!body){ var c=[].filter.call(el.querySelectorAll(GUIDE.cap),function(x){ return x!==h&&clean(x.textContent).length>24; })[0]; body=clean(c&&c.textContent); }
+    if(!body&&/kpi|kstrip|kband/i.test(el.id+' '+el.className)) body=ar?'الأرقام التي تلخّص هذه الصفحة. اقرأها أولاً.':'The numbers that sum up this page. Read these first.';
+    if(body.length>280) body=body.slice(0,277).replace(/\s+\S*$/,'')+'…';
+    return {title:title.slice(0,90),body:body};
+  }
+  function guideShow(i){
+    var n=GUIDE.steps.length; if(!n)return; GUIDE.i=i=Math.max(0,Math.min(n-1,i));
+    GUIDE.steps.forEach(function(el,j){ el.classList.toggle('eh-guide-on',j===i); });
+    var el=GUIDE.steps[i], tx=guideText(el), ar=briefAr(), c=GUIDE.card; c.dir=ar?'rtl':'ltr';
+    c.innerHTML='<div class="g-n"></div><div class="g-t"></div><div class="g-b"></div><div class="g-ctl"><button type="button" data-g="back"></button><button type="button" data-g="next" class="pri"></button><button type="button" data-g="close"></button></div>';
+    c.children[0].textContent=(i+1)+' / '+n; c.children[1].textContent=tx.title; c.children[2].textContent=tx.body;
+    var b=c.querySelectorAll('button'); b[0].textContent=ar?'السابق':'Back'; b[0].disabled=i===0; b[1].textContent=i===n-1?(ar?'إنهاء':'Finish'):(ar?'التالي':'Next'); b[2].textContent=ar?'إغلاق':'Close';
+    try{ el.scrollIntoView({behavior:motion?'smooth':'auto',block:'center'}); }catch(e){ el.scrollIntoView(); }
+    try{ b[1].focus({preventScroll:true}); }catch(e){}
+  }
+  function guideKey(e){ if(!GUIDE.on)return; if(e.key==='Escape'){ ehGuide(false); } else if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); guideShow(GUIDE.i+1); } else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); guideShow(GUIDE.i-1); } }
+  function ehGuide(on){
+    on=(on===undefined)?!GUIDE.on:!!on;
+    if(!on){ GUIDE.on=false; GUIDE.steps.forEach(function(el){ el.classList.remove('eh-guide-on'); }); GUIDE.steps=[]; if(GUIDE.card){ GUIDE.card.parentNode.removeChild(GUIDE.card); GUIDE.card=null; } document.removeEventListener('keydown',guideKey,true); return; }
+    if(GUIDE.on){ guideShow(0); return; }
+    GUIDE.steps=guideSteps();
+    var c=document.createElement('div'); c.id='ehGuideCard'; c.className='eh-guide-card eh-brief-keep'; c.setAttribute('role','dialog'); c.setAttribute('aria-live','polite'); document.body.appendChild(c); GUIDE.card=c; GUIDE.on=true;
+    c.addEventListener('click',function(e){ var g=e.target&&e.target.getAttribute&&e.target.getAttribute('data-g'); if(g==='close')ehGuide(false); else if(g==='back')guideShow(GUIDE.i-1); else if(g==='next'){ if(GUIDE.i>=GUIDE.steps.length-1)ehGuide(false); else guideShow(GUIDE.i+1); } });
+    document.addEventListener('keydown',guideKey,true);
+    if(!GUIDE.steps.length){ var ar=briefAr(); c.dir=ar?'rtl':'ltr'; c.innerHTML='<div class="g-b"></div><div class="g-ctl"><button type="button" data-g="close"></button></div>'; c.firstChild.textContent=ar?'لا يوجد في هذا العرض ما يُشرح خطوة بخطوة.':'There is nothing on this view to walk through.'; c.querySelector('button').textContent=ar?'إغلاق':'Close'; return; }
+    guideShow(0);
+  }
+  window.ehGuide=ehGuide;
   if(embedded){ try{ if(localStorage.getItem('ehhub.brief')==='1')ready(function(){ setTimeout(function(){ ehBrief(true); },500); }); }catch(e){} }
-  window.EH_SHARED={version:'2.2.0',brief:ehBrief,print:ehPrint,page:PAGE,embedded:embedded,motion:motion,floorText:floorText,viewIn:viewIn,contour:contour,markChartsIn:markChartsIn};
+  window.EH_SHARED={version:'2.3.0',brief:ehBrief,guide:ehGuide,print:ehPrint,page:PAGE,embedded:embedded,motion:motion,floorText:floorText,viewIn:viewIn,contour:contour,markChartsIn:markChartsIn};
 })();
